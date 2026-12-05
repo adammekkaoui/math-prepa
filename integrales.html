@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Défi des intégrales : 150 intégrales classées par difficulté, un défi du jour et des trophées.">
+<meta name="theme-color" content="#04060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Défi des intégrales">
+<meta property="og:description" content="Défi des intégrales : 150 intégrales classées par difficulté, un défi du jour et des trophées.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>Défi des intégrales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, direct, un peu joueur : le défi des intégrales, même appli que le site de prépa, les olympiades et le quant
+   IDEA une ascension : 110 intégrales en file, chacune ouvre la suivante, les points ouvrent des intégrales légendaires
+   PICTURE une courbe sous laquelle des rectangles de Riemann s'affinent jusqu'à l'aire exacte
+   COLOUR nuit, bleu électrique, un ton par palier (menthe, cyan, bleu, soleil, corail)
+   TYPE Sora (titres) + Inter (texte), MathJax pour les formules
+   LAYOUT bandeau + défi du jour, série, classement ; parcours en tuiles par palier ; page d'intégrale centrée avec champ de réponse ; boutique d'exclusives en cartes */
+/*THEME-START*/
+/* Thème partagé : site principal (index.html) et olympiades (olympiades.html).
+   Source unique : build.py recopie ce fichier entre les marqueurs THEME de chaque page. */
+:root{color-scheme:dark;
+--bg:#04060f;--ink:#e8ecff;--soft:#9aa4d0;
+--pri:#7d8cff;--cyan:#36e2ff;--coral:#ff6b8b;--mint:#3ef2a8;--sun:#ffc94a;
+--surf:rgb(130 150 255/.06);--card:rgb(14 20 44/.62);--line:rgb(150 170 255/.16);
+--night:#04060f;--nink:#eef1ff;--nsoft:#aab4e2;--r:18px;
+--glass:rgb(16 22 48/.55);--shadow:0 0 0 1px rgb(125 140 255/.25),0 18px 50px -18px rgb(54 226 255/.35)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
+body{background:radial-gradient(1200px 700px at 80% -10%,rgb(54 226 255/.08),transparent 60%),radial-gradient(900px 600px at -10% 30%,rgb(125 140 255/.10),transparent 60%),var(--bg) fixed;color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;margin:0;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--night);z-index:60}
+h1,h2,h3{font-family:'Space Grotesk',Sora,Inter,sans-serif;line-height:1.12;letter-spacing:-.025em;margin:0 0 .45em;font-weight:700}
+h1{font-size:clamp(34px,4.8vw,56px)}h2{font-size:clamp(23px,2.6vw,30px)}h3{font-size:18px}
+a{color:var(--pri)}
+.band{padding-block:clamp(28px,4.5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1220px;margin:0 auto}
+
+/* Barre de navigation en verre */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--night) 94%,transparent);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border-bottom:1px solid rgb(255 255 255/.08);padding-block:10px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px 'Space Grotesk',Sora,sans-serif;color:#fff;text-decoration:none;letter-spacing:-.02em}
+.logo svg{width:30px;height:30px;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.logo:hover svg{transform:rotate(72deg)}
+.logo em{font-style:normal;color:#ff9aab}
+.top nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.top nav a,.top nav button{color:#dfe4ff;text-decoration:none;font:600 15px Inter,sans-serif;background:none;border:0;padding:8px 12px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s;min-height:38px;display:inline-flex;align-items:center;gap:6px}
+.top nav a:hover,.top nav button:hover,.top nav a.on{background:rgb(255 255 255/.1);color:#fff}
+.kbd{font:600 12px Inter,sans-serif;border:1px solid rgb(255 255 255/.25);border-radius:6px;padding:1px 6px;color:#c7cff5}
+.readbar{position:absolute;left:0;bottom:-1px;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#8c9eff,#ff7a8c);transition:transform .1s linear}
+
+/* Bandeau sombre */
+.hero{position:relative;overflow:hidden;background:var(--night);color:var(--nink);isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-20%;z-index:-1;background:radial-gradient(40% 50% at 15% 20%,rgb(70 90 255/.35),transparent 70%),radial-gradient(35% 45% at 85% 70%,rgb(255 90 120/.22),transparent 70%);animation:glow 14s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgb(255 255 255/.045) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.045) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(70% 80% at 50% 40%,#000,transparent);animation:drift 40s linear infinite}
+@keyframes glow{to{transform:translate(4%,-3%) scale(1.08)}}
+@keyframes drift{to{background-position:44px 44px}}
+.hero p.lead{max-width:58ch;color:var(--nsoft);font-size:18px;margin:0}
+.hero a{color:#fff}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin:26px 0 0}
+.stats b{display:block;font:700 clamp(30px,3.4vw,42px)/1 'Space Grotesk',Sora,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.stats span{color:var(--nsoft);font-size:14px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:600 15.5px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s}
+.btn.pri{background:#4d66ff;color:#fff;box-shadow:0 8px 24px -8px rgb(77 102 255/.8)}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 12px 30px -8px rgb(77 102 255/.95)}
+.btn.ghost{background:rgb(255 255 255/.06);color:#fff;border-color:rgb(255 255 255/.2)}
+.btn.ghost:hover{background:rgb(255 255 255/.12);transform:translateY(-2px)}
+.btn:focus-visible,.seg button:focus-visible,.card:focus-visible{outline:3px solid #8c9eff;outline-offset:3px}
+
+/* Figure du bandeau */
+.figbox{position:relative;border-radius:24px;background:linear-gradient(160deg,rgb(255 255 255/.07),rgb(255 255 255/.02));border:1px solid rgb(255 255 255/.12);box-shadow:0 30px 80px -30px rgb(0 0 0/.8);padding:14px}
+.fig{position:relative;height:clamp(300px,34vw,420px)}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.figctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 6px 2px;color:var(--nsoft);font-size:14px}
+.figctl b{color:#fff;font:700 18px 'Space Grotesk',Sora,sans-serif;font-variant-numeric:tabular-nums}
+.figctl input[type=range]{flex:1 1 160px;accent-color:#ff7a8c;height:36px}
+.figctl .mini{display:inline-flex;gap:4px}
+.figctl .mini button{border:1px solid rgb(255 255 255/.2);background:transparent;color:#dfe4ff;border-radius:999px;padding:4px 12px;font:600 14px Inter,sans-serif;cursor:pointer;min-height:34px}
+.figctl .mini button[aria-pressed=true]{background:#ff7a8c;border-color:#ff7a8c;color:#1a0710}
+
+/* Sélecteur segmenté à indicateur glissant */
+.seg{position:relative;display:inline-flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:22px;background:var(--surf);border:1px solid var(--line)}
+.seg button{position:relative;z-index:1;border:0;background:none;padding:9px 16px;border-radius:999px;font:600 15px Inter,sans-serif;color:var(--soft);min-height:40px;cursor:pointer;transition:color .25s}
+.seg button[aria-pressed=true]{color:#fff}
+.seg .ind{position:absolute;z-index:0;border-radius:999px;background:var(--pri);box-shadow:0 6px 18px -6px color-mix(in srgb,var(--pri) 80%,transparent);transition:left .4s cubic-bezier(.3,1.3,.5,1),top .4s cubic-bezier(.3,1.3,.5,1),width .4s cubic-bezier(.3,1.3,.5,1),height .4s}
+.sechead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 24px;margin-bottom:26px}
+.sechead h2{margin:0}
+.sechead p{margin:4px 0 0;color:var(--soft)}
+
+/* Cartes de chapitres */
+.group{margin-bottom:34px}
+.group>h3{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:19px}
+.group>h3 small{font:600 13px Inter,sans-serif;color:var(--soft);background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.group>p{margin:-8px 0 14px;color:var(--soft);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;gap:6px;padding:18px 18px 16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--pri) 12%,transparent),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--pri) 45%,var(--line))}
+.card:hover::after{opacity:1}
+.card .n{font:700 13px 'Space Grotesk',Sora,sans-serif;color:var(--pri)}
+.card b{font:700 16.5px/1.25 'Space Grotesk',Sora,sans-serif;letter-spacing:-.01em}
+.card small{color:var(--soft);font-size:14px;line-height:1.4}
+.card .foot{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--soft)}
+.card .go{transition:transform .3s}
+.card:hover .go{transform:translateX(4px);color:var(--pri)}
+.meter{height:6px;background:var(--surf);border-radius:3px;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--pri),var(--coral));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.card.soon{background:transparent;border-style:dashed;color:var(--soft);pointer-events:none}
+.card.soon b{color:var(--soft);font-weight:600}
+
+/* Page chapitre */
+.crumb{font-size:14.5px;color:var(--nsoft)}.crumb a{color:#fff;text-decoration:none}.crumb a:hover{text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#dfe4ff;background:rgb(255 255 255/.07);border:1px solid rgb(255 255 255/.14);border-radius:999px;padding:5px 12px}
+.ring{--p:0;width:20px;height:20px;border-radius:50%;background:conic-gradient(#4fe0a8 calc(var(--p)*1%),rgb(255 255 255/.18) 0);transition:--p .6s}
+.src{margin-top:14px;font-size:14px;color:var(--nsoft)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:48px;max-width:1120px;margin:0 auto}
+.side{display:none}
+@media(min-width:1080px){.layout{grid-template-columns:230px minmax(0,1fr)}.side{display:block;position:sticky;top:calc(84px + env(safe-area-inset-top,0px));align-self:start;max-height:calc(100vh - 110px);overflow:auto}.mtoc{display:none!important}}
+.side p{font:700 13px 'Space Grotesk',Sora,sans-serif;color:var(--soft);margin:0 0 8px}
+.side a{display:block;padding:7px 12px;border-left:2px solid var(--line);color:var(--soft);text-decoration:none;font-size:14.5px;line-height:1.35;transition:color .2s,border-color .2s,background .2s}
+.side a:hover{color:var(--ink)}
+.side a.on{color:var(--pri);border-left-color:var(--pri);background:color-mix(in srgb,var(--pri) 7%,transparent);font-weight:600}
+.mtoc{display:flex;gap:8px;overflow-x:auto;margin-top:18px;padding-bottom:4px;scrollbar-width:none}
+.mtoc a{flex:none;font-size:14px;font-weight:600;color:#dfe4ff;text-decoration:none;border:1px solid rgb(255 255 255/.18);border-radius:999px;padding:6px 12px}
+article.doc{max-width:780px}
+article.doc>h2,article.doc>div>h2{margin-top:44px}
+article.doc>h2:first-child,article.doc>div>h2:first-child{margin-top:0}
+
+/* Blocs de cours */
+x-def,x-thm,x-met,.box{display:block;position:relative;padding:16px 20px;margin:20px 0;border-radius:16px;background:var(--surf);border:1px solid var(--line)}
+x-thm,.box.thm{background:color-mix(in srgb,var(--coral) 5%,var(--card));border-color:color-mix(in srgb,var(--coral) 25%,var(--line))}
+x-met,.box.met{background:color-mix(in srgb,var(--mint) 5%,var(--card));border-color:color-mix(in srgb,var(--mint) 25%,var(--line))}
+x-def::before,x-thm::before,x-met::before,.box b.k{content:attr(k);display:table;font:600 13px/1.5 Inter,sans-serif;letter-spacing:.01em;margin:0 0 8px;padding:2px 10px;border-radius:999px;color:var(--pri);background:color-mix(in srgb,var(--pri) 13%,transparent)}
+x-thm::before,.box.thm b.k{color:var(--coral);background:color-mix(in srgb,var(--coral) 13%,transparent)}
+x-met::before,.box.met b.k{color:var(--mint);background:color-mix(in srgb,var(--mint) 14%,transparent)}
+x-met::before{content:'Méthode'}
+.box ul,.box ol{margin:.3em 0;padding-left:1.3em}
+
+/* Dépliants animés */
+details{margin:10px 0}
+summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--pri);min-height:36px;padding:4px 14px 4px 10px;border-radius:999px;transition:background .2s;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+details[open]>summary::before{transform:rotate(45deg) translate(-2px,-2px)}
+summary:hover{background:color-mix(in srgb,currentColor 9%,transparent)}
+details.cor>summary{color:var(--coral)}
+details>div{padding:6px 0 6px 18px;border-left:2px solid color-mix(in srgb,var(--pri) 40%,transparent);margin:4px 0 4px 14px}
+details.cor>div{border-left-color:color-mix(in srgb,var(--coral) 50%,transparent)}
+details[open]>div{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+
+/* Exercices */
+.ex{position:relative;padding:20px 22px;margin:16px 0;border-radius:var(--r);background:var(--card);border:1px solid var(--line);transition:border-color .4s,background .4s,box-shadow .3s}
+.ex:hover{box-shadow:var(--shadow)}
+.ex.done{border-color:color-mix(in srgb,var(--mint) 55%,var(--line));background:color-mix(in srgb,var(--mint) 5%,var(--card))}
+.ex.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.exhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.exhead h3{margin:0}
+.lvl{display:inline-flex;gap:3px;white-space:nowrap}
+.lvl i{width:22px;height:6px;border-radius:3px;background:var(--line)}
+.lvl i.f{background:var(--sun)}
+.lvl[data-s="3"] i.f{background:var(--coral)}
+.orig{font-size:14px;color:var(--soft);margin-top:2px}
+.chk{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;color:var(--soft);cursor:pointer;margin-top:10px;user-select:none}
+.chk input{appearance:none;-webkit-appearance:none;margin:0;width:42px;height:24px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;transition:background .3s}
+.chk input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.3);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.chk input:checked{background:var(--mint)}
+.chk input:checked::after{transform:translateX(18px)}
+.chk input:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.ex.done .chk{color:var(--mint)}
+
+/* Navigation entre chapitres */
+.pager{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:48px}
+.pager a{display:block;padding:16px 18px;border-radius:var(--r);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .3s,border-color .3s,box-shadow .3s}
+.pager a:hover{transform:translateY(-3px);border-color:var(--pri);box-shadow:var(--shadow)}
+.pager small{display:block;color:var(--soft);font-size:13px}
+.pager b{font:700 16px/1.3 'Space Grotesk',Sora,sans-serif}
+.pager a.nx{text-align:right}
+
+/* Palette de recherche */
+.pal{position:fixed;inset:0;z-index:80;background:rgb(4 6 16/.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:calc(10vh + env(safe-area-inset-top,0px)) 16px 16px;animation:fade .2s both}
+.palbox{max-width:620px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 40px 90px -30px rgb(0 0 0/.6);overflow:hidden;animation:rise .3s cubic-bezier(.2,.8,.2,1) both}
+.palbox input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:500 17px Inter,sans-serif;padding:18px 20px;outline:none}
+.palbox ul{list-style:none;margin:0;padding:8px;max-height:min(60vh,460px);overflow:auto}
+.palbox li a{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 12px;border-radius:12px;color:var(--ink);text-decoration:none}
+.palbox li a small{color:var(--soft);font-size:13px;white-space:nowrap}
+.palbox li a.on{background:color-mix(in srgb,var(--pri) 12%,transparent)}
+.palbox .empty{padding:18px;color:var(--soft)}
+
+/* Pied de page */
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px}
+footer a{color:var(--ink)}
+
+mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding-block:4px}
+mjx-container.wide{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding-block:4px;margin:2px 0}
+
+/* Animations d'entrée */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{40%{transform:scale(1.02)}}
+.rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*55ms)}
+#view.swap{animation:fade .35s ease both}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}.fig{height:300px}}
+@media(max-width:560px){body{font-size:16px}.ex{padding:16px}.top nav .lbl,.top nav .kbd{display:none}.stats{gap:10px 26px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== Couche futuriste : champ d'étoiles, verre, néon, inclinaison 3D ===== */
+#space{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px circle at var(--cx,50%) var(--cy,-20%),rgb(54 226 255/.07),transparent 60%)}
+.top{background:rgb(4 6 15/.72);border-bottom:1px solid rgb(125 140 255/.18);box-shadow:0 1px 0 rgb(54 226 255/.08),0 10px 30px -20px rgb(54 226 255/.5)}
+.hero{background:transparent}
+.hero::after{background-image:linear-gradient(rgb(54 226 255/.07) 1px,transparent 1px),linear-gradient(90deg,rgb(54 226 255/.07) 1px,transparent 1px);background-size:48px 48px;transform:perspective(700px) rotateX(58deg) translateY(28%) scale(2.2);transform-origin:50% 100%;mask-image:linear-gradient(transparent 10%,#000 70%,transparent);animation:floor 6s linear infinite}
+@keyframes floor{to{background-position:0 48px}}
+.holo{background:linear-gradient(100deg,#fff 0%,#bfe9ff 30%,#9ea8ff 55%,#ff9ab3 75%,#fff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:holo 9s ease-in-out infinite alternate}
+@keyframes holo{to{background-position:100% 0}}
+.btn.pri{background:linear-gradient(120deg,#4d66ff,#22c7f0);box-shadow:0 0 0 1px rgb(54 226 255/.5),0 10px 30px -8px rgb(54 226 255/.7)}
+.btn.pri:hover{box-shadow:0 0 0 1px rgb(54 226 255/.8),0 14px 40px -8px rgb(54 226 255/.95)}
+.btn.ghost{background:rgb(125 140 255/.08);border-color:rgb(125 140 255/.3)}
+.figbox{background:linear-gradient(160deg,rgb(54 226 255/.08),rgb(125 140 255/.03));border-color:rgb(54 226 255/.22);box-shadow:0 0 60px -20px rgb(54 226 255/.45),inset 0 0 40px -20px rgb(125 140 255/.4);backdrop-filter:blur(6px)}
+.card,.ex,.pager a,.panel{background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card{transform-style:preserve-3d;will-change:transform}
+.card::before,.panel.neon::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang,0deg),transparent 0 60%,var(--cyan),var(--pri),var(--coral),transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover::before,.panel.neon::before{opacity:1;animation:spin 4s linear infinite}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--ang:360deg}}
+.card:hover{transform:translateY(-5px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:var(--shadow)}
+.card::after{background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%),rgb(54 226 255/.14),transparent 60%)}
+.card .n{color:var(--cyan)}
+.meter i{background:linear-gradient(90deg,var(--cyan),var(--pri),var(--coral));box-shadow:0 0 10px rgb(54 226 255/.6)}
+.seg{background:rgb(125 140 255/.07)}
+.seg .ind{background:linear-gradient(120deg,#4d66ff,#22c7f0);box-shadow:0 0 18px -2px rgb(54 226 255/.7)}
+x-def,x-thm,x-met,.box{background:rgb(125 140 255/.06);border-color:rgb(125 140 255/.2);box-shadow:inset 3px 0 0 var(--pri)}
+x-thm,.box.thm{background:rgb(255 107 139/.06);border-color:rgb(255 107 139/.24);box-shadow:inset 3px 0 0 var(--coral)}
+x-met,.box.met{background:rgb(62 242 168/.05);border-color:rgb(62 242 168/.22);box-shadow:inset 3px 0 0 var(--mint)}
+.side a.on{color:var(--cyan);border-left-color:var(--cyan);background:rgb(54 226 255/.07);text-shadow:0 0 12px rgb(54 226 255/.5)}
+.ex.done{box-shadow:0 0 0 1px rgb(62 242 168/.35),0 0 30px -12px rgb(62 242 168/.6)}
+.chk input:checked{background:var(--mint);box-shadow:0 0 14px rgb(62 242 168/.7)}
+.palbox{background:rgb(10 14 32/.92);border-color:rgb(54 226 255/.3);box-shadow:0 0 0 1px rgb(54 226 255/.1),0 40px 90px -30px rgb(54 226 255/.4)}
+footer{background:rgb(4 6 15/.6)}
+.scan{position:relative}
+.scan::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.7;animation:scan 3.5s ease-in-out infinite}
+@keyframes scan{50%{transform:translateY(var(--sh,300px))}}
+
+/* Panneaux, formulaires, DS, contact */
+.panel{position:relative;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.4vw,28px)}
+.grid2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:22px;align-items:start}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-weight:600;font-size:14.5px;color:var(--soft)}
+.field input,.field select,.field textarea{width:100%;font:16px/1.5 Inter,sans-serif;color:var(--ink);background:rgb(4 6 15/.6);border:1px solid rgb(125 140 255/.3);border-radius:12px;padding:11px 13px;transition:border-color .2s,box-shadow .2s}
+.field textarea{min-height:130px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgb(54 226 255/.18)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.types{display:flex;flex-wrap:wrap;gap:8px}
+.types button{border:1px solid rgb(125 140 255/.3);background:transparent;color:var(--soft);border-radius:999px;padding:7px 14px;font:600 14.5px Inter,sans-serif;cursor:pointer;min-height:38px;transition:all .2s}
+.types button[aria-pressed=true]{color:#04101a;background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 16px rgb(54 226 255/.5)}
+.note{font-size:14.5px;color:var(--soft);margin:10px 0 0}
+.note.ok{color:var(--mint)}.note.err{color:var(--coral)}
+.mail{display:inline-flex;align-items:center;gap:10px;font:600 clamp(16px,2vw,19px) 'Space Grotesk',Sora,sans-serif;color:var(--cyan);text-decoration:none;overflow-wrap:anywhere;word-break:break-word}
+.mail:hover{text-shadow:0 0 14px rgb(54 226 255/.7)}
+.thread{border-top:1px solid var(--line);padding:16px 0}
+.thread:first-child{border-top:0}
+.thead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--soft)}
+.thead img{width:24px;height:24px;border-radius:50%}
+.thead b{color:var(--ink)}
+.tag{font:600 12.5px Inter,sans-serif;border-radius:999px;padding:2px 9px;border:1px solid currentColor}
+.tag.t-q{color:var(--cyan)}.tag.t-e{color:var(--coral)}.tag.t-a{color:var(--sun)}
+.thread p{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.reply{margin:10px 0 0 14px;padding:10px 14px;border-left:2px solid var(--mint);background:rgb(62 242 168/.05);border-radius:0 12px 12px 0}
+.reply small{color:var(--mint);font-weight:600}
+.tiny{border:1px solid var(--line);background:transparent;color:var(--soft);border-radius:999px;padding:4px 12px;font:600 13.5px Inter,sans-serif;cursor:pointer;min-height:32px}
+.tiny:hover{color:var(--ink);border-color:var(--pri)}
+.empty{color:var(--soft);padding:18px 0}
+.dslist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.dslist .card{padding:22px}
+.dslist .card b{font-size:19px}
+.q{position:relative;padding:18px 20px 14px 64px;margin:14px 0;border-radius:var(--r);background:var(--glass);border:1px solid var(--line)}
+.q>.qn{position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:700 15px 'Space Grotesk',Sora,sans-serif;color:var(--cyan);border:1px solid rgb(54 226 255/.4);background:rgb(54 226 255/.08)}
+.q>p:first-of-type{margin-top:4px}
+@media(max-width:560px){.q{padding:56px 16px 12px}.q>.qn{left:16px;top:14px}}
+.chrono{font:700 18px 'Space Grotesk',Sora,sans-serif;font-variant-numeric:tabular-nums;color:#fff}
+.chrono.warn{color:var(--coral);text-shadow:0 0 12px rgb(255 107 139/.7)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:440px){.top nav .oly{display:none}.top nav a,.top nav button{padding:8px 10px}}
+
+/* ===== Version finale : interface HUD, typographies futuristes, barre des rubriques ===== */
+:root{--hud:'Orbitron','Space Grotesk',sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+html{scroll-padding-top:calc(124px + env(safe-area-inset-top,0px))}
+html::before{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;background:repeating-linear-gradient(0deg,rgb(255 255 255/.018) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+h1{font-family:var(--hud);font-weight:800;letter-spacing:.005em;font-size:clamp(28px,4.1vw,50px);line-height:1.08}
+.logo{font-family:var(--hud);font-weight:800;font-size:17px;letter-spacing:.04em;text-transform:uppercase}
+.logo em{color:var(--cyan);text-shadow:0 0 12px rgb(54 226 255/.7)}
+.logo:hover{animation:glitch .35s steps(2) 2}
+@keyframes glitch{25%{text-shadow:2px 0 var(--coral),-2px 0 var(--cyan)}50%{transform:translateX(1px)}75%{text-shadow:-2px 0 var(--coral),2px 0 var(--cyan)}}
+.stats b{text-shadow:0 0 18px rgb(54 226 255/.45)}
+.stats span,.card .n,.chip,.kbd,.crumb,.side p,.pager small,.group>h3 small{font-family:var(--mono);letter-spacing:.02em}
+.card .n{text-transform:uppercase;font-size:12px}
+x-def::before,x-thm::before,x-met::before,.box b.k{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.sechead h2,article.doc>h2{position:relative;padding-bottom:8px}
+.sechead h2::after,article.doc>h2::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--cyan),var(--pri),transparent);box-shadow:0 0 10px rgb(54 226 255/.6)}
+.figbox::after,.panel::after,.palbox::after,.hubcard::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:.85;
+  background:linear-gradient(var(--cyan),var(--cyan)) 0 0/16px 2px,linear-gradient(var(--cyan),var(--cyan)) 0 0/2px 16px,
+  linear-gradient(var(--cyan),var(--cyan)) 100% 0/16px 2px,linear-gradient(var(--cyan),var(--cyan)) 100% 0/2px 16px,
+  linear-gradient(var(--coral),var(--coral)) 0 100%/16px 2px,linear-gradient(var(--coral),var(--coral)) 0 100%/2px 16px,
+  linear-gradient(var(--coral),var(--coral)) 100% 100%/16px 2px,linear-gradient(var(--coral),var(--coral)) 100% 100%/2px 16px;background-repeat:no-repeat}
+.palbox{position:relative}
+
+/* Barre des rubriques */
+.rub{border-top:1px solid rgb(125 140 255/.12);margin-top:8px}
+.rub .wrap{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:4px!important;overflow-x:auto;scrollbar-width:none;padding-top:6px}
+.rub .wrap::-webkit-scrollbar{display:none}
+.rub a{flex:none;position:relative;font:600 12.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#aeb8ea;text-decoration:none;padding:9px 12px;border-radius:8px;transition:color .2s,background .2s}
+.rub a:hover{color:#fff;background:rgb(54 226 255/.08)}
+.rub a.on{color:var(--cyan);background:rgb(54 226 255/.1);text-shadow:0 0 10px rgb(54 226 255/.6)}
+.rub a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:2px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+
+/* Rubriques de l'accueil */
+.hubgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.hubcard{position:relative;display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:20px;background:var(--glass);border:1px solid var(--line);text-decoration:none;color:var(--ink);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s;overflow:hidden}
+.hubcard:hover{transform:translateY(-5px);border-color:rgb(54 226 255/.5);box-shadow:0 0 0 1px rgb(54 226 255/.25),0 20px 50px -20px rgb(54 226 255/.55)}
+.hubcard .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgb(54 226 255/.1);border:1px solid rgb(54 226 255/.3);color:var(--cyan);font:800 18px var(--hud)}
+.hubcard b{font:700 18px/1.2 'Space Grotesk',Sora,sans-serif}
+.hubcard small{color:var(--soft);font-size:14.5px;line-height:1.45}
+.hubcard .k{margin-top:auto;padding-top:8px;font:600 12px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--cyan)}
+.hubcard.c2 .ico{color:var(--coral);background:rgb(255 107 139/.1);border-color:rgb(255 107 139/.3)}
+.hubcard.c3 .ico{color:var(--mint);background:rgb(62 242 168/.1);border-color:rgb(62 242 168/.3)}
+.hubcard.c4 .ico{color:var(--sun);background:rgb(255 201 74/.1);border-color:rgb(255 201 74/.3)}
+
+/* Formulaire */
+.ftab{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+.ftab th,.ftab td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.ftab th{font:600 12px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--cyan);white-space:nowrap}
+.ftab tr:hover td{background:rgb(54 226 255/.04)}
+.ffilter{width:100%;max-width:420px;font:16px Inter,sans-serif;color:var(--ink);background:rgb(4 6 15/.6);border:1px solid rgb(125 140 255/.3);border-radius:12px;padding:11px 14px;margin-top:18px}
+.ffilter:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgb(54 226 255/.18)}
+
+/* Progression */
+.dash{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.dial{--p:0;width:96px;height:96px;border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(closest-side,rgb(8 12 28) 78%,transparent 80% 100%),conic-gradient(var(--cyan) calc(var(--p)*1%),rgb(125 140 255/.15) 0);box-shadow:0 0 24px -6px rgb(54 226 255/.5)}
+.dial b{font:700 20px 'Space Grotesk',Sora,sans-serif;color:#fff}
+.dashhead{display:flex;gap:16px;align-items:center}
+.dashhead h3{margin:0 0 4px}
+.dashhead p{margin:0;color:var(--soft);font-size:14.5px}
+.chlist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;max-height:280px;overflow:auto}
+.chlist li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;text-decoration:none;color:var(--ink);font-size:14.5px;padding:6px 8px;border-radius:8px}
+.chlist li a:hover{background:rgb(54 226 255/.06)}
+.chlist .meter{grid-column:1/-1;margin:0}
+.chlist small{font:600 12px var(--mono);color:var(--soft)}
+.insta{color:#ff9ad1}
+.insta:hover{text-shadow:0 0 14px rgb(255 120 200/.7)}
+@media(max-width:560px){.rub a{padding:8px 10px;font-size:12px}.logo{font-size:15px}}
+/* Colles et oraux : badges de banque, barre de filtres */
+.bk{display:inline-flex;align-items:center;white-space:nowrap;font:600 12px/1 var(--mono);letter-spacing:.03em;padding:5px 10px;border-radius:999px;border:1px solid;flex-shrink:0}
+.bk-c{color:var(--mint);border-color:rgb(62 242 168/.35);background:rgb(62 242 168/.08)}
+.bk-m{color:var(--cyan);border-color:rgb(54 226 255/.35);background:rgb(54 226 255/.08)}
+.bk-x{color:var(--coral);border-color:rgb(255 107 139/.4);background:rgb(255 107 139/.09)}
+.card small .bk{margin:2px 4px 2px 0}
+.fbar{display:flex;flex-wrap:wrap;gap:10px}
+.ex[hidden]{display:none}
+
+/* Nouvelles rubriques (plus.js) : réviser, comprendre, semaine, concours, badges */
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.subnav a{font:600 14px Inter,sans-serif;color:var(--soft);text-decoration:none;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:rgb(255 255 255/.03)}
+.subnav a:hover{color:var(--ink);border-color:rgb(125 140 255/.5)}
+.subnav a.on{color:#04060f;background:var(--cyan);border-color:var(--cyan)}
+.gtypes{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.gtypes button{font:600 13.5px Inter,sans-serif;color:var(--soft);background:rgb(255 255 255/.04);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;min-height:36px}
+.gtypes button:hover{color:var(--ink)}
+.gtypes button[aria-pressed=true]{color:var(--ink);border-color:var(--pri);background:rgb(125 140 255/.18)}
+.ghead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.genq{font-size:17px;line-height:1.7;margin:6px 0 14px;overflow-x:auto}
+.gself{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.gself span{color:var(--soft);font-size:14.5px}
+.fsum{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.fsum p{margin:0;color:var(--soft)}
+button.card{font:inherit;text-align:left;cursor:pointer;width:100%}
+.fdeck .meter{margin-top:6px}
+.fhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;color:var(--soft);font-size:14px;margin-bottom:8px}
+.fprog{margin-bottom:16px}
+.fprog i{transition:width .3s}
+.fc{perspective:1600px;cursor:pointer;outline:none;max-width:820px;margin:0 auto}
+.fcin{display:grid;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.fc.on .fcin{transform:rotateY(180deg)}
+.fside{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;border:1px solid var(--line);background:var(--glass);padding:clamp(20px,3.5vw,40px);min-height:240px;display:flex;flex-direction:column;justify-content:center;gap:12px;font-size:18px;line-height:1.7;overflow-x:auto}
+.fside small{font:700 12px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+.fside em{font-size:13.5px;color:var(--soft);font-style:normal}
+.fb{transform:rotateY(180deg);border-color:rgb(62 242 168/.4)}
+.fb small{color:var(--mint)}
+.fc:focus-visible .fside{box-shadow:0 0 0 3px rgb(54 226 255/.4)}
+.fbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.fbtns .kbd{opacity:.7}
+.pweak{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:2px 14px;max-height:340px;overflow:auto;padding:4px 2px}
+.pweak .chk{margin-top:6px;font-weight:500;color:var(--ink)}
+.plan{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.plan>li{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:rgb(255 255 255/.02)}
+.plan>li.now{border-color:var(--cyan);box-shadow:0 0 0 1px rgb(54 226 255/.3)}
+.pw{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.pw small{color:var(--soft)}
+.plan ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.plan ul li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.plan ul .chk{margin:0}
+.pi{flex:0 0 28px;height:24px;border-radius:8px;display:grid;place-items:center;font:700 12px 'Space Grotesk',sans-serif;color:var(--cyan);background:rgb(54 226 255/.1)}
+.vgrid{display:grid;gap:18px}
+.viz h3{margin-bottom:4px}
+.vrow{display:flex;flex-wrap:wrap;gap:12px 22px;margin:10px 0 14px}
+.vctl{display:grid;gap:4px;font-size:14px;color:var(--soft);min-width:min(100%,180px)}
+.vctl b{color:var(--ink);font-family:'JetBrains Mono',monospace}
+.vctl input[type=range]{accent-color:var(--cyan);width:100%}
+.vctl select{font:15px Inter,sans-serif;color:var(--ink);background:rgb(4 6 15/.6);border:1px solid rgb(125 140 255/.3);border-radius:10px;padding:7px 10px}
+.vcv{display:block;width:100%;height:clamp(260px,46vw,440px);border-radius:16px;background:rgb(4 6 15/.55);border:1px solid var(--line);touch-action:manipulation}
+.vinfo{color:var(--soft);font-size:15px;margin:12px 0 0;line-height:1.6}
+.vinfo b{color:var(--ink)}
+.meth{margin:0 0 34px}
+.cxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.cx .cxt{margin:10px 0}
+.cx details>div p:first-child{margin-top:0}
+.tline{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.bhead{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.bhead h3{margin:0}
+.bhead small{color:var(--soft)}
+.bico{flex:0 0 46px;height:46px;border-radius:14px;display:grid;place-items:center;font:700 16px 'Space Grotesk',sans-serif;color:#04060f;background:linear-gradient(135deg,var(--cyan),var(--pri))}
+.thms{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.thms .chip{font-size:13px;padding:4px 10px}
+.grid2e{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.ecole{margin-bottom:30px}
+.cal{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.cal li{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:12px;padding:10px 12px;border-left:3px solid var(--cyan);background:rgb(255 255 255/.03);border-radius:0 12px 12px 0}
+.cal b{color:var(--cyan);font-family:'Space Grotesk',sans-serif}
+@media(max-width:560px){.cal li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.sprob.ok{border-color:rgb(62 242 168/.45)}
+.sprob h3{margin:4px 0 6px}
+.sans{display:flex;gap:10px;flex-wrap:wrap}
+.sans input{flex:1 1 180px;font:16px/1.5 Inter,sans-serif;color:var(--ink);background:rgb(4 6 15/.6);border:1px solid rgb(125 140 255/.3);border-radius:12px;padding:10px 13px}
+.sans input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgb(54 226 255/.18)}
+.sarc{margin-bottom:14px}
+.lb{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.lb li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;grid-template-areas:"r n s" "r m m";gap:0 10px;align-items:center;padding:8px 10px;border-radius:12px;background:rgb(255 255 255/.03)}
+.lb li.me{background:rgb(54 226 255/.1);box-shadow:inset 0 0 0 1px rgb(54 226 255/.4)}
+.lb .rk{grid-area:r;font:700 16px 'Space Grotesk',sans-serif;color:var(--cyan);text-align:center}
+.lb .nm{grid-area:n;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb .sc{grid-area:s;font:600 14px 'JetBrains Mono',monospace;color:var(--sun)}
+.lb small{grid-area:m;color:var(--soft);font-size:12.5px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+.badge{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:20px;border:1px solid var(--line);background:var(--glass);opacity:.62;filter:grayscale(.7)}
+.badge.ok{opacity:1;filter:none;border-color:rgb(255 201 74/.45);box-shadow:0 0 30px -12px rgb(255 201 74/.5)}
+.badge .bico{width:52px;height:52px}
+.badge.ok .bico{background:linear-gradient(135deg,var(--sun),var(--coral))}
+.badge small{color:var(--soft);font-size:13.5px}
+.badge .bv{font:600 12.5px 'JetBrains Mono',monospace}
+@media print{.top,.rub,footer,#space,.hero,.subnav,#pout .btn,.grid2>.panel:first-child{display:none!important}.grid2{display:block}body{background:#fff;color:#000}.panel{background:none!important;border:none}a{color:#000}}
+.field .chk input,.plan .chk input{width:42px;flex:none;padding:0;border:0;min-height:0}
+.pweak .chk{align-items:flex-start}
+/*THEME-END*/
+/* Propre au défi des intégrales */
+.pts{display:inline-flex;align-items:center;gap:6px;font:700 15px 'Space Grotesk',Sora,sans-serif;color:#fff;background:linear-gradient(135deg,rgb(255 201 74/.22),rgb(255 107 139/.18));border:1px solid rgb(255 201 74/.45);border-radius:999px;padding:6px 12px;min-height:38px;font-variant-numeric:tabular-nums;text-decoration:none}
+.pts svg{color:var(--sun)}
+.pts.bump{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.tier{margin-top:34px}.tier:first-child{margin-top:8px}
+.tier>header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px;margin-bottom:12px}
+.tier>header h3{margin:0;display:flex;align-items:center;gap:10px}
+.tier>header h3 i{width:12px;height:12px;border-radius:4px;background:var(--tc);box-shadow:0 0 14px var(--tc)}
+.tier>header p{margin:2px 0 0;color:var(--soft);font-size:14.5px}
+.tier>header .meta{color:var(--soft);font-size:14px;white-space:nowrap}
+.tier .meter{margin:0 0 14px}
+.tier .meter i{background:var(--tc)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px}
+.tile{position:relative;aspect-ratio:1;display:grid;place-items:center;border-radius:12px;font:700 16px 'Space Grotesk',Sora,sans-serif;border:1px solid var(--line);background:var(--glass);color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
+a.tile:hover{transform:translateY(-2px);border-color:var(--tc);box-shadow:0 0 22px -6px var(--tc)}
+.tile.ok{border-color:color-mix(in srgb,var(--tc) 70%,transparent);background:color-mix(in srgb,var(--tc) 14%,transparent);color:#fff}
+.tile.ok::after{content:"";position:absolute;right:5px;top:5px;width:7px;height:7px;border-radius:50%;background:var(--tc)}
+.tile.cor::after{background:var(--soft)}
+.tile.cur{border-color:var(--tc);color:#fff;box-shadow:0 0 0 1px var(--tc),0 0 26px -4px var(--tc);animation:beat 2.2s ease-in-out infinite}
+@keyframes beat{50%{box-shadow:0 0 0 1px var(--tc),0 0 38px 0 var(--tc)}}
+.tile.lock{color:rgb(170 180 226/.45);border-style:dashed;cursor:not-allowed}
+.tile.lock svg{position:absolute;right:4px;bottom:4px;width:11px;height:11px;opacity:.6}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.rules .panel{padding:18px 20px}
+.rules h3{display:flex;gap:8px;align-items:center}
+.rules p,.rules ul{margin:0;color:var(--soft);font-size:15px}.rules ul{padding-left:18px}
+.rules code,.how code{background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font:13.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+.stage{max-width:880px;margin:0 auto}
+.icard{padding:clamp(20px,4vw,40px)!important;border-radius:24px;position:relative;overflow:hidden}
+.ihead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.chip.t{border-color:var(--tc);color:#fff;background:color-mix(in srgb,var(--tc) 18%,transparent)}
+.big{font-size:clamp(19px,2.6vw,26px);margin:18px 0 22px;overflow-x:auto;overflow-y:hidden;padding:6px 0}
+.big mjx-container[display=true]{margin:0!important}
+.ans{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.ans input{flex:1 1 260px;min-height:52px;border-radius:14px;border:1px solid var(--line);background:rgb(4 6 15/.6);color:#fff;font:500 19px Inter,sans-serif;padding:0 16px;outline:none;transition:border-color .2s,box-shadow .2s}
+.ans input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgb(54 226 255/.18)}
+.ans input:disabled{opacity:.7}
+.ans .btn{min-height:52px}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.keys button{min-width:44px;min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.keys button:hover{border-color:var(--cyan)}
+.read{color:var(--soft);font-size:14px;margin:8px 0 0;min-height:22px;font-variant-numeric:tabular-nums}
+.fb{margin:14px 0 0;padding:12px 16px;border-radius:14px;font-weight:600;display:none}
+.fb.show{display:block;animation:fade .3s}
+.fb.ok{background:rgb(62 242 168/.12);border:1px solid rgb(62 242 168/.45);color:#b8ffe0}
+.fb.no{background:rgb(255 107 139/.1);border:1px solid rgb(255 107 139/.4);color:#ffc2cf}
+.fb.mid{background:rgb(255 201 74/.1);border:1px solid rgb(255 201 74/.4);color:#ffe3a3}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.tools .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none!important}
+.reveal{margin-top:18px;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--surf);animation:fade .35s}
+.reveal b.k{display:block;font:700 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.reveal.h b.k{color:var(--sun)}.reveal.s b.k{color:var(--coral)}
+.reveal p{margin:0}
+.stepnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.burst{position:absolute;left:50%;top:50%;pointer-events:none}
+.burst i{position:absolute;width:8px;height:8px;border-radius:2px;animation:fly .9s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes fly{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
+.gain{position:absolute;right:24px;top:18px;font:700 26px 'Space Grotesk',Sora,sans-serif;color:var(--sun);animation:gain 1.4s ease-out forwards;pointer-events:none}
+@keyframes gain{from{transform:translateY(10px);opacity:0}20%{opacity:1}to{transform:translateY(-40px);opacity:0}}
+.locked{text-align:center;padding:40px 20px!important}
+.locked svg{width:44px;height:44px;color:var(--soft)}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.xc{display:flex;flex-direction:column;gap:10px;padding:20px!important;border-radius:20px}
+.xc .teaser{font-size:15px;min-height:74px;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:rgb(4 6 15/.45);padding:8px}
+.xc.lk .teaser>*{filter:blur(6px);opacity:.7;user-select:none}
+.xc b.nm{font:700 18px 'Space Grotesk',Sora,sans-serif}
+.xc .row2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto}
+.cost{font:700 15px 'Space Grotesk',Sora,sans-serif;color:var(--sun)}
+.xc.ok{box-shadow:0 0 0 1px rgb(62 242 168/.4),0 0 30px -12px rgb(62 242 168/.7)}
+.need{color:var(--soft);font-size:13.5px}
+.hfig .fig{aspect-ratio:4/3}
+.rank{color:var(--sun)}
+.reset{background:none;border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:8px 14px;cursor:pointer;font:600 14px Inter,sans-serif}
+.reset.arm{border-color:var(--coral);color:var(--coral)}
+@media(max-width:560px){.tiles{grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}.tile{font-size:14px}.top nav .hide-s{display:none}}
+.flame{display:inline-flex;align-items:center;gap:5px;font:700 15px 'Space Grotesk',Sora,sans-serif;color:#fff;border-radius:999px;padding:6px 11px;min-height:38px;border:1px solid rgb(255 140 80/.45);background:rgb(255 120 60/.14);text-decoration:none}
+.flame svg{color:#ff8a4c}.flame.off{opacity:.55;filter:grayscale(.7)}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.hub .panel{padding:20px!important;border-radius:20px;display:flex;flex-direction:column;gap:8px}
+.hub .panel h3{margin:0;display:flex;align-items:center;gap:8px}
+.hub .panel p{margin:0;color:var(--soft);font-size:15px}
+.hub .panel .btn{align-self:flex-start;margin-top:auto}
+.big-n{font:700 34px/1 'Space Grotesk',Sora,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.timer{font:700 clamp(26px,4vw,38px)/1 'Space Grotesk',Sora,sans-serif;font-variant-numeric:tabular-nums;color:var(--cyan);letter-spacing:.02em}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.tabs button{border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:999px;padding:8px 16px;font:600 14.5px Inter,sans-serif;cursor:pointer;min-height:40px}
+.tabs button[aria-pressed=true]{background:#4d66ff;border-color:#4d66ff;color:#fff}
+.lb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.lb li{display:grid;grid-template-columns:44px 36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--line)}
+.lb li.me{border-color:var(--cyan);box-shadow:0 0 22px -8px var(--cyan)}
+.lb .pos{font:700 18px 'Space Grotesk',Sora,sans-serif;text-align:center;color:var(--soft)}
+.lb li:nth-child(1) .pos{color:#ffd76a}.lb li:nth-child(2) .pos{color:#dfe6ff}.lb li:nth-child(3) .pos{color:#ffab7a}
+.lb img{width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--surf)}
+.lb .who b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb .who small{color:var(--soft);font-size:13px}
+.lb .sc{font:700 18px 'Space Grotesk',Sora,sans-serif;font-variant-numeric:tabular-nums;text-align:right}
+.lb .sc small{display:block;font:500 12px Inter,sans-serif;color:var(--soft)}
+.league{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--lc)}
+.league i{width:10px;height:10px;border-radius:3px;background:var(--lc);box-shadow:0 0 10px var(--lc);transform:rotate(45deg)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.badge{display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--glass)}
+.badge .ic{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;font:700 18px 'Space Grotesk',Sora,sans-serif;background:rgb(255 201 74/.16);color:var(--sun);border:1px solid rgb(255 201 74/.4)}
+.badge b{display:block;font-size:14.5px}.badge small{color:var(--soft);font-size:12.5px;line-height:1.35;display:block}
+.badge.no{opacity:.42}.badge.no .ic{background:var(--surf);color:var(--soft);border-color:var(--line)}
+.note2{padding:12px 16px;border-radius:14px;border:1px solid rgb(255 201 74/.35);background:rgb(255 201 74/.08);color:#ffe3a3;font-size:14.5px;margin:0 0 16px}
+.pion{font-size:13px;color:var(--sun)}
+.bonus{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bonus span{font:600 12.5px Inter,sans-serif;border-radius:999px;padding:3px 9px;border:1px solid var(--line);color:var(--soft)}
+.bonus span.on{border-color:var(--sun);color:var(--sun)}
+.lgbar{height:8px;border-radius:99px;background:var(--surf);overflow:hidden;margin:6px 0}
+.lgbar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),#8c9eff)}
+@media(max-width:560px){.lb li{grid-template-columns:30px 30px minmax(0,1fr) auto;gap:8px;padding:8px 10px}.lb img{width:30px;height:30px}.top nav .hide-m{display:none}}
+#mini .lb li{grid-template-columns:26px minmax(0,1fr) auto;padding:8px 10px;gap:8px}#mini .lb img,#mini .who small{display:none}#mini .sc{font-size:15px}#mini .sc small{display:none}
+
+.obar{position:relative;z-index:40;padding:10px max(5vw,16px);background:rgb(255 201 74/.1);border-bottom:1px solid rgb(255 201 74/.35);color:#ffe3a3;font-size:14.5px}
+.obar.on{background:rgb(255 107 139/.14);border-color:rgb(255 107 139/.45);color:#ffd0da}
+.obar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.obar .btn{min-height:38px;padding:0 16px;font-size:14px}
+</style>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#accueil"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#8c9eff" stroke-width="2"/><path d="M19.5 7.5c-2.2-1-3.6.6-4 3l-2.4 11c-.5 2.4-1.9 3.6-4 3" fill="none" stroke="#ff7a8c" stroke-width="2" stroke-linecap="round"/></svg>Maths<em>Prépa</em>&nbsp;· Intégrales</a>
+  <nav><a href="#parcours" data-nav="home">Parcours</a><a href="#jour" data-nav="jour" class="hide-m">Défi du jour</a><a href="#classement" data-nav="lb">Classement</a><a href="#exclusives" data-nav="x" class="hide-m">Exclusives</a><button type="button" data-pal class="hide-s"><span class="kbd">Ctrl K</span></button><a class="flame" id="flame" href="#profil" aria-label="Série de jours"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.4 1.2-3.8 2.3-5 .2 1.6.9 2.6 2 3 0-3.4-.6-6.1.7-9z"/></svg><span>0</span></a><a class="pts" id="pts" href="#profil" aria-label="Vos points"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>0</span></a></nav>
+</div><div class="readbar"></div></header>
+
+<main id="view"><noscript><p style="padding:40px 20px;text-align:center">Ce site a besoin de JavaScript : active-le dans ton navigateur.</p></noscript></main>
+
+<footer class="band"><div class="wrap"><span>Défi des intégrales · 150 intégrales classées par difficulté, un défi du jour et 20 exclusives, toutes corrigées et vérifiées par un calcul numérique. Votre progression est enregistrée dans ce navigateur.</span><span><a href="index.html">Site complet</a> : cours, DS, formulaire, olympiades, quant, Riemann</span><span class="fcontact"><a href="mailto:adamelmekkaoui01@gmail.com">adamelmekkaoui01@gmail.com</a> · <a class="insta" href="https://www.instagram.com/adam_o_ne/" target="_blank" rel="noopener">Instagram @adam_o_ne</a></span></div></footer>
+
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],macros:{N:'\\mathbb N',Z:'\\mathbb Z',Q:'\\mathbb Q',R:'\\mathbb R',C:'\\mathbb C'}},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<script>
+{
+/*UI-START*/
+/* Interactions partagées (site principal et olympiades). build.py le recopie entre les marqueurs UI. */
+const UI={};
+UI.reduce=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
+UI.norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+UI.esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+UI.lvl=s=>`<span class="lvl" data-s="${s}" role="img" aria-label="difficulté ${s} sur 3">${[1,2,3].map(k=>`<i class="${k<=s?'f':''}"></i>`).join('')}</span>`;
+UI.seg=el=>{if(!el)return;let ind=el.querySelector('.ind');if(!ind){ind=document.createElement('span');ind.className='ind';el.prepend(ind)}
+  const b=el.querySelector('[aria-pressed=true]');if(!b)return;
+  Object.assign(ind.style,{left:b.offsetLeft+'px',top:b.offsetTop+'px',width:b.offsetWidth+'px',height:b.offsetHeight+'px'})};
+UI.count=root=>root.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count;
+  if(UI.reduce||!to){el.textContent=to;return}const t0=performance.now(),d=900;
+  const step=t=>{const k=Math.min(1,(t-t0)/d);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+UI.meters=root=>requestAnimationFrame(()=>requestAnimationFrame(()=>root.querySelectorAll('.meter i[data-w]').forEach(i=>i.style.width=i.dataset.w+'%')));
+UI.glow=root=>root.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+UI.enter=root=>root.querySelectorAll('[data-rise]').forEach((el,i)=>{el.classList.add('rise');el.style.setProperty('--i',Math.min(i,14))});
+UI.swap=view=>{view.classList.remove('swap');void view.offsetWidth;view.classList.add('swap')};
+UI.bar=document.querySelector('.readbar');
+UI.spyObs=null;UI.spyL=[];UI.spyT=[];
+UI.spy=(links,targets)=>{UI.spyL=links;UI.spyT=targets.filter(Boolean);UI.spyNow()};
+UI.spyNow=()=>{if(!UI.spyT.length||!UI.spyT[0].isConnected)return;let cur=UI.spyT[0];
+  for(const t of UI.spyT){if(t.getBoundingClientRect().top<140)cur=t;else break}
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=UI.spyT[UI.spyT.length-1];
+  UI.spyL.forEach(a=>a.classList.toggle('on',a.getAttribute('data-to')===cur.id))};
+UI.onScroll=()=>{UI.spyNow();if(!UI.bar)return;const a=document.querySelector('article.doc');if(!a){UI.bar.style.transform='scaleX(0)';return}
+  const r=a.getBoundingClientRect(),h=r.height-innerHeight*.6;UI.bar.style.transform=`scaleX(${Math.max(0,Math.min(1,-r.top/(h>0?h:1)))})`};
+addEventListener('scroll',UI.onScroll,{passive:true});
+UI.palette=(getItems)=>{
+  let box=null,sel=0,list=[];
+  const close=()=>{if(box){box.remove();box=null}};
+  const draw=q=>{const n=UI.norm(q.trim());const all=getItems();
+    list=(n?all.filter(it=>UI.norm(it.t+' '+(it.sub||'')+' '+(it.k||'')).includes(n)):all).slice(0,40);sel=0;
+    box.querySelector('ul').innerHTML=list.length?list.map((it,i)=>`<li><a href="${it.href}" data-i="${i}" class="${i?'':'on'}"><span>${UI.esc(it.t)}</span><small>${UI.esc(it.sub||'')}</small></a></li>`).join(''):`<li class="empty">Aucun résultat</li>`};
+  const mark=()=>box.querySelectorAll('li a').forEach((a,i)=>{a.classList.toggle('on',i===sel);if(i===sel)a.scrollIntoView({block:'nearest'})});
+  const open=()=>{if(box)return;box=document.createElement('div');box.className='pal';
+    box.innerHTML=`<div class="palbox" role="dialog" aria-label="Recherche"><input id="palq" type="search" placeholder="Chercher un chapitre, un théorème, une notion…" autocomplete="off"><ul></ul></div>`;
+    document.body.appendChild(box);const inp=box.querySelector('input');draw('');inp.focus();
+    inp.oninput=()=>draw(inp.value);
+    box.onclick=e=>{if(e.target===box)close();if(e.target.closest('a'))setTimeout(close,0)};
+    inp.onkeydown=e=>{if(e.key==='ArrowDown'){sel=Math.min(sel+1,list.length-1);mark();e.preventDefault()}
+      else if(e.key==='ArrowUp'){sel=Math.max(sel-1,0);mark();e.preventDefault()}
+      else if(e.key==='Enter'&&list[sel]){const h=list[sel].href;if(h[0]==='#')location.hash=h.slice(1);else if(/^https:/.test(h))window.open(h,'_blank','noopener');else location.href=h;close()}
+      else if(e.key==='Escape')close()}};
+  addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();box?close():open()}else if(e.key==='Escape')close()});
+  document.querySelectorAll('[data-pal]').forEach(b=>b.onclick=open);
+  return{open,close}};
+UI.loop=(canvas,drawFn)=>{let W=0,H=0,raf=0,t0=performance.now(),alive=true;
+  const size=()=>{const r=canvas.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;canvas.width=W*d;canvas.height=H*d;canvas.getContext('2d').setTransform(d,0,0,d,0,0)};
+  const ro=new ResizeObserver(()=>{size();if(UI.reduce)drawFn(canvas.getContext('2d'),W,H,0)});ro.observe(canvas);size();
+  let vis=true;const io=window.IntersectionObserver?new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting}):null;if(io)io.observe(canvas);
+  const tick=t=>{if(!alive)return;if(!canvas.isConnected){alive=false;ro.disconnect();if(io)io.disconnect();return}
+    if(!document.hidden&&vis)drawFn(canvas.getContext('2d'),W,H,(t-t0)/1000);raf=requestAnimationFrame(tick)};
+  if(UI.reduce)drawFn(canvas.getContext('2d'),W,H,0);else raf=requestAnimationFrame(tick);
+  return{redraw:()=>drawFn(canvas.getContext('2d'),W,H,UI.reduce?0:(performance.now()-t0)/1000),stop:()=>{alive=false;ro.disconnect();if(io)io.disconnect();cancelAnimationFrame(raf)}}};
+/* Couche futuriste : constellation en fond, halo qui suit le pointeur, cartes inclinées, titres décodés */
+UI.space=()=>{let cv=document.getElementById('space');if(!cv){cv=document.createElement('canvas');cv.id='space';cv.setAttribute('aria-hidden','true');document.body.prepend(cv)}
+  const g=cv.getContext('2d');let W=0,H=0,P=[],mx=-1e4,my=-1e4,seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+    const n=Math.round(Math.min(90,W*H/16000));P=[];for(let i=0;i<n;i++)P.push({x:rnd()*W,y:rnd()*H,vx:(rnd()-.5)*.25,vy:(rnd()-.5)*.25,r:.6+rnd()*1.4,h:rnd()})};
+  const draw=()=>{g.clearRect(0,0,W,H);
+    for(const p of P){if(!UI.reduce){p.x+=2*p.vx;p.y+=2*p.vy;if(p.x<0)p.x+=W;if(p.x>W)p.x-=W;if(p.y<0)p.y+=H;if(p.y>H)p.y-=H}}
+    for(let i=0;i<P.length;i++){const a=P[i];for(let j=i+1;j<P.length;j++){const b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120){g.strokeStyle=`rgba(125,150,255,${(1-d/120)*.18})`;g.lineWidth=1;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}
+      const dm=Math.hypot(a.x-mx,a.y-my);if(dm<170){g.strokeStyle=`rgba(54,226,255,${(1-dm/170)*.45})`;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(mx,my);g.stroke()}
+      g.fillStyle=a.h>.8?'rgba(255,140,170,.8)':a.h>.45?'rgba(54,226,255,.75)':'rgba(200,210,255,.7)';g.beginPath();g.arc(a.x,a.y,a.r,0,7);g.fill()}};
+  addEventListener('resize',()=>{size();draw()});size();draw();
+  let pq=0;const de=document.documentElement.style;
+  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(!pq)pq=requestAnimationFrame(()=>{pq=0;de.setProperty('--cx',mx+'px');de.setProperty('--cy',my+'px');if(UI.reduce)draw()})},{passive:true});
+  if(!UI.reduce){let last=0;const tick=t=>{if(!document.hidden&&t-last>=32){last=t;draw()}requestAnimationFrame(tick)};requestAnimationFrame(tick)}};
+UI.tilt=root=>{if(UI.reduce||!matchMedia('(hover:hover)').matches)return;root.querySelectorAll('.card').forEach(c=>{
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--ry',(x*8).toFixed(2)+'deg');c.style.setProperty('--rx',(-y*8).toFixed(2)+'deg')});
+  c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')})})};
+UI.decode=el=>{if(!el||UI.reduce)return;const txt=el.textContent,G='∑∫∂∇πλΩ∞≈√αβγ01';let f=0;const N=22;
+  const step=()=>{f++;el.textContent=txt.split('').map((ch,i)=>ch===' '||i<txt.length*f/N?ch:G[(i*7+f)%G.length]).join('');if(f<N)requestAnimationFrame(step);else el.textContent=txt};
+  el.setAttribute('aria-label',txt);requestAnimationFrame(step)};
+/* Barre des rubriques commune à tout le site, et liens de contact */
+UI.MAIN='index.html';UI.INTEG='integrales.html';
+UI.MAIL='adamelmekkaoui01@gmail.com';UI.INSTA='https://www.instagram.com/adam_o_ne/';
+UI.igIcon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
+UI.hub=cur=>{const top=document.querySelector('.top');if(!top||top.querySelector('.rub'))return;
+  const m=cur==='main'?'':'index.html';
+  const L=cur==='integrales'?[['integrales','Défi des intégrales','#parcours'],['site','Site complet : cours, DS, olympiades, quant, Riemann',UI.MAIN]]:
+    [['accueil','Cours',m+'#accueil'],['ds','DS',m+'#ds'],['colles','Colles',m+'#colles'],['oraux','Oraux',m+'#oraux'],['formulaire','Formulaire',m+'#formulaire'],['reviser','Réviser',m+'#reviser'],['comprendre','Comprendre',m+'#comprendre'],['semaine','Problème de la semaine',m+'#semaine'],['concours','Concours',m+'#concours'],['olympiades','Olympiades','olympiades.html'],['quant','Quant','quant.html'],['riemann','Riemann','riemann.html'],['integrales','Intégrales',UI.INTEG],['progression','Progression',m+'#progression'],['contact','Contact',m+'#contact']];
+  const nav=document.createElement('nav');nav.className='rub';nav.setAttribute('aria-label','Rubriques du site');
+  nav.innerHTML='<div class="wrap">'+L.map(([k,t,h])=>{const out=/^https:/.test(h);
+    return `<a href="${h}"${out?' target="_blank" rel="noopener"':''}${cur==='main'&&!out?` data-nav="${k}"`:''}${k===cur?' class="on" aria-current="page"':''}>${t}</a>`}).join('')+'</div>';
+  top.querySelector('.wrap').after(nav);
+  const on=nav.querySelector('.on');if(on)nav.firstChild.scrollLeft=on.offsetLeft-70};
+UI.hubStat=(key,CH,nDone)=>{try{localStorage.setItem('hub-'+key,JSON.stringify({d:CH.reduce((a,c)=>a+nDone(c.id),0),t:CH.reduce((a,c)=>a+c.n,0),c:CH.map(c=>[c.id,c.t,nDone(c.id),c.n])}))}catch(e){}};
+/*UI-END*/
+const D={"I": [{"id": "a1", "i": "\\int_0^1 x^2\\,dx", "r": "\\frac13", "v": 0.3333333333333333, "h": "Une primitive de \\(x^2\\) est \\(\\frac{x^3}{3}\\).", "s": "\\(\\displaystyle\\int_0^1 x^2\\,dx=\\Big[\\tfrac{x^3}{3}\\Big]_0^1=\\frac13.\\)", "t": 0, "p": 10}, {"id": "a2", "i": "\\int_1^2 \\frac{dx}{x}", "r": "\\ln 2", "v": 0.6931471805599453, "h": "Une primitive de \\(\\frac1x\\) sur \\(]0,+\\infty[\\) est \\(\\ln x\\).", "s": "\\(\\big[\\ln x\\big]_1^2=\\ln 2-\\ln 1=\\ln 2.\\)", "t": 0, "p": 10}, {"id": "a3", "i": "\\int_0^{\\pi/2}\\cos x\\,dx", "r": "1", "v": 1.0, "h": "Une primitive de \\(\\cos\\) est \\(\\sin\\).", "s": "\\(\\big[\\sin x\\big]_0^{\\pi/2}=1-0=1.\\)", "t": 0, "p": 10}, {"id": "a4", "i": "\\int_0^1 e^x\\,dx", "r": "e-1", "v": 1.7182818284590453, "h": "L'exponentielle est sa propre primitive.", "s": "\\(\\big[e^x\\big]_0^1=e-1.\\)", "t": 0, "p": 10}, {"id": "a5", "i": "\\int_0^1 (3x^2+2x+1)\\,dx", "r": "3", "v": 3.0, "h": "Intégrez terme à terme (linéarité).", "s": "\\(\\big[x^3+x^2+x\\big]_0^1=3.\\)", "t": 0, "p": 10}, {"id": "a6", "i": "\\int_1^4 \\sqrt x\\,dx", "r": "\\frac{14}{3}", "v": 4.666666666666667, "h": "\\(\\sqrt x=x^{1/2}\\), donc une primitive est \\(\\frac23x^{3/2}\\).", "s": "\\(\\frac23\\big[x^{3/2}\\big]_1^4=\\frac23(8-1)=\\frac{14}3.\\)", "t": 0, "p": 10}, {"id": "a7", "i": "\\int_0^1 \\frac{dx}{1+x^2}", "r": "\\frac{\\pi}{4}", "v": 0.7853981633974483, "h": "Pensez à la dérivée de \\(\\arctan\\).", "s": "\\(\\big[\\arctan x\\big]_0^1=\\frac\\pi4.\\)", "t": 0, "p": 10}, {"id": "a8", "i": "\\int_0^{\\pi}\\sin x\\,dx", "r": "2", "v": 2.0, "h": "Une primitive de \\(\\sin\\) est \\(-\\cos\\).", "s": "\\(\\big[-\\cos x\\big]_0^\\pi=1+1=2.\\)", "t": 0, "p": 10}, {"id": "a9", "i": "\\int_0^{1/2}\\frac{dx}{\\sqrt{1-x^2}}", "r": "\\frac{\\pi}{6}", "v": 0.5235987755982989, "h": "Pensez à la dérivée de \\(\\arcsin\\).", "s": "\\(\\big[\\arcsin x\\big]_0^{1/2}=\\frac\\pi6.\\)", "t": 0, "p": 10}, {"id": "a10", "i": "\\int_0^1 e^{2x}\\,dx", "r": "\\frac{e^2-1}{2}", "v": 3.194528049465325, "h": "Une primitive de \\(e^{ax}\\) est \\(\\frac{e^{ax}}a\\).", "s": "\\(\\frac12\\big[e^{2x}\\big]_0^1=\\frac{e^2-1}2.\\)", "t": 0, "p": 10}, {"id": "a11", "i": "\\int_0^{\\pi/4}\\frac{dx}{\\cos^2 x}", "r": "1", "v": 1.0, "h": "Quelle fonction a pour dérivée \\(\\frac1{\\cos^2}\\) ?", "s": "\\((\\tan)'=\\frac1{\\cos^2}\\), donc l'intégrale vaut \\(\\tan\\frac\\pi4-\\tan0=1.\\)", "t": 0, "p": 10}, {"id": "a12", "i": "\\int_1^2\\frac{dx}{x^2}", "r": "\\frac12", "v": 0.5, "h": "Une primitive de \\(x^{-2}\\) est \\(-x^{-1}\\).", "s": "\\(\\big[-\\tfrac1x\\big]_1^2=-\\frac12+1=\\frac12.\\)", "t": 0, "p": 10}, {"id": "a13", "i": "\\int_0^1 (x+1)^3\\,dx", "r": "\\frac{15}{4}", "v": 3.75, "h": "Inutile de développer : une primitive est \\(\\frac{(x+1)^4}4\\).", "s": "\\(\\big[\\tfrac{(x+1)^4}{4}\\big]_0^1=\\frac{16-1}4=\\frac{15}4.\\)", "t": 0, "p": 10}, {"id": "a14", "i": "\\int_0^1\\frac{2x}{1+x^2}\\,dx", "r": "\\ln 2", "v": 0.6931471805599453, "h": "Le numérateur est la dérivée du dénominateur : forme \\(\\frac{u'}u\\).", "s": "\\(\\big[\\ln(1+x^2)\\big]_0^1=\\ln 2.\\)", "t": 0, "p": 10}, {"id": "a15", "i": "\\int_0^{\\pi/2}\\sin x\\cos x\\,dx", "r": "\\frac12", "v": 0.5, "h": "Forme \\(u'u\\) avec \\(u=\\sin x\\).", "s": "\\(\\big[\\tfrac{\\sin^2x}2\\big]_0^{\\pi/2}=\\frac12.\\)", "t": 0, "p": 10}, {"id": "a16", "i": "\\int_0^1 x\\,e^{x^2}\\,dx", "r": "\\frac{e-1}{2}", "v": 0.8591409142295227, "h": "Forme \\(\\frac12u'e^u\\) avec \\(u=x^2\\).", "s": "\\(\\big[\\tfrac12e^{x^2}\\big]_0^1=\\frac{e-1}2.\\)", "t": 0, "p": 10}, {"id": "a17", "i": "\\int_0^{\\ln 2}\\frac{e^x}{1+e^x}\\,dx", "r": "\\ln\\frac32", "v": 0.4054651081081644, "h": "Encore une forme \\(\\frac{u'}u\\).", "s": "\\(\\big[\\ln(1+e^x)\\big]_0^{\\ln2}=\\ln3-\\ln2=\\ln\\frac32.\\)", "t": 0, "p": 10}, {"id": "a18", "i": "\\int_1^e\\frac{\\ln x}{x}\\,dx", "r": "\\frac12", "v": 0.5, "h": "Forme \\(u'u\\) avec \\(u=\\ln x\\).", "s": "\\(\\big[\\tfrac{\\ln^2x}2\\big]_1^e=\\frac12.\\)", "t": 0, "p": 10}, {"id": "a19", "i": "\\int_0^{\\pi/2}\\cos^2x\\,dx", "r": "\\frac{\\pi}{4}", "v": 0.7853981633974483, "h": "Linéarisez : \\(\\cos^2x=\\frac{1+\\cos 2x}2\\).", "s": "\\(\\displaystyle\\int_0^{\\pi/2}\\frac{1+\\cos2x}2dx=\\Big[\\frac x2+\\frac{\\sin2x}4\\Big]_0^{\\pi/2}=\\frac\\pi4.\\)", "t": 0, "p": 10}, {"id": "a20", "i": "\\int_0^{\\pi/3}\\tan x\\,dx", "r": "\\ln 2", "v": 0.6931471805599453, "h": "\\(\\tan x=\\frac{\\sin x}{\\cos x}=-\\frac{u'}{u}\\) avec \\(u=\\cos x\\).", "s": "\\(\\big[-\\ln\\cos x\\big]_0^{\\pi/3}=-\\ln\\frac12=\\ln2.\\)", "t": 0, "p": 10}, {"id": "b1", "i": "\\int_0^2 (x^3-x)\\,dx", "r": "2", "v": 2.0, "h": "Intégrez terme à terme.", "s": "\\(\\big[\\tfrac{x^4}4-\\tfrac{x^2}2\\big]_0^2=4-2=2.\\)", "t": 0, "p": 10}, {"id": "b2", "i": "\\int_0^{\\pi/6}\\cos 3x\\,dx", "r": "\\frac13", "v": 0.3333333333333333, "h": "Une primitive de \\(\\cos(ax)\\) est \\(\\frac{\\sin(ax)}a\\).", "s": "\\(\\big[\\tfrac{\\sin3x}3\\big]_0^{\\pi/6}=\\frac{\\sin(\\pi/2)}3=\\frac13.\\)", "t": 0, "p": 10}, {"id": "b3", "i": "\\int_1^8\\frac{dx}{\\sqrt[3]{x}}", "r": "\\frac92", "v": 4.5, "h": "\\(\\frac1{\\sqrt[3]x}=x^{-1/3}\\).", "s": "\\(\\big[\\tfrac32x^{2/3}\\big]_1^8=\\frac32(4-1)=\\frac92.\\)", "t": 0, "p": 10}, {"id": "b4", "i": "\\int_0^1\\frac{dx}{2x+1}", "r": "\\frac{\\ln 3}{2}", "v": 0.5493061443340549, "h": "Une primitive de \\(\\frac1{ax+b}\\) est \\(\\frac1a\\ln|ax+b|\\).", "s": "\\(\\frac12\\big[\\ln(2x+1)\\big]_0^1=\\frac{\\ln3}2.\\)", "t": 0, "p": 10}, {"id": "b5", "i": "\\int_0^{\\pi}\\sin^2x\\,dx", "r": "\\frac{\\pi}{2}", "v": 1.5707963267948966, "h": "Linéarisez : \\(\\sin^2x=\\frac{1-\\cos2x}2\\).", "s": "\\(\\big[\\tfrac x2-\\tfrac{\\sin2x}4\\big]_0^\\pi=\\frac\\pi2.\\)", "t": 0, "p": 10}, {"id": "b6", "i": "\\int_0^1 3^x\\,dx", "r": "\\frac{2}{\\ln 3}", "v": 1.8204784532536749, "h": "\\(3^x=e^{x\\ln3}\\).", "s": "\\(\\big[\\tfrac{3^x}{\\ln3}\\big]_0^1=\\frac{3-1}{\\ln3}=\\frac2{\\ln3}.\\)", "t": 0, "p": 10}, {"id": "b7", "i": "\\int_{-2}^{2}|x|\\,dx", "r": "4", "v": 4.0, "h": "Fonction paire : doublez l'intégrale sur \\([0,2]\\).", "s": "\\(2\\int_0^2x\\,dx=2\\cdot2=4\\) (deux triangles d'aire 2).", "t": 0, "p": 10}, {"id": "b8", "i": "\\int_0^{\\pi/2}\\sin 2x\\,dx", "r": "1", "v": 1.0, "h": "Une primitive de \\(\\sin2x\\) est \\(-\\frac{\\cos2x}2\\).", "s": "\\(\\big[-\\tfrac{\\cos2x}2\\big]_0^{\\pi/2}=\\frac12+\\frac12=1.\\)", "t": 0, "p": 10}, {"id": "a21", "i": "\\int_0^1 x\\,e^x\\,dx", "r": "1", "v": 1.0, "h": "Intégration par parties : dérivez \\(x\\), intégrez \\(e^x\\).", "s": "\\(\\big[xe^x\\big]_0^1-\\int_0^1e^x\\,dx=e-(e-1)=1.\\)", "t": 1, "p": 15}, {"id": "a22", "i": "\\int_1^e\\ln x\\,dx", "r": "1", "v": 1.0, "h": "IPP en écrivant \\(\\ln x=1\\cdot\\ln x\\).", "s": "\\(\\big[x\\ln x\\big]_1^e-\\int_1^e1\\,dx=e-(e-1)=1.\\)", "t": 1, "p": 15}, {"id": "a23", "i": "\\int_0^{\\pi}x\\sin x\\,dx", "r": "\\pi", "v": 3.141592653589793, "h": "IPP : dérivez \\(x\\).", "s": "\\(\\big[-x\\cos x\\big]_0^\\pi+\\int_0^\\pi\\cos x\\,dx=\\pi+0=\\pi.\\)", "t": 1, "p": 15}, {"id": "a24", "i": "\\int_0^{\\pi/2}x\\cos x\\,dx", "r": "\\frac{\\pi}{2}-1", "v": 0.5707963267948967, "h": "IPP : dérivez \\(x\\), intégrez \\(\\cos x\\).", "s": "\\(\\big[x\\sin x\\big]_0^{\\pi/2}-\\int_0^{\\pi/2}\\sin x\\,dx=\\frac\\pi2-1.\\)", "t": 1, "p": 15}, {"id": "a25", "i": "\\int_1^e x\\ln x\\,dx", "r": "\\frac{e^2+1}{4}", "v": 2.0972640247326626, "h": "IPP : intégrez \\(x\\), dérivez \\(\\ln x\\).", "s": "\\(\\big[\\tfrac{x^2}2\\ln x\\big]_1^e-\\int_1^e\\frac x2dx=\\frac{e^2}2-\\frac{e^2-1}4=\\frac{e^2+1}4.\\)", "t": 1, "p": 15}, {"id": "a26", "i": "\\int_0^1\\arctan x\\,dx", "r": "\\frac{\\pi}{4}-\\frac{\\ln 2}{2}", "v": 0.43882457311747564, "h": "IPP avec \\(1\\cdot\\arctan x\\), puis forme \\(\\frac{u'}u\\).", "s": "\\(\\big[x\\arctan x\\big]_0^1-\\int_0^1\\frac{x}{1+x^2}dx=\\frac\\pi4-\\frac12\\ln2.\\)", "t": 1, "p": 15}, {"id": "a27", "i": "\\int_0^1 x^2e^x\\,dx", "r": "e-2", "v": 0.7182818284590452, "h": "Deux IPP successives, ou cherchez une primitive \\((ax^2+bx+c)e^x\\).", "s": "Une primitive est \\((x^2-2x+2)e^x\\) (on vérifie en dérivant). D'où \\(e-2\\).", "t": 1, "p": 15}, {"id": "a28", "i": "\\int_0^1\\frac{dx}{x^2+3x+2}", "r": "\\ln\\frac43", "v": 0.2876820724517809, "h": "\\(x^2+3x+2=(x+1)(x+2)\\) : décomposez en éléments simples.", "s": "\\(\\frac1{(x+1)(x+2)}=\\frac1{x+1}-\\frac1{x+2}\\), d'où \\(\\big[\\ln\\frac{x+1}{x+2}\\big]_0^1=\\ln\\frac23-\\ln\\frac12=\\ln\\frac43.\\)", "t": 1, "p": 15}, {"id": "a29", "i": "\\int_2^3\\frac{dx}{x^2-1}", "r": "\\frac12\\ln\\frac32", "v": 0.2027325540540822, "h": "\\(\\frac1{x^2-1}=\\frac12\\Big(\\frac1{x-1}-\\frac1{x+1}\\Big)\\).", "s": "\\(\\frac12\\big[\\ln\\frac{x-1}{x+1}\\big]_2^3=\\frac12\\big(\\ln\\frac12-\\ln\\frac13\\big)=\\frac12\\ln\\frac32.\\)", "t": 1, "p": 15}, {"id": "a30", "i": "\\int_0^1\\frac{dx}{x^2+x+1}", "r": "\\frac{\\pi}{3\\sqrt3}", "v": 0.6045997880780726, "h": "Forme canonique : \\(x^2+x+1=(x+\\frac12)^2+\\frac34\\).", "s": "Une primitive est \\(\\frac2{\\sqrt3}\\arctan\\frac{2x+1}{\\sqrt3}\\). D'où \\(\\frac2{\\sqrt3}\\big(\\frac\\pi3-\\frac\\pi6\\big)=\\frac{\\pi}{3\\sqrt3}.\\)", "t": 1, "p": 15}, {"id": "a31", "i": "\\int_0^{\\pi/2}\\sin^3x\\,dx", "r": "\\frac23", "v": 0.6666666666666666, "h": "\\(\\sin^3x=(1-\\cos^2x)\\sin x\\) puis \\(u=\\cos x\\).", "s": "Avec \\(u=\\cos x\\) : \\(\\int_0^1(1-u^2)\\,du=1-\\frac13=\\frac23.\\)", "t": 1, "p": 15}, {"id": "a32", "i": "\\int_0^{\\pi/2}\\sin^2x\\cos^3x\\,dx", "r": "\\frac{2}{15}", "v": 0.13333333333333333, "h": "Puissance impaire de \\(\\cos\\) : posez \\(u=\\sin x\\).", "s": "\\(\\cos^3x=(1-\\sin^2x)\\cos x\\), donc l'intégrale vaut \\(\\int_0^1u^2(1-u^2)du=\\frac13-\\frac15=\\frac2{15}.\\)", "t": 1, "p": 15}, {"id": "a33", "i": "\\int_0^1\\sqrt{1-x^2}\\,dx", "r": "\\frac{\\pi}{4}", "v": 0.7853981633974483, "h": "Posez \\(x=\\sin t\\)… ou reconnaissez une aire.", "s": "C'est l'aire d'un quart de disque de rayon 1 : \\(\\frac\\pi4\\). Par le calcul : \\(\\int_0^{\\pi/2}\\cos^2t\\,dt=\\frac\\pi4.\\)", "t": 1, "p": 15}, {"id": "a34", "i": "\\int_0^3 x\\sqrt{x+1}\\,dx", "r": "\\frac{116}{15}", "v": 7.733333333333333, "h": "Posez \\(u=x+1\\).", "s": "\\(\\int_1^4(u-1)\\sqrt u\\,du=\\big[\\tfrac25u^{5/2}-\\tfrac23u^{3/2}\\big]_1^4=\\frac{62}5-\\frac{14}3=\\frac{116}{15}.\\)", "t": 1, "p": 15}, {"id": "a35", "i": "\\int_0^1x^3e^{x^2}\\,dx", "r": "\\frac12", "v": 0.5, "h": "Posez \\(u=x^2\\), puis une IPP.", "s": "Avec \\(u=x^2\\), \\(du=2x\\,dx\\) : \\(\\frac12\\int_0^1ue^u\\,du=\\frac12\\cdot1=\\frac12\\) (intégrale n°29).", "t": 1, "p": 15}, {"id": "a36", "i": "\\int_1^e\\ln^2x\\,dx", "r": "e-2", "v": 0.7182818284590452, "h": "IPP avec \\(1\\cdot\\ln^2x\\), puis l'intégrale n°30.", "s": "\\(\\big[x\\ln^2x\\big]_1^e-2\\int_1^e\\ln x\\,dx=e-2.\\)", "t": 1, "p": 15}, {"id": "a37", "i": "\\int_0^{\\pi}e^x\\sin x\\,dx", "r": "\\frac{e^{\\pi}+1}{2}", "v": 12.070346316389635, "h": "Deux IPP et on retombe sur l'intégrale, ou : \\(e^x\\sin x=\\mathrm{Im}\\,e^{(1+i)x}\\).", "s": "Une primitive est \\(\\frac{e^x(\\sin x-\\cos x)}2\\). D'où \\(\\frac{e^\\pi}2+\\frac12.\\)", "t": 1, "p": 15}, {"id": "a38", "i": "\\int_0^1\\ln(1+x)\\,dx", "r": "2\\ln2-1", "v": 0.38629436111989063, "h": "Posez \\(u=1+x\\) et utilisez une primitive de \\(\\ln\\).", "s": "\\(\\big[u\\ln u-u\\big]_1^2=2\\ln2-2+1=2\\ln2-1.\\)", "t": 1, "p": 15}, {"id": "a39", "i": "\\int_0^1\\arcsin x\\,dx", "r": "\\frac{\\pi}{2}-1", "v": 0.5707963267948967, "h": "IPP avec \\(1\\cdot\\arcsin x\\).", "s": "\\(\\big[x\\arcsin x\\big]_0^1-\\int_0^1\\frac{x}{\\sqrt{1-x^2}}dx=\\frac\\pi2-\\big[-\\sqrt{1-x^2}\\big]_0^1=\\frac\\pi2-1.\\)", "t": 1, "p": 15}, {"id": "a40", "i": "\\int_0^{\\pi/4}\\tan^2x\\,dx", "r": "1-\\frac{\\pi}{4}", "v": 0.2146018366025517, "h": "\\(\\tan^2=(1+\\tan^2)-1\\).", "s": "\\(\\big[\\tan x-x\\big]_0^{\\pi/4}=1-\\frac\\pi4.\\)", "t": 1, "p": 15}, {"id": "a41", "i": "\\int_0^{\\pi/2}\\frac{dx}{1+\\cos x}", "r": "1", "v": 1.0, "h": "\\(1+\\cos x=2\\cos^2\\frac x2\\).", "s": "\\(\\int_0^{\\pi/2}\\frac{dx}{2\\cos^2(x/2)}=\\big[\\tan\\frac x2\\big]_0^{\\pi/2}=1.\\)", "t": 1, "p": 15}, {"id": "a42", "i": "\\int_1^4\\frac{dx}{x+\\sqrt x}", "r": "2\\ln\\frac32", "v": 0.8109302162163288, "h": "Posez \\(u=\\sqrt x\\), donc \\(dx=2u\\,du\\).", "s": "\\(\\int_1^2\\frac{2u\\,du}{u^2+u}=2\\int_1^2\\frac{du}{u+1}=2\\ln\\frac32.\\)", "t": 1, "p": 15}, {"id": "a43", "i": "\\int_0^1\\frac{x^2}{1+x}\\,dx", "r": "\\ln 2-\\frac12", "v": 0.19314718055994531, "h": "Division euclidienne : \\(x^2=(x-1)(x+1)+1\\).", "s": "\\(\\int_0^1\\Big(x-1+\\frac1{1+x}\\Big)dx=\\frac12-1+\\ln2.\\)", "t": 1, "p": 15}, {"id": "a44", "i": "\\int_0^{\\ln\\sqrt3}\\frac{e^x}{1+e^{2x}}\\,dx", "r": "\\frac{\\pi}{12}", "v": 0.26179938779914946, "h": "Posez \\(u=e^x\\).", "s": "\\(\\int_1^{\\sqrt3}\\frac{du}{1+u^2}=\\frac\\pi3-\\frac\\pi4=\\frac\\pi{12}.\\)", "t": 1, "p": 15}, {"id": "a45", "i": "\\int_0^1\\frac{dx}{(1+x^2)^2}", "r": "\\frac14+\\frac{\\pi}{8}", "v": 0.6426990816987241, "h": "Posez \\(x=\\tan t\\) : \\(\\frac{dx}{(1+x^2)^2}=\\cos^2t\\,dt\\).", "s": "\\(\\int_0^{\\pi/4}\\cos^2t\\,dt=\\big[\\frac t2+\\frac{\\sin2t}4\\big]_0^{\\pi/4}=\\frac\\pi8+\\frac14.\\)", "t": 1, "p": 15}, {"id": "b9", "i": "\\int_0^1 x\\sqrt{1-x^2}\\,dx", "r": "\\frac13", "v": 0.3333333333333333, "h": "Forme \\(u'\\sqrt u\\) avec \\(u=1-x^2\\).", "s": "\\(\\big[-\\tfrac13(1-x^2)^{3/2}\\big]_0^1=\\frac13.\\)", "t": 1, "p": 15}, {"id": "b10", "i": "\\int_0^{\\pi/2}e^{\\sin x}\\cos x\\,dx", "r": "e-1", "v": 1.7182818284590453, "h": "Forme \\(u'e^u\\).", "s": "\\(\\big[e^{\\sin x}\\big]_0^{\\pi/2}=e-1.\\)", "t": 1, "p": 15}, {"id": "b11", "i": "\\int_1^2x^2\\ln x\\,dx", "r": "\\frac83\\ln2-\\frac79", "v": 1.0706147037154097, "h": "IPP : intégrez \\(x^2\\), dérivez \\(\\ln x\\).", "s": "\\(\\big[\\tfrac{x^3}3\\ln x\\big]_1^2-\\int_1^2\\frac{x^2}3dx=\\frac83\\ln2-\\frac79.\\)", "t": 1, "p": 15}, {"id": "b12", "i": "\\int_0^1\\frac{2x+3}{x^2+3x+2}\\,dx", "r": "\\ln 3", "v": 1.0986122886681098, "h": "Regardez bien le numérateur.", "s": "C'est \\(\\frac{u'}u\\) avec \\(u=x^2+3x+2\\) : \\(\\ln6-\\ln2=\\ln3.\\)", "t": 1, "p": 15}, {"id": "b13", "i": "\\int_0^{\\pi/4}\\frac{\\sin x}{\\cos^3x}\\,dx", "r": "\\frac12", "v": 0.5, "h": "Posez \\(u=\\cos x\\).", "s": "\\(\\big[\\tfrac1{2\\cos^2x}\\big]_0^{\\pi/4}=1-\\frac12=\\frac12.\\)", "t": 1, "p": 15}, {"id": "b14", "i": "\\int_0^1\\frac{x^2}{1+x^6}\\,dx", "r": "\\frac{\\pi}{12}", "v": 0.26179938779914946, "h": "Posez \\(u=x^3\\).", "s": "\\(\\frac13\\int_0^1\\frac{du}{1+u^2}=\\frac\\pi{12}.\\)", "t": 1, "p": 15}, {"id": "b15", "i": "\\int_0^{\\pi}x^2\\sin x\\,dx", "r": "\\pi^2-4", "v": 5.869604401089359, "h": "Deux IPP.", "s": "\\(\\big[-x^2\\cos x\\big]_0^\\pi+2\\int_0^\\pi x\\cos x\\,dx=\\pi^2+2\\big[x\\sin x+\\cos x\\big]_0^\\pi=\\pi^2-4.\\)", "t": 1, "p": 15}, {"id": "b16", "i": "\\int_{-1}^{1}\\frac{dx}{x^2+2x+5}", "r": "\\frac{\\pi}{8}", "v": 0.39269908169872414, "h": "\\(x^2+2x+5=(x+1)^2+4\\).", "s": "\\(\\frac12\\big[\\arctan\\tfrac{x+1}2\\big]_{-1}^1=\\frac12\\cdot\\frac\\pi4=\\frac\\pi8.\\)", "t": 1, "p": 15}, {"id": "a46", "i": "\\int_0^{+\\infty}x^2e^{-x}\\,dx", "r": "2", "v": 2.0, "h": "Deux IPP, ou la formule \\(\\int_0^\\infty x^ne^{-x}dx=n!\\).", "s": "Par IPP, \\(I_n=\\int_0^\\infty x^ne^{-x}dx=nI_{n-1}\\) et \\(I_0=1\\), donc \\(I_2=2!=2.\\)", "t": 2, "p": 20}, {"id": "a47", "i": "\\int_1^{+\\infty}\\frac{dx}{x(x+1)}", "r": "\\ln 2", "v": 0.6931471805599453, "h": "\\(\\frac1{x(x+1)}=\\frac1x-\\frac1{x+1}\\).", "s": "\\(\\big[\\ln\\frac{x}{x+1}\\big]_1^{+\\infty}=0-\\ln\\frac12=\\ln2.\\)", "t": 2, "p": 20}, {"id": "a48", "i": "\\int_0^{+\\infty}\\frac{dx}{x^2+4}", "r": "\\frac{\\pi}{4}", "v": 0.7853981633974483, "h": "Une primitive de \\(\\frac1{x^2+a^2}\\) est \\(\\frac1a\\arctan\\frac xa\\).", "s": "\\(\\frac12\\big[\\arctan\\frac x2\\big]_0^{+\\infty}=\\frac12\\cdot\\frac\\pi2=\\frac\\pi4.\\)", "t": 2, "p": 20}, {"id": "a49", "i": "\\int_0^1\\ln x\\,dx", "r": "-1", "v": -1.0, "h": "Intégrale généralisée en 0 : primitive \\(x\\ln x-x\\) et \\(x\\ln x\\to0\\).", "s": "\\(\\big[x\\ln x-x\\big]_0^1=-1\\) car \\(x\\ln x\\to0\\) en \\(0\\).", "t": 2, "p": 20}, {"id": "a50", "i": "\\int_0^1x\\ln x\\,dx", "r": "-\\frac14", "v": -0.25, "h": "IPP : intégrez \\(x\\), dérivez \\(\\ln x\\).", "s": "\\(\\big[\\tfrac{x^2}2\\ln x\\big]_0^1-\\int_0^1\\frac x2dx=0-\\frac14.\\)", "t": 2, "p": 20}, {"id": "a51", "i": "\\int_0^1\\frac{\\ln x}{\\sqrt x}\\,dx", "r": "-4", "v": -4.0, "h": "IPP : intégrez \\(x^{-1/2}\\) en \\(2\\sqrt x\\).", "s": "\\(\\big[2\\sqrt x\\ln x\\big]_0^1-\\int_0^1\\frac{2}{\\sqrt x}dx=0-4=-4.\\)", "t": 2, "p": 20}, {"id": "a52", "i": "\\int_0^{+\\infty}e^{-x}\\sin x\\,dx", "r": "\\frac12", "v": 0.5, "h": "\\(e^{-x}\\sin x=\\mathrm{Im}\\,e^{(-1+i)x}\\).", "s": "\\(\\int_0^\\infty e^{(-1+i)x}dx=\\frac{1}{1-i}=\\frac{1+i}2\\), dont la partie imaginaire vaut \\(\\frac12.\\)", "t": 2, "p": 20}, {"id": "a53", "i": "\\int_0^{\\pi/2}\\sin^4x\\,dx", "r": "\\frac{3\\pi}{16}", "v": 0.5890486225480862, "h": "Intégrales de Wallis : \\(W_n=\\frac{n-1}nW_{n-2}\\), \\(W_0=\\frac\\pi2\\).", "s": "\\(W_4=\\frac34\\cdot\\frac12\\cdot\\frac\\pi2=\\frac{3\\pi}{16}.\\)", "t": 2, "p": 20}, {"id": "a54", "i": "\\int_0^{\\pi/2}\\sin^5x\\,dx", "r": "\\frac{8}{15}", "v": 0.5333333333333333, "h": "Wallis encore, avec \\(W_1=1\\).", "s": "\\(W_5=\\frac45\\cdot\\frac23\\cdot1=\\frac8{15}.\\)", "t": 2, "p": 20}, {"id": "a55", "i": "\\int_0^{\\pi/2}\\frac{dx}{2+\\cos x}", "r": "\\frac{\\pi}{3\\sqrt3}", "v": 0.6045997880780726, "h": "Posez \\(t=\\tan\\frac x2\\) : \\(\\cos x=\\frac{1-t^2}{1+t^2}\\), \\(dx=\\frac{2dt}{1+t^2}\\).", "s": "On obtient \\(\\int_0^1\\frac{2\\,dt}{3+t^2}=\\frac2{\\sqrt3}\\arctan\\frac1{\\sqrt3}=\\frac2{\\sqrt3}\\cdot\\frac\\pi6=\\frac\\pi{3\\sqrt3}.\\)", "t": 2, "p": 20}, {"id": "a56", "i": "\\int_0^{\\pi/4}\\frac{dx}{\\cos x}", "r": "\\ln(1+\\sqrt2)", "v": 0.881373587019543, "h": "\\(\\frac1{\\cos x}=\\frac{\\cos x}{1-\\sin^2x}\\), puis \\(u=\\sin x\\).", "s": "\\(\\int_0^{\\sqrt2/2}\\frac{du}{1-u^2}=\\frac12\\ln\\frac{1+u}{1-u}\\Big|_0^{\\sqrt2/2}=\\frac12\\ln\\frac{2+\\sqrt2}{2-\\sqrt2}=\\frac12\\ln(1+\\sqrt2)^2=\\ln(1+\\sqrt2).\\)", "t": 2, "p": 20}, {"id": "a57", "i": "\\int_0^1\\frac{x^3}{x^2+1}\\,dx", "r": "\\frac{1-\\ln2}{2}", "v": 0.15342640972002736, "h": "\\(x^3=x(x^2+1)-x\\).", "s": "\\(\\int_0^1\\Big(x-\\frac{x}{x^2+1}\\Big)dx=\\frac12-\\frac12\\ln2.\\)", "t": 2, "p": 20}, {"id": "a58", "i": "\\int_0^{+\\infty}\\frac{dx}{1+e^x}", "r": "\\ln 2", "v": 0.6931471805599453, "h": "Multipliez haut et bas par \\(e^{-x}\\).", "s": "\\(\\int_0^\\infty\\frac{e^{-x}}{e^{-x}+1}dx=\\big[-\\ln(1+e^{-x})\\big]_0^\\infty=\\ln2.\\)", "t": 2, "p": 20}, {"id": "a59", "i": "\\int_0^{\\pi/2}\\frac{\\sin x}{\\sin x+\\cos x}\\,dx", "r": "\\frac{\\pi}{4}", "v": 0.7853981633974483, "h": "Changez \\(x\\) en \\(\\frac\\pi2-x\\) : que devient l'intégrale ?", "s": "Avec \\(x\\mapsto\\frac\\pi2-x\\), \\(I=\\int_0^{\\pi/2}\\frac{\\cos x}{\\sin x+\\cos x}dx\\). En sommant, \\(2I=\\frac\\pi2\\), donc \\(I=\\frac\\pi4.\\)", "t": 2, "p": 20}, {"id": "a60", "i": "\\int_0^1x^3(1-x)^5\\,dx", "r": "\\frac{1}{504}", "v": 0.001984126984126984, "h": "Intégrale bêta : \\(\\int_0^1x^p(1-x)^qdx=\\frac{p!\\,q!}{(p+q+1)!}\\) (IPP répétées).", "s": "\\(\\frac{3!\\,5!}{9!}=\\frac{720}{362880}=\\frac1{504}.\\)", "t": 2, "p": 20}, {"id": "a61", "i": "\\int_0^{+\\infty}x^3e^{-x^2}\\,dx", "r": "\\frac12", "v": 0.5, "h": "Posez \\(u=x^2\\).", "s": "\\(\\frac12\\int_0^\\infty ue^{-u}du=\\frac12.\\)", "t": 2, "p": 20}, {"id": "a62", "i": "\\int_2^{+\\infty}\\frac{dx}{x\\ln^2x}", "r": "\\frac{1}{\\ln 2}", "v": 1.4426950408889634, "h": "Forme \\(\\frac{u'}{u^2}\\) avec \\(u=\\ln x\\).", "s": "\\(\\big[-\\frac1{\\ln x}\\big]_2^{+\\infty}=\\frac1{\\ln2}.\\)", "t": 2, "p": 20}, {"id": "a63", "i": "\\int_0^1\\frac{dx}{1+x^3}", "r": "\\frac{\\ln2}{3}+\\frac{\\pi}{3\\sqrt3}", "v": 0.8356488482647211, "h": "\\(1+x^3=(1+x)(x^2-x+1)\\) : éléments simples.", "s": "\\(\\frac1{1+x^3}=\\frac13\\cdot\\frac1{1+x}-\\frac13\\cdot\\frac{x-2}{x^2-x+1}\\). Le premier terme donne \\(\\frac{\\ln2}3\\). Le second : \\(\\frac{x-2}{x^2-x+1}=\\frac12\\frac{2x-1}{x^2-x+1}-\\frac32\\frac1{x^2-x+1}\\) ; la partie log s'annule entre 0 et 1 et l'arctangente donne \\(-\\frac32\\cdot\\frac{2}{\\sqrt3}\\cdot\\frac\\pi3\\). Total : \\(\\frac{\\ln2}3+\\frac\\pi{3\\sqrt3}.\\)", "t": 2, "p": 20}, {"id": "a64", "i": "\\int_0^1\\frac{\\arctan x}{1+x^2}\\,dx", "r": "\\frac{\\pi^2}{32}", "v": 0.30842513753404244, "h": "Forme \\(u'u\\) avec \\(u=\\arctan x\\).", "s": "\\(\\big[\\tfrac{\\arctan^2x}2\\big]_0^1=\\frac12\\cdot\\frac{\\pi^2}{16}=\\frac{\\pi^2}{32}.\\)", "t": 2, "p": 20}, {"id": "a65", "i": "\\int_{-1}^{1}\\left(x^5\\cos x+x^2\\right)dx", "r": "\\frac23", "v": 0.6666666666666666, "h": "Une partie de l'intégrande est impaire.", "s": "\\(x^5\\cos x\\) est impaire, donc d'intégrale nulle sur \\([-1,1]\\). Reste \\(\\int_{-1}^1x^2dx=\\frac23.\\)", "t": 2, "p": 20}, {"id": "a66", "i": "\\int_0^{2\\pi}\\frac{dx}{2+\\sin x}", "r": "\\frac{2\\pi}{\\sqrt3}", "v": 3.6275987284684357, "h": "Par périodicité on peut intégrer sur \\([-\\pi,\\pi]\\), puis \\(t=\\tan\\frac x2\\).", "s": "Sur \\(]-\\pi,\\pi[\\), \\(t=\\tan\\frac x2\\) donne \\(\\int_{-\\infty}^{\\infty}\\frac{2\\,dt}{2t^2+2t+2}=\\int\\frac{dt}{(t+\\frac12)^2+\\frac34}=\\frac{2}{\\sqrt3}\\pi.\\)", "t": 2, "p": 20}, {"id": "a67", "i": "\\int_1^{+\\infty}\\frac{\\ln x}{x^2}\\,dx", "r": "1", "v": 1.0, "h": "IPP : intégrez \\(\\frac1{x^2}\\).", "s": "\\(\\big[-\\frac{\\ln x}x\\big]_1^\\infty+\\int_1^\\infty\\frac{dx}{x^2}=0+1=1.\\)", "t": 2, "p": 20}, {"id": "a68", "i": "\\int_0^1x\\arctan x\\,dx", "r": "\\frac{\\pi}{4}-\\frac12", "v": 0.28539816339744833, "h": "IPP : intégrez \\(x\\), puis \\(\\frac{x^2}{1+x^2}=1-\\frac1{1+x^2}\\).", "s": "\\(\\big[\\tfrac{x^2}2\\arctan x\\big]_0^1-\\frac12\\int_0^1\\Big(1-\\frac1{1+x^2}\\Big)dx=\\frac\\pi8-\\frac12+\\frac\\pi8=\\frac\\pi4-\\frac12.\\)", "t": 2, "p": 20}, {"id": "a69", "i": "\\int_0^{\\pi/2}\\frac{\\sin x\\cos x}{1+\\sin^4x}\\,dx", "r": "\\frac{\\pi}{8}", "v": 0.39269908169872414, "h": "Posez \\(u=\\sin^2x\\).", "s": "\\(du=2\\sin x\\cos x\\,dx\\), d'où \\(\\frac12\\int_0^1\\frac{du}{1+u^2}=\\frac\\pi8.\\)", "t": 2, "p": 20}, {"id": "a70", "i": "\\int_0^{+\\infty}e^{-\\sqrt x}\\,dx", "r": "2", "v": 2.0, "h": "Posez \\(u=\\sqrt x\\).", "s": "\\(x=u^2\\), \\(dx=2u\\,du\\) : \\(\\int_0^\\infty2ue^{-u}du=2.\\)", "t": 2, "p": 20}, {"id": "b17", "i": "\\int_0^{+\\infty}x\\,e^{-2x}\\,dx", "r": "\\frac14", "v": 0.25, "h": "Posez \\(u=2x\\), ou une IPP.", "s": "\\(\\frac14\\int_0^\\infty ue^{-u}du=\\frac14.\\)", "t": 2, "p": 20}, {"id": "b18", "i": "\\int_0^{+\\infty}\\frac{dx}{e^x+e^{-x}}", "r": "\\frac{\\pi}{4}", "v": 0.7853981633974483, "h": "Posez \\(u=e^x\\).", "s": "\\(\\int_1^\\infty\\frac{du}{u^2+1}=\\frac\\pi2-\\frac\\pi4=\\frac\\pi4.\\)", "t": 2, "p": 20}, {"id": "b19", "i": "\\int_0^1\\frac{dx}{\\sqrt{x(1-x)}}", "r": "\\pi", "v": 3.141592653589793, "h": "Posez \\(x=\\sin^2t\\).", "s": "\\(dx=2\\sin t\\cos t\\,dt\\) et \\(\\sqrt{x(1-x)}=\\sin t\\cos t\\) : \\(\\int_0^{\\pi/2}2\\,dt=\\pi.\\)", "t": 2, "p": 20}, {"id": "b20", "i": "\\int_0^1\\frac{x^4(1-x)^4}{1+x^2}\\,dx", "r": "\\frac{22}{7}-\\pi", "v": 0.0012644892673496187, "h": "Division euclidienne de \\(x^4(1-x)^4\\) par \\(1+x^2\\).", "s": "\\(\\frac{x^4(1-x)^4}{1+x^2}=x^6-4x^5+5x^4-4x^2+4-\\frac4{1+x^2}\\). On intègre : \\(\\frac17-\\frac23+1-\\frac43+4-\\pi=\\frac{22}7-\\pi\\). L'intégrande est positive : preuve que \\(\\pi\\lt\\frac{22}7\\) !", "t": 2, "p": 20}, {"id": "b21", "i": "\\int_1^{+\\infty}\\frac{dx}{x\\sqrt{x^2-1}}", "r": "\\frac{\\pi}{2}", "v": 1.5707963267948966, "h": "Posez \\(x=\\frac1{\\cos t}\\), ou \\(u=\\frac1x\\).", "s": "Avec \\(u=\\frac1x\\) : \\(\\int_0^1\\frac{du}{\\sqrt{1-u^2}}=\\frac\\pi2.\\)", "t": 2, "p": 20}, {"id": "b22", "i": "\\int_0^{\\pi/2}\\sin^6x\\,dx", "r": "\\frac{5\\pi}{32}", "v": 0.4908738521234052, "h": "Wallis.", "s": "\\(W_6=\\frac56\\cdot\\frac34\\cdot\\frac12\\cdot\\frac\\pi2=\\frac{5\\pi}{32}.\\)", "t": 2, "p": 20}, {"id": "b23", "i": "\\int_0^{+\\infty}\\frac{dx}{(1+x^2)^2}", "r": "\\frac{\\pi}{4}", "v": 0.7853981633974483, "h": "\\(x=\\tan t\\).", "s": "\\(\\int_0^{\\pi/2}\\cos^2t\\,dt=\\frac\\pi4.\\)", "t": 2, "p": 20}, {"id": "b24", "i": "\\int_0^1\\ln(1+x^2)\\,dx", "r": "\\ln 2-2+\\frac{\\pi}{2}", "v": 0.26394350735484196, "h": "IPP avec \\(1\\cdot\\ln(1+x^2)\\).", "s": "\\(\\big[x\\ln(1+x^2)\\big]_0^1-\\int_0^1\\frac{2x^2}{1+x^2}dx=\\ln2-2\\Big(1-\\frac\\pi4\\Big).\\)", "t": 2, "p": 20}, {"id": "a71", "i": "\\int_0^{\\pi}\\frac{x\\sin x}{1+\\cos^2x}\\,dx", "r": "\\frac{\\pi^2}{4}", "v": 2.4674011002723395, "h": "Changez \\(x\\) en \\(\\pi-x\\) pour faire disparaître le facteur \\(x\\).", "s": "Avec \\(x\\mapsto\\pi-x\\) : \\(I=\\int_0^\\pi\\frac{(\\pi-x)\\sin x}{1+\\cos^2x}dx\\), donc \\(2I=\\pi\\int_0^\\pi\\frac{\\sin x}{1+\\cos^2x}dx=\\pi\\big[-\\arctan\\cos x\\big]_0^\\pi=\\frac{\\pi^2}2\\). D'où \\(I=\\frac{\\pi^2}4.\\)", "t": 3, "p": 30}, {"id": "a72", "i": "\\int_0^{\\pi/2}\\ln(\\sin x)\\,dx", "r": "-\\frac{\\pi}{2}\\ln 2", "v": -1.088793045151801, "h": "Notez \\(I\\). Montrez que \\(I=\\int_0^{\\pi/2}\\ln\\cos x\\,dx\\), puis calculez \\(2I\\) avec \\(\\sin x\\cos x=\\frac{\\sin 2x}2\\).", "s": "\\(2I=\\int_0^{\\pi/2}\\ln\\frac{\\sin2x}2dx=-\\frac\\pi2\\ln2+\\int_0^{\\pi/2}\\ln\\sin2x\\,dx\\). Avec \\(t=2x\\) et la symétrie de \\(\\sin\\) autour de \\(\\frac\\pi2\\), la dernière intégrale vaut \\(I\\). Donc \\(I=-\\frac\\pi2\\ln2.\\)", "t": 3, "p": 30}, {"id": "a73", "i": "\\int_0^1\\frac{\\ln(1+x)}{1+x^2}\\,dx", "r": "\\frac{\\pi}{8}\\ln 2", "v": 0.27219826128795027, "h": "Posez \\(x=\\tan t\\), puis \\(t\\mapsto\\frac\\pi4-t\\).", "s": "On obtient \\(I=\\int_0^{\\pi/4}\\ln(1+\\tan t)dt\\). Or \\(1+\\tan(\\frac\\pi4-t)=\\frac{2}{1+\\tan t}\\), donc \\(I=\\int_0^{\\pi/4}\\ln2\\,dt-I\\), soit \\(I=\\frac\\pi8\\ln2.\\)", "t": 3, "p": 30}, {"id": "a74", "i": "\\int_0^{+\\infty}e^{-x^2}\\,dx", "r": "\\frac{\\sqrt\\pi}{2}", "v": 0.886226925452758, "h": "L'intégrale de Gauss : calculez son carré comme une intégrale double, en coordonnées polaires.", "s": "\\(I^2=\\iint_{\\R_+^2}e^{-(x^2+y^2)}dx\\,dy=\\int_0^{\\pi/2}\\!\\!\\int_0^\\infty e^{-r^2}r\\,dr\\,d\\theta=\\frac\\pi2\\cdot\\frac12=\\frac\\pi4\\), donc \\(I=\\frac{\\sqrt\\pi}2.\\)", "t": 3, "p": 30}, {"id": "a75", "i": "\\int_0^{+\\infty}\\frac{\\sin x}{x}\\,dx", "r": "\\frac{\\pi}{2}", "v": 1.5707963267948966, "h": "Intégrale de Dirichlet. Étudiez \\(F(a)=\\int_0^\\infty\\frac{\\sin x}xe^{-ax}dx\\) et dérivez sous l'intégrale.", "s": "\\(F'(a)=-\\int_0^\\infty e^{-ax}\\sin x\\,dx=-\\frac1{1+a^2}\\) pour \\(a>0\\), et \\(F(a)\\to0\\) en \\(+\\infty\\). Donc \\(F(a)=\\frac\\pi2-\\arctan a\\), et par continuité en 0, \\(F(0)=\\frac\\pi2.\\)", "t": 3, "p": 30}, {"id": "a76", "i": "\\int_0^1\\frac{\\ln x}{1-x}\\,dx", "r": "-\\frac{\\pi^2}{6}", "v": -1.6449340668482264, "h": "Développez \\(\\frac1{1-x}=\\sum x^n\\) et intégrez terme à terme ; \\(\\sum\\frac1{n^2}=\\frac{\\pi^2}6\\).", "s": "\\(\\int_0^1x^n\\ln x\\,dx=-\\frac1{(n+1)^2}\\), donc \\(I=-\\sum_{n\\ge1}\\frac1{n^2}=-\\frac{\\pi^2}6\\) (interversion justifiée par convergence monotone).", "t": 3, "p": 30}, {"id": "a77", "i": "\\int_0^1\\frac{\\ln x}{1+x}\\,dx", "r": "-\\frac{\\pi^2}{12}", "v": -0.8224670334241132, "h": "Même méthode avec \\(\\frac1{1+x}=\\sum(-1)^nx^n\\), et \\(\\sum\\frac{(-1)^{n-1}}{n^2}=\\frac{\\pi^2}{12}\\).", "s": "\\(I=\\sum_{n\\ge0}(-1)^n\\Big(-\\frac1{(n+1)^2}\\Big)=-\\Big(1-\\frac14+\\frac19-\\cdots\\Big)=-\\frac{\\pi^2}{12}.\\)", "t": 3, "p": 30}, {"id": "a78", "i": "\\int_0^{+\\infty}\\frac{x}{e^x-1}\\,dx", "r": "\\frac{\\pi^2}{6}", "v": 1.6449340668482264, "h": "\\(\\frac1{e^x-1}=\\sum_{n\\ge1}e^{-nx}\\).", "s": "\\(\\int_0^\\infty xe^{-nx}dx=\\frac1{n^2}\\), donc \\(I=\\sum\\frac1{n^2}=\\frac{\\pi^2}6.\\)", "t": 3, "p": 30}, {"id": "a79", "i": "\\int_0^{+\\infty}\\frac{dx}{1+x^4}", "r": "\\frac{\\pi}{2\\sqrt2}", "v": 1.1107207345395915, "h": "Avec \\(x\\mapsto\\frac1x\\), \\(I=\\int_0^\\infty\\frac{x^2}{1+x^4}dx\\). Additionnez et posez \\(u=x-\\frac1x\\).", "s": "\\(2I=\\int_0^\\infty\\frac{1+x^{-2}}{x^2+x^{-2}}dx=\\int_{-\\infty}^{\\infty}\\frac{du}{u^2+2}=\\frac{\\pi}{\\sqrt2}\\), donc \\(I=\\frac\\pi{2\\sqrt2}.\\)", "t": 3, "p": 30}, {"id": "a80", "i": "\\int_0^{+\\infty}\\frac{\\ln x}{1+x^2}\\,dx", "r": "0", "v": 0.0, "h": "Coupez en \\(1\\) et faites \\(x\\mapsto\\frac1x\\) sur un des morceaux.", "s": "Avec \\(x\\mapsto\\frac1x\\), \\(\\int_1^\\infty\\frac{\\ln x}{1+x^2}dx=-\\int_0^1\\frac{\\ln x}{1+x^2}dx\\). Les deux morceaux se compensent : \\(I=0.\\)", "t": 3, "p": 30}, {"id": "a81", "i": "\\int_0^{\\pi/2}\\frac{dx}{1+\\tan^{\\sqrt2}x}", "r": "\\frac{\\pi}{4}", "v": 0.7853981633974483, "h": "Ne vous laissez pas impressionner par \\(\\sqrt2\\) : \\(x\\mapsto\\frac\\pi2-x\\).", "s": "\\(\\tan(\\frac\\pi2-x)=\\frac1{\\tan x}\\), donc \\(I=\\int_0^{\\pi/2}\\frac{\\tan^{\\sqrt2}x}{1+\\tan^{\\sqrt2}x}dx\\). En sommant, \\(2I=\\frac\\pi2.\\)", "t": 3, "p": 30}, {"id": "a82", "i": "\\int_0^1\\frac{x-1}{\\ln x}\\,dx", "r": "\\ln 2", "v": 0.6931471805599453, "h": "Astuce de Feynman : \\(F(a)=\\int_0^1\\frac{x^a-1}{\\ln x}dx\\), calculez \\(F'(a)\\).", "s": "\\(F'(a)=\\int_0^1x^a\\,dx=\\frac1{a+1}\\) et \\(F(0)=0\\), donc \\(F(a)=\\ln(1+a)\\). Ici \\(a=1\\) : \\(\\ln2.\\)", "t": 3, "p": 30}, {"id": "a83", "i": "\\int_0^{+\\infty}\\frac{e^{-x}-e^{-3x}}{x}\\,dx", "r": "\\ln 3", "v": 1.0986122886681098, "h": "Écrivez \\(\\frac{e^{-x}-e^{-3x}}{x}=\\int_1^3e^{-tx}dt\\) et échangez les intégrales (Frullani).", "s": "\\(I=\\int_1^3\\int_0^\\infty e^{-tx}dx\\,dt=\\int_1^3\\frac{dt}t=\\ln3.\\)", "t": 3, "p": 30}, {"id": "a84", "i": "\\int_0^{+\\infty}\\frac{\\sin^2x}{x^2}\\,dx", "r": "\\frac{\\pi}{2}", "v": 1.5707963267948966, "h": "IPP en intégrant \\(\\frac1{x^2}\\), puis l'intégrale de Dirichlet.", "s": "\\(\\big[-\\frac{\\sin^2x}x\\big]_0^\\infty+\\int_0^\\infty\\frac{2\\sin x\\cos x}xdx=\\int_0^\\infty\\frac{\\sin2x}xdx=\\int_0^\\infty\\frac{\\sin u}udu=\\frac\\pi2.\\)", "t": 3, "p": 30}, {"id": "a85", "i": "\\int_0^1\\frac{\\ln(1+x)}{x}\\,dx", "r": "\\frac{\\pi^2}{12}", "v": 0.8224670334241132, "h": "Développez \\(\\ln(1+x)\\) en série entière.", "s": "\\(\\frac{\\ln(1+x)}x=\\sum_{n\\ge1}\\frac{(-1)^{n-1}x^{n-1}}n\\), donc \\(I=\\sum\\frac{(-1)^{n-1}}{n^2}=\\frac{\\pi^2}{12}.\\)", "t": 3, "p": 30}, {"id": "a86", "i": "\\int_0^{\\pi}\\ln(5-4\\cos x)\\,dx", "r": "2\\pi\\ln 2", "v": 4.355172180607204, "h": "\\(5-4\\cos x=|2-e^{ix}|^2=4\\,|1-\\tfrac12e^{ix}|^2\\) et \\(\\ln|1-z|=-\\mathrm{Re}\\sum\\frac{z^n}n\\).", "s": "\\(\\ln(5-4\\cos x)=2\\ln2-2\\sum_{n\\ge1}\\frac{\\cos nx}{n2^n}\\). Chaque \\(\\cos nx\\) s'intègre en \\(0\\) sur \\([0,\\pi]\\) : \\(I=2\\pi\\ln2.\\)", "t": 3, "p": 30}, {"id": "a87", "i": "\\int_0^{+\\infty}x^2e^{-x^2}\\,dx", "r": "\\frac{\\sqrt\\pi}{4}", "v": 0.443113462726379, "h": "IPP avec \\(x\\cdot xe^{-x^2}\\), puis l'intégrale de Gauss.", "s": "\\(\\big[-\\frac x2e^{-x^2}\\big]_0^\\infty+\\frac12\\int_0^\\infty e^{-x^2}dx=\\frac{\\sqrt\\pi}4.\\)", "t": 3, "p": 30}, {"id": "a88", "i": "\\int_0^{\\pi/2}\\frac{x}{\\tan x}\\,dx", "r": "\\frac{\\pi}{2}\\ln 2", "v": 1.088793045151801, "h": "IPP : intégrez \\(\\frac{\\cos x}{\\sin x}\\) en \\(\\ln\\sin x\\), puis l'intégrale n°96.", "s": "\\(\\big[x\\ln\\sin x\\big]_0^{\\pi/2}-\\int_0^{\\pi/2}\\ln\\sin x\\,dx=0+\\frac\\pi2\\ln2.\\)", "t": 3, "p": 30}, {"id": "a89", "i": "\\int_0^{+\\infty}\\frac{dx}{(1+x^2)(1+x^{2026})}", "r": "\\frac{\\pi}{4}", "v": 0.7853981633974483, "h": "\\(x\\mapsto\\frac1x\\), puis additionnez.", "s": "Avec \\(x\\mapsto\\frac1x\\), \\(I=\\int_0^\\infty\\frac{x^{2026}}{(1+x^2)(1+x^{2026})}dx\\). En sommant, \\(2I=\\int_0^\\infty\\frac{dx}{1+x^2}=\\frac\\pi2\\). L'exposant n'a aucune importance.", "t": 3, "p": 30}, {"id": "a90", "i": "\\int_0^{\\pi/2}\\sqrt{\\tan x}\\,dx", "r": "\\frac{\\pi}{\\sqrt2}", "v": 2.221441469079183, "h": "Posez \\(u=\\sqrt{\\tan x}\\) : on tombe sur une fraction rationnelle en \\(u^4\\).", "s": "\\(x=\\arctan u^2\\), \\(dx=\\frac{2u\\,du}{1+u^4}\\) : \\(I=\\int_0^\\infty\\frac{2u^2}{1+u^4}du=2\\cdot\\frac{\\pi}{2\\sqrt2}=\\frac\\pi{\\sqrt2}\\) (voir l'intégrale n°103).", "t": 3, "p": 30}, {"id": "b25", "i": "\\int_0^{+\\infty}x\\,e^{-x}\\sin x\\,dx", "r": "\\frac12", "v": 0.5, "h": "\\(\\int_0^\\infty xe^{-zx}dx=\\frac1{z^2}\\) avec \\(z=1-i\\).", "s": "\\(\\frac1{(1-i)^2}=\\frac1{-2i}=\\frac i2\\), partie imaginaire \\(\\frac12.\\)", "t": 3, "p": 30}, {"id": "b26", "i": "\\int_0^{+\\infty}\\ln\\left(1+e^{-x}\\right)dx", "r": "\\frac{\\pi^2}{12}", "v": 0.8224670334241132, "h": "Développez \\(\\ln(1+u)\\) en série.", "s": "\\(\\sum_{n\\ge1}\\frac{(-1)^{n-1}}n\\int_0^\\infty e^{-nx}dx=\\sum\\frac{(-1)^{n-1}}{n^2}=\\frac{\\pi^2}{12}.\\)", "t": 3, "p": 30}, {"id": "b27", "i": "\\int_0^{+\\infty}\\frac{1-\\cos x}{x^2}\\,dx", "r": "\\frac{\\pi}{2}", "v": 1.5707963267948966, "h": "\\(1-\\cos x=2\\sin^2\\frac x2\\).", "s": "Avec \\(x=2u\\) : \\(\\int_0^\\infty\\frac{2\\sin^2u}{4u^2}2\\,du=\\int_0^\\infty\\frac{\\sin^2u}{u^2}du=\\frac\\pi2.\\)", "t": 3, "p": 30}, {"id": "b28", "i": "\\int_0^{\\pi}x\\ln(\\sin x)\\,dx", "r": "-\\frac{\\pi^2}{2}\\ln 2", "v": -3.420544231928558, "h": "\\(x\\mapsto\\pi-x\\) et \\(\\int_0^{\\pi/2}\\ln\\sin=-\\frac\\pi2\\ln2\\).", "s": "\\(I=\\frac\\pi2\\int_0^\\pi\\ln\\sin x\\,dx=\\frac\\pi2\\cdot(-\\pi\\ln2).\\)", "t": 3, "p": 30}, {"id": "b29", "i": "\\int_{-\\infty}^{+\\infty}e^{-x^2-2x}\\,dx", "r": "e\\sqrt\\pi", "v": 4.818029094698722, "h": "Mettez l'exposant sous forme canonique.", "s": "\\(-x^2-2x=1-(x+1)^2\\) : \\(e\\int e^{-u^2}du=e\\sqrt\\pi.\\)", "t": 3, "p": 30}, {"id": "b30", "i": "\\int_0^{2\\pi}\\frac{dx}{5+3\\cos x}", "r": "\\frac{\\pi}{2}", "v": 1.5707963267948966, "h": "Formule \\(\\int_0^{2\\pi}\\frac{dx}{a+b\\cos x}=\\frac{2\\pi}{\\sqrt{a^2-b^2}}\\), à retrouver avec \\(t=\\tan\\frac x2\\).", "s": "\\(\\frac{2\\pi}{\\sqrt{25-9}}=\\frac{2\\pi}4=\\frac\\pi2.\\)", "t": 3, "p": 30}, {"id": "b31", "i": "\\int_0^{+\\infty}\\frac{x}{\\sinh x}\\,dx", "r": "\\frac{\\pi^2}{4}", "v": 2.4674011002723395, "h": "\\(\\frac1{\\sinh x}=2\\sum_{k\\ge0}e^{-(2k+1)x}\\).", "s": "\\(I=2\\sum\\frac1{(2k+1)^2}=2\\cdot\\frac{\\pi^2}8=\\frac{\\pi^2}4.\\)", "t": 3, "p": 30}, {"id": "b32", "i": "\\int_0^1\\frac{x\\ln x}{1-x^2}\\,dx", "r": "-\\frac{\\pi^2}{24}", "v": -0.4112335167120566, "h": "Série géométrique en \\(x^2\\).", "s": "\\(\\sum_{n\\ge0}\\int_0^1x^{2n+1}\\ln x\\,dx=-\\sum\\frac1{(2n+2)^2}=-\\frac14\\cdot\\frac{\\pi^2}6.\\)", "t": 3, "p": 30}, {"id": "a91", "i": "\\int_0^{+\\infty}\\frac{x^3}{e^x-1}\\,dx", "r": "\\frac{\\pi^4}{15}", "v": 6.493939402266829, "h": "Série géométrique, puis \\(\\sum\\frac1{n^4}=\\frac{\\pi^4}{90}\\).", "s": "\\(\\int_0^\\infty x^3e^{-nx}dx=\\frac{3!}{n^4}\\), donc \\(I=6\\zeta(4)=6\\cdot\\frac{\\pi^4}{90}=\\frac{\\pi^4}{15}.\\)", "t": 4, "p": 40}, {"id": "a92", "i": "\\int_0^1\\ln x\\,\\ln(1-x)\\,dx", "r": "2-\\frac{\\pi^2}{6}", "v": 0.35506593315177354, "h": "\\(\\ln(1-x)=-\\sum\\frac{x^n}n\\), \\(\\int_0^1x^n\\ln x\\,dx=-\\frac1{(n+1)^2}\\), puis éléments simples.", "s": "\\(I=\\sum_{n\\ge1}\\frac1{n(n+1)^2}=\\sum\\Big(\\frac1n-\\frac1{n+1}\\Big)-\\sum\\frac1{(n+1)^2}=1-\\Big(\\frac{\\pi^2}6-1\\Big)=2-\\frac{\\pi^2}6.\\)", "t": 4, "p": 40}, {"id": "a93", "i": "\\int_0^{\\pi/2}\\ln^2(\\sin x)\\,dx", "r": "\\frac{\\pi}{2}\\ln^2 2+\\frac{\\pi^3}{24}", "v": 2.0466220244727404, "h": "Utilisez \\(-\\ln|2\\sin x|=\\sum_{n\\ge1}\\frac{\\cos 2nx}{n}\\) et Parseval.", "s": "\\(\\ln\\sin x=-\\ln2-\\sum\\frac{\\cos2nx}n\\). En élevant au carré et en intégrant, les produits croisés s'annulent et \\(\\int_0^{\\pi/2}\\cos^22nx\\,dx=\\frac\\pi4\\) : \\(I=\\frac\\pi2\\ln^22+\\frac\\pi4\\sum\\frac1{n^2}=\\frac\\pi2\\ln^22+\\frac{\\pi^3}{24}.\\)", "t": 4, "p": 40}, {"id": "a94", "i": "\\int_0^{+\\infty}\\frac{\\ln(1+x^2)}{1+x^2}\\,dx", "r": "\\pi\\ln 2", "v": 2.177586090303602, "h": "Posez \\(x=\\tan t\\).", "s": "\\(I=\\int_0^{\\pi/2}\\ln\\frac1{\\cos^2t}dt=-2\\int_0^{\\pi/2}\\ln\\cos t\\,dt=-2\\cdot\\Big(-\\frac\\pi2\\ln2\\Big)=\\pi\\ln2.\\)", "t": 4, "p": 40}, {"id": "a95", "i": "\\int_0^1\\frac{\\arctan x}{x\\sqrt{1-x^2}}\\,dx", "r": "\\frac{\\pi}{2}\\ln(1+\\sqrt2)", "v": 1.3844583930243404, "h": "Feynman : \\(F(a)=\\int_0^1\\frac{\\arctan(ax)}{x\\sqrt{1-x^2}}dx\\), puis \\(x=\\cos t\\).", "s": "\\(F'(a)=\\int_0^1\\frac{dx}{(1+a^2x^2)\\sqrt{1-x^2}}=\\int_0^{\\pi/2}\\frac{dt}{1+a^2\\cos^2t}=\\frac{\\pi}{2\\sqrt{1+a^2}}\\). Donc \\(F(1)=\\frac\\pi2\\int_0^1\\frac{da}{\\sqrt{1+a^2}}=\\frac\\pi2\\,\\mathrm{argsh}\\,1=\\frac\\pi2\\ln(1+\\sqrt2).\\)", "t": 4, "p": 40}, {"id": "a96", "i": "\\int_0^{+\\infty}\\frac{\\sin^3x}{x}\\,dx", "r": "\\frac{\\pi}{4}", "v": 0.7853981633974483, "h": "Linéarisez \\(\\sin^3x=\\frac{3\\sin x-\\sin3x}4\\).", "s": "Chaque \\(\\int_0^\\infty\\frac{\\sin kx}xdx\\) vaut \\(\\frac\\pi2\\) : \\(I=\\frac{3-1}4\\cdot\\frac\\pi2=\\frac\\pi4.\\)", "t": 4, "p": 40}, {"id": "a97", "i": "\\int_0^{+\\infty}\\frac{\\cos x}{1+x^2}\\,dx", "r": "\\frac{\\pi}{2e}", "v": 0.5778636748954609, "h": "Montrez que \\(F(t)=\\int_0^\\infty\\frac{\\cos tx}{1+x^2}dx\\) vérifie \\(F''=F\\) pour \\(t>0\\), ou utilisez les résidus.", "s": "Pour \\(t>0\\), \\(F''(t)=F(t)\\) (via \\(F'(t)+\\frac\\pi2=\\int_0^\\infty\\frac{\\sin tx}{x(1+x^2)}dx\\)). \\(F\\) est bornée et \\(F(0)=\\frac\\pi2\\), donc \\(F(t)=\\frac\\pi2e^{-t}\\). En \\(t=1\\) : \\(\\frac\\pi{2e}.\\)", "t": 4, "p": 40}, {"id": "a98", "i": "\\int_0^{+\\infty}\\frac{\\sqrt[3]{x}}{1+x^2}\\,dx", "r": "\\frac{\\pi}{\\sqrt3}", "v": 1.8137993642342178, "h": "Formule \\(\\int_0^\\infty\\frac{x^{s-1}}{1+x^2}dx=\\frac{\\pi}{2\\sin(\\pi s/2)}\\) (fonction bêta et compléments).", "s": "Avec \\(u=x^2\\) : \\(\\frac12\\int_0^\\infty\\frac{u^{s/2-1}}{1+u}du=\\frac{\\pi}{2\\sin(\\pi s/2)}\\). Ici \\(s=\\frac43\\) : \\(\\frac{\\pi}{2\\sin(2\\pi/3)}=\\frac\\pi{\\sqrt3}.\\)", "t": 4, "p": 40}, {"id": "a99", "i": "\\int_0^1\\frac{\\ln^2x}{1+x^2}\\,dx", "r": "\\frac{\\pi^3}{16}", "v": 1.9378922925187387, "h": "Série géométrique, \\(\\int_0^1x^{2n}\\ln^2x\\,dx=\\frac2{(2n+1)^3}\\), puis \\(\\sum\\frac{(-1)^n}{(2n+1)^3}=\\frac{\\pi^3}{32}\\).", "s": "\\(I=2\\sum_{n\\ge0}\\frac{(-1)^n}{(2n+1)^3}=2\\cdot\\frac{\\pi^3}{32}=\\frac{\\pi^3}{16}.\\)", "t": 4, "p": 40}, {"id": "a100", "i": "\\int_0^{\\pi/2}\\frac{x^2}{\\sin^2x}\\,dx", "r": "\\pi\\ln 2", "v": 2.177586090303602, "h": "IPP en intégrant \\(\\frac1{\\sin^2x}\\) en \\(-\\cot x\\), puis l'intégrale n°112.", "s": "\\(\\big[-x^2\\cot x\\big]_0^{\\pi/2}+2\\int_0^{\\pi/2}\\frac{x}{\\tan x}dx=0+2\\cdot\\frac\\pi2\\ln2=\\pi\\ln2.\\)", "t": 4, "p": 40}, {"id": "a101", "i": "\\int_0^{+\\infty}e^{-x^2}\\cos(2x)\\,dx", "r": "\\frac{\\sqrt\\pi}{2e}", "v": 0.3260246660866461, "h": "\\(F(t)=\\int_0^\\infty e^{-x^2}\\cos(tx)dx\\) vérifie une équation différentielle d'ordre 1 (IPP).", "s": "\\(F'(t)=-\\int xe^{-x^2}\\sin tx\\,dx=-\\frac t2F(t)\\), donc \\(F(t)=\\frac{\\sqrt\\pi}2e^{-t^2/4}\\). En \\(t=2\\) : \\(\\frac{\\sqrt\\pi}{2e}.\\)", "t": 4, "p": 40}, {"id": "a102", "i": "\\int_0^{+\\infty}\\frac{x}{e^x+1}\\,dx", "r": "\\frac{\\pi^2}{12}", "v": 0.8224670334241132, "h": "\\(\\frac1{e^x+1}=\\sum_{n\\ge1}(-1)^{n-1}e^{-nx}\\).", "s": "\\(I=\\sum\\frac{(-1)^{n-1}}{n^2}=\\frac{\\pi^2}{12}.\\)", "t": 4, "p": 40}, {"id": "a103", "i": "\\int_0^{+\\infty}\\left(\\frac{\\arctan x}{x}\\right)^2dx", "r": "\\pi\\ln 2", "v": 2.177586090303602, "h": "IPP en intégrant \\(\\frac1{x^2}\\), puis \\(x=\\tan t\\).", "s": "\\(I=\\big[-\\frac{\\arctan^2x}x\\big]_0^\\infty+2\\int_0^\\infty\\frac{\\arctan x}{x(1+x^2)}dx\\). Avec \\(x=\\tan t\\) : \\(2\\int_0^{\\pi/2}\\frac{t}{\\tan t}dt=2\\cdot\\frac\\pi2\\ln2=\\pi\\ln2.\\)", "t": 4, "p": 40}, {"id": "a104", "i": "\\int_0^1\\frac{\\ln(1-x^2)}{x^2}\\,dx", "r": "-2\\ln 2", "v": -1.3862943611198906, "h": "IPP en intégrant \\(\\frac1{x^2}\\) en \\(1-\\frac1x=\\frac{x-1}{x}\\) (choix de primitive qui évite les divergences).", "s": "\\(I=\\big[\\tfrac{x-1}x\\ln(1-x^2)\\big]_0^1-\\int_0^1\\frac{x-1}x\\cdot\\frac{-2x}{1-x^2}dx\\). Le crochet est nul, et l'intégrale restante vaut \\(-2\\int_0^1\\frac{dx}{1+x}=-2\\ln2.\\)", "t": 4, "p": 40}, {"id": "a105", "i": "\\int_0^{\\pi}\\frac{x}{1+\\sin x}\\,dx", "r": "\\pi", "v": 3.141592653589793, "h": "\\(x\\mapsto\\pi-x\\), puis \\(\\int_0^\\pi\\frac{dx}{1+\\sin x}\\).", "s": "\\(I=\\frac\\pi2\\int_0^\\pi\\frac{dx}{1+\\sin x}\\). Avec \\(t=\\tan\\frac x2\\), \\(\\int_0^\\pi\\frac{dx}{1+\\sin x}=\\int_0^\\infty\\frac{2\\,dt}{(1+t)^2}=2\\). Donc \\(I=\\pi.\\)", "t": 4, "p": 40}, {"id": "a106", "i": "\\int_0^{+\\infty}\\frac{\\sin x}{x}\\,e^{-x}\\,dx", "r": "\\frac{\\pi}{4}", "v": 0.7853981633974483, "h": "Reprenez \\(F(a)=\\int_0^\\infty\\frac{\\sin x}xe^{-ax}dx=\\frac\\pi2-\\arctan a\\).", "s": "\\(F(1)=\\frac\\pi2-\\frac\\pi4=\\frac\\pi4.\\)", "t": 4, "p": 40}, {"id": "a107", "i": "\\int_0^1\\arcsin^2x\\,dx", "r": "\\frac{\\pi^2}{4}-2", "v": 0.46740110027233966, "h": "Posez \\(x=\\sin t\\), puis deux IPP.", "s": "\\(I=\\int_0^{\\pi/2}t^2\\cos t\\,dt=\\big[t^2\\sin t\\big]_0^{\\pi/2}-2\\int_0^{\\pi/2}t\\sin t\\,dt=\\frac{\\pi^2}4-2\\cdot1.\\)", "t": 4, "p": 40}, {"id": "a108", "i": "\\int_0^{+\\infty}\\frac{dx}{(1+x^2)^3}", "r": "\\frac{3\\pi}{16}", "v": 0.5890486225480862, "h": "\\(x=\\tan t\\) et Wallis.", "s": "\\(I=\\int_0^{\\pi/2}\\cos^4t\\,dt=W_4=\\frac{3\\pi}{16}.\\)", "t": 4, "p": 40}, {"id": "a109", "i": "\\int_0^{+\\infty}\\sin(x^2)\\,dx", "r": "\\sqrt{\\frac{\\pi}{8}}", "v": 0.6266570686577502, "h": "Intégrale de Fresnel : \\(\\int_0^\\infty e^{-(a-i)x^2}dx\\), ou un contour en secteur d'angle \\(\\frac\\pi4\\).", "s": "Pour \\(\\mathrm{Re}\\,z>0\\), \\(\\int_0^\\infty e^{-zx^2}dx=\\frac{\\sqrt\\pi}{2\\sqrt z}\\) (prolongement analytique). En faisant \\(z\\to-i\\) : \\(\\int_0^\\infty e^{ix^2}dx=\\frac{\\sqrt\\pi}2e^{i\\pi/4}\\). Partie imaginaire : \\(\\frac{\\sqrt\\pi}2\\cdot\\frac{\\sqrt2}2=\\sqrt{\\frac\\pi8}.\\)", "t": 4, "p": 40}, {"id": "a110", "i": "\\int_0^{\\pi/2}\\ln(\\sin x)\\ln(\\cos x)\\,dx", "r": "\\frac{\\pi}{2}\\ln^22-\\frac{\\pi^3}{48}", "v": 0.10872973195400189, "h": "Développez \\(\\ln\\sin\\) et \\(\\ln\\cos\\) en séries de Fourier.", "s": "\\(\\ln\\sin x=-\\ln2-\\sum\\frac{\\cos2nx}n\\), \\(\\ln\\cos x=-\\ln2-\\sum\\frac{(-1)^n\\cos2nx}n\\). Le produit s'intègre en \\(\\frac\\pi2\\ln^22+\\frac\\pi4\\sum\\frac{(-1)^n}{n^2}=\\frac\\pi2\\ln^22-\\frac\\pi4\\cdot\\frac{\\pi^2}{12}.\\)", "t": 4, "p": 40}, {"id": "b33", "i": "\\int_0^{+\\infty}\\frac{x^3}{e^x+1}\\,dx", "r": "\\frac{7\\pi^4}{120}", "v": 5.682196976983476, "h": "Série alternée, puis \\(\\sum\\frac{(-1)^{n-1}}{n^4}=\\frac78\\zeta(4)\\).", "s": "\\(I=6\\sum\\frac{(-1)^{n-1}}{n^4}=6\\cdot\\frac78\\cdot\\frac{\\pi^4}{90}=\\frac{7\\pi^4}{120}.\\)", "t": 4, "p": 40}, {"id": "b34", "i": "\\int_0^{+\\infty}\\left(\\frac{\\sin x}{x}\\right)^3dx", "r": "\\frac{3\\pi}{8}", "v": 1.1780972450961724, "h": "Deux IPP pour faire apparaître \\(\\frac{\\sin x}x\\), et \\(\\sin^3=\\frac{3\\sin x-\\sin3x}4\\).", "s": "Deux IPP donnent \\(I=\\frac12\\int_0^\\infty\\frac{(\\sin^3x)''}{x}dx\\) avec \\((\\sin^3x)''=\\frac{-3\\sin x+9\\sin3x}4\\). Avec Dirichlet : \\(I=\\frac12\\cdot\\frac{-3+9}4\\cdot\\frac\\pi2=\\frac{3\\pi}8.\\)", "t": 4, "p": 40}, {"id": "b35", "i": "\\int_0^{+\\infty}\\cos(x^2)\\,dx", "r": "\\sqrt{\\frac{\\pi}{8}}", "v": 0.6266570686577502, "h": "Fresnel, partie réelle cette fois.", "s": "\\(\\int_0^\\infty e^{ix^2}dx=\\frac{\\sqrt\\pi}2e^{i\\pi/4}\\) : partie réelle \\(\\sqrt{\\frac\\pi8}.\\)", "t": 4, "p": 40}, {"id": "b36", "i": "\\int_0^{\\pi}\\ln(1+\\cos x)\\,dx", "r": "-\\pi\\ln 2", "v": -2.177586090303602, "h": "\\(1+\\cos x=2\\cos^2\\frac x2\\).", "s": "\\(\\pi\\ln2+2\\int_0^\\pi\\ln\\cos\\frac x2dx=\\pi\\ln2+4\\int_0^{\\pi/2}\\ln\\cos u\\,du=\\pi\\ln2-2\\pi\\ln2=-\\pi\\ln2.\\)", "t": 4, "p": 40}, {"id": "b37", "i": "\\int_0^{+\\infty}\\frac{\\arctan x}{x(1+x^2)}\\,dx", "r": "\\frac{\\pi}{2}\\ln 2", "v": 1.088793045151801, "h": "\\(x=\\tan t\\).", "s": "\\(\\int_0^{\\pi/2}\\frac{t}{\\tan t}dt=\\frac\\pi2\\ln2\\) (IPP et \\(\\int\\ln\\sin\\)).", "t": 4, "p": 40}, {"id": "b38", "i": "\\int_0^1\\frac{\\ln x}{1-x^2}\\,dx", "r": "-\\frac{\\pi^2}{8}", "v": -1.2337005501361697, "h": "Série géométrique en \\(x^2\\).", "s": "\\(-\\sum_{n\\ge0}\\frac1{(2n+1)^2}=-\\frac{\\pi^2}8.\\)", "t": 4, "p": 40}, {"id": "b39", "i": "\\int_0^{+\\infty}\\frac{dx}{1+x^6}", "r": "\\frac{\\pi}{3}", "v": 1.0471975511965979, "h": "Formule \\(\\int_0^\\infty\\frac{dx}{1+x^n}=\\frac{\\pi/n}{\\sin(\\pi/n)}\\) (fonction bêta).", "s": "\\(u=x^6\\) donne \\(\\frac16B(\\frac16,\\frac56)=\\frac16\\cdot\\frac\\pi{\\sin(\\pi/6)}=\\frac\\pi3.\\)", "t": 4, "p": 40}, {"id": "b40", "i": "\\int_0^{\\pi/2}\\sin x\\ln(\\sin x)\\,dx", "r": "\\ln 2-1", "v": -0.3068528194400547, "h": "IPP avec \\(-\\cos x\\) comme primitive de \\(\\sin x\\), puis \\(\\frac{\\cos^2x}{\\sin x}=\\frac1{\\sin x}-\\sin x\\).", "s": "IPP avec la primitive \\(1-\\cos x\\) de \\(\\sin x\\) (elle s'annule en 0, ce qui évite toute divergence) : \\(I=\\big[(1-\\cos x)\\ln\\sin x\\big]_0^{\\pi/2}-\\int_0^{\\pi/2}\\frac{(1-\\cos x)\\cos x}{\\sin x}dx\\). Le crochet est nul. Or \\(\\frac{1-\\cos x}{\\sin x}=\\tan\\frac x2\\) et \\(\\tan\\frac x2\\cos x=\\sin x-\\tan\\frac x2\\). Donc \\(I=-\\Big(1-\\big[-2\\ln\\cos\\tfrac x2\\big]_0^{\\pi/2}\\Big)=-(1-\\ln2)=\\ln2-1.\\)", "t": 4, "p": 40}], "X": [{"id": "x1", "i": "\\int_0^1\\frac{\\arctan x}{x}\\,dx", "r": "G", "v": 0.915965594177219, "h": "Série entière de \\(\\arctan\\). La somme obtenue définit une constante qu'on note \\(G\\) (tapez <code>G<\/code> ou sa valeur).", "s": "\\(\\frac{\\arctan x}x=\\sum\\frac{(-1)^nx^{2n}}{2n+1}\\), donc \\(I=\\sum_{n\\ge0}\\frac{(-1)^n}{(2n+1)^2}=G\\approx0{,}9159655942\\), la constante de Catalan.", "name": "Constante de Catalan", "cost": 80}, {"id": "x2", "i": "\\int_0^{+\\infty}e^{-x}\\ln x\\,dx", "r": "-\\gamma", "v": -0.5772156649015329, "h": "C'est \\(\\Gamma'(1)\\). Écrivez \\(e^{-x}=\\lim(1-\\frac xn)^n\\). (Tapez <code>gamma<\/code> ou <code>γ<\/code>.)", "s": "Après \\(x=nu\\) : \\(\\int_0^n\\big(1-\\frac xn\\big)^n\\ln x\\,dx=\\frac{n}{n+1}\\ln n+n\\int_0^1(1-u)^n\\ln u\\,du\\), et \\(\\int_0^1(1-u)^n\\ln u\\,du=-\\frac{H_{n+1}}{n+1}\\) (développer, ou IPP). On obtient \\(\\frac{n}{n+1}(\\ln n-H_{n+1})\\to-\\gamma\\) ; la convergence dominée justifie le passage à la limite. \\(-\\gamma\\approx-0{,}5772.\\)", "name": "Constante d'Euler", "cost": 100}, {"id": "x3", "i": "\\int_0^{+\\infty}\\frac{\\ln(1+x)}{x(1+x)}\\,dx", "r": "\\frac{\\pi^2}{6}", "v": 1.6449340668482264, "h": "Posez \\(u=\\frac{x}{1+x}\\) : l'intégrale devient une intégrale sur \\([0,1]\\) déjà vue.", "s": "\\(1+x=\\frac1{1-u}\\), \\(dx=\\frac{du}{(1-u)^2}\\) et \\(x(1+x)=\\frac{u}{(1-u)^2}\\). On obtient \\(\\int_0^1\\frac{-\\ln(1-u)}{u}du=\\sum\\frac1{n^2}=\\frac{\\pi^2}6.\\)", "name": "La série de Riemann cachée", "cost": 120}, {"id": "x4", "i": "\\int_{-\\infty}^{+\\infty}\\frac{\\cos x}{\\cosh x}\\,dx", "r": "\\frac{\\pi}{\\cosh(\\pi/2)}", "v": 1.2520403312521475, "h": "Développez \\(\\frac1{\\cosh x}=2\\sum(-1)^ne^{-(2n+1)x}\\) sur \\(]0,\\infty[\\), ou contour rectangulaire de hauteur \\(\\pi\\).", "s": "Résidus : on intègre \\(\\frac{e^{iz}}{\\cosh z}\\) sur le rectangle \\([-R,R]\\times[0,\\pi]\\). Sur le bord du haut, \\(\\cosh(x+i\\pi)=-\\cosh x\\) et \\(e^{i(x+i\\pi)}=e^{-\\pi}e^{ix}\\), ce qui donne \\(e^{-\\pi}I\\). Les bords verticaux tendent vers 0. Le seul pôle intérieur est \\(\\frac{i\\pi}2\\), de résidu \\(\\frac{e^{-\\pi/2}}{\\sinh(i\\pi/2)}=\\frac{e^{-\\pi/2}}{i}\\). Donc \\(I(1+e^{-\\pi})=2\\pi e^{-\\pi/2}\\), soit \\(I=\\frac{2\\pi}{e^{\\pi/2}+e^{-\\pi/2}}=\\frac\\pi{\\cosh(\\pi/2)}.\\)", "name": "Sécante hyperbolique", "cost": 150}, {"id": "x5", "i": "\\int_0^{+\\infty}e^{-x^2-1/x^2}\\,dx", "r": "\\frac{\\sqrt\\pi}{2e^2}", "v": 0.11993777196806145, "h": "\\(x^2+\\frac1{x^2}=(x-\\frac1x)^2+2\\). Moyennez \\(I\\) avec sa version \\(x\\mapsto\\frac1x\\).", "s": "Avec \\(x\\mapsto\\frac1x\\), \\(I=\\int_0^\\infty\\frac{e^{-x^2-1/x^2}}{x^2}dx\\). Donc \\(2I=e^{-2}\\int_0^\\infty(1+\\frac1{x^2})e^{-(x-1/x)^2}dx=e^{-2}\\int_{-\\infty}^\\infty e^{-u^2}du=e^{-2}\\sqrt\\pi.\\)", "name": "Cauchy–Schlömilch", "cost": 180}, {"id": "x6", "i": "\\int_0^{+\\infty}\\frac{x^2}{e^x-1}\\,dx", "r": "2\\zeta(3)", "v": 2.4041138063191885, "h": "Série géométrique. Le résultat fait intervenir \\(\\zeta(3)=\\sum\\frac1{n^3}\\) (tapez <code>zeta(3)<\/code>).", "s": "\\(\\int_0^\\infty x^2e^{-nx}dx=\\frac2{n^3}\\), donc \\(I=2\\zeta(3)\\approx2{,}4041\\). On ne connaît pas de forme plus simple de \\(\\zeta(3)\\).", "name": "Apéry", "cost": 200}, {"id": "x7", "i": "\\int_0^{+\\infty}e^{-x^2}\\ln x\\,dx", "r": "-\\frac{\\sqrt\\pi}{4}\\,(\\gamma+2\\ln2)", "v": -0.8700577267283155, "h": "Dérivez \\(\\int_0^\\infty x^{s}e^{-x^2}dx=\\frac12\\Gamma(\\frac{s+1}2)\\) en \\(s=0\\), avec \\(\\frac{\\Gamma'}{\\Gamma}(\\frac12)=-\\gamma-2\\ln2\\).", "s": "\\(I=\\frac14\\Gamma'(\\tfrac12)=\\frac14\\Gamma(\\tfrac12)\\psi(\\tfrac12)=\\frac{\\sqrt\\pi}4(-\\gamma-2\\ln2).\\)", "name": "Gauss et le logarithme", "cost": 220}, {"id": "x8", "i": "\\int_0^{+\\infty}\\frac{\\sin x}{x}\\cdot\\frac{\\sin(x/3)}{x/3}\\,dx", "r": "\\frac{\\pi}{2}", "v": 1.5707963267948966, "h": "Transformée de Fourier : \\(\\frac{\\sin ax}{ax}\\) est la transformée d'une fonction créneau ; utilisez Parseval.", "s": "Par Parseval, l'intégrale vaut \\(\\pi\\) fois la valeur en \\(0\\) de la convolution des créneaux \\(\\frac1{2}\\mathbf 1_{[-1,1]}\\) et \\(\\frac32\\mathbf 1_{[-1/3,1/3]}\\), soit \\(\\frac\\pi2\\). Surprise : le résultat reste \\(\\frac\\pi2\\) avec les facteurs \\(\\frac{\\sin(x/5)}{x/5},\\dots\\) jusqu'à \\(\\frac{\\sin(x/13)}{x/13}\\), puis devient faux à \\(x/15\\) !", "name": "Borwein", "cost": 250}, {"id": "x9", "i": "\\int_0^{\\pi/2}x\\ln(\\sin x)\\,dx", "r": "\\frac{7}{16}\\zeta(3)-\\frac{\\pi^2}{8}\\ln2", "v": -0.32923616284981705, "h": "Série de Fourier \\(\\ln\\sin x=-\\ln2-\\sum\\frac{\\cos2nx}n\\) et \\(\\int_0^{\\pi/2}x\\cos2nx\\,dx=\\frac{(-1)^n-1}{4n^2}\\).", "s": "\\(I=-\\frac{\\pi^2}8\\ln2-\\sum_n\\frac{(-1)^n-1}{4n^3}=-\\frac{\\pi^2}8\\ln2+\\frac12\\sum_{n\\text{ impair}}\\frac1{n^3}=-\\frac{\\pi^2}8\\ln2+\\frac12\\cdot\\frac78\\zeta(3).\\)", "name": "x fois log sinus", "cost": 280}, {"id": "x10", "i": "\\int_0^{\\pi/2}\\arccos\\!\\left(\\frac{\\cos x}{1+2\\cos x}\\right)dx", "r": "\\frac{5\\pi^2}{24}", "v": 2.056167583560283, "h": "Écrivez \\(\\arccos\\) comme une intégrale (\\(\\arccos u=2\\arctan\\sqrt{\\frac{1-u}{1+u}}\\)) et échangez l'ordre d'intégration.", "s": "Avec \\(\\cos\\theta=\\frac{1-t^2}{1+t^2}\\), on a \\(\\arccos\\frac{c}{1+2c}=2\\arctan\\sqrt{\\frac{1+c}{1+3c}}\\) où \\(c=\\cos x\\). Coxeter a trouvé la valeur en 1937 par un argument de géométrie sphérique : l'intégrale mesure des aires de triangles sphériques liés à un polytope régulier. Les preuves analytiques connues écrivent \\(\\arctan\\) sous forme intégrale, échangent l'ordre d'intégration et se ramènent à des intégrales d'Ahmed ; elles sont longues. Valeur : \\(\\frac{5\\pi^2}{24}\\approx2{,}0562.\\)", "name": "Coxeter", "cost": 300}, {"id": "x11", "i": "\\int_0^1\\frac{\\arctan\\sqrt{x^2+2}}{(x^2+1)\\sqrt{x^2+2}}\\,dx", "r": "\\frac{5\\pi^2}{96}", "v": 0.5140418958900708, "h": "Feynman : \\(F(t)=\\int_0^1\\frac{\\arctan(t\\sqrt{x^2+2})}{(x^2+1)\\sqrt{x^2+2}}dx\\), puis \\(\\arctan a=\\frac\\pi2-\\arctan\\frac1a\\).", "s": "Avec \\(F(t)=\\int_0^1\\frac{\\arctan(t\\sqrt{x^2+2})}{(x^2+1)\\sqrt{x^2+2}}dx\\) : \\(F(1)=I\\) et \\(F(+\\infty)=\\frac\\pi2\\int_0^1\\frac{dx}{(x^2+1)\\sqrt{x^2+2}}=\\frac\\pi2\\cdot\\frac\\pi6=\\frac{\\pi^2}{12}\\) (une primitive est \\(\\arctan\\frac{x}{\\sqrt{x^2+2}}\\)). Les éléments simples donnent \\(F'(t)=\\frac1{1+t^2}\\Big(\\frac\\pi4-\\frac{t}{\\sqrt{1+2t^2}}\\arctan\\frac{t}{\\sqrt{1+2t^2}}\\Big)\\). Donc \\(\\frac{\\pi^2}{12}-I=\\frac{\\pi^2}{16}-J\\) où, après \\(t=\\frac1u\\), \\(J=\\int_0^1\\frac{\\arctan(1/\\sqrt{u^2+2})}{(u^2+1)\\sqrt{u^2+2}}du=\\frac{\\pi^2}{12}-I\\) (car \\(\\arctan\\frac1a=\\frac\\pi2-\\arctan a\\)). Ainsi \\(2I=\\frac{\\pi^2}6-\\frac{\\pi^2}{16}=\\frac{5\\pi^2}{48}\\), soit \\(I=\\frac{5\\pi^2}{96}.\\)", "name": "Ahmed", "cost": 350}, {"id": "x12", "i": "\\int_0^1\\frac{\\ln\\left(1+x^{2+\\sqrt3}\\right)}{1+x}\\,dx", "r": "\\frac{\\pi^2}{12}(1-\\sqrt3)+\\ln2\\,\\ln(1+\\sqrt3)", "v": 0.09456167752699572, "h": "Ce résultat repose sur une identité de dilogarithmes très particulière à l'exposant \\(2+\\sqrt3\\).", "s": "Résultat dû à une identité de dilogarithmes (l'exposant \\(2+\\sqrt3\\) rend la combinaison de \\(\\mathrm{Li}_2\\) évaluable). On vérifie numériquement : \\(\\approx0{,}09456\\).", "name": "L'exposant 2+√3", "cost": 400}, {"id": "x13", "i": "\\int_0^{+\\infty}\\frac{\\arctan(3x)-\\arctan x}{x}\\,dx", "r": "\\frac{\\pi}{2}\\ln 3", "v": 1.7256961476116013, "h": "Théorème de Frullani : \\(\\int_0^\\infty\\frac{f(ax)-f(bx)}xdx=(f(\\infty)-f(0))\\ln\\frac ab\\).", "s": "\\(\\frac{\\arctan3x-\\arctan x}x=\\int_1^3\\frac{dt}{1+t^2x^2}\\). En échangeant : \\(\\int_1^3\\frac{\\pi}{2t}dt=\\frac\\pi2\\ln3.\\)", "name": "Frullani et l'arc tangente", "cost": 420}, {"id": "x14", "i": "\\int_0^{+\\infty}\\frac{x}{e^{2\\pi x}-1}\\,dx", "r": "\\frac{1}{24}", "v": 0.041666666666666664, "h": "Posez \\(u=2\\pi x\\).", "s": "\\(\\frac1{4\\pi^2}\\int_0^\\infty\\frac{u}{e^u-1}du=\\frac1{4\\pi^2}\\cdot\\frac{\\pi^2}6=\\frac1{24}\\). C'est le terme qui apparaît dans la formule d'Abel–Plana.", "name": "Ramanujan et 1/24", "cost": 450}, {"id": "x15", "i": "\\int_{-\\infty}^{+\\infty}e^{-\\left(x-\\frac1x\\right)^2}dx", "r": "\\sqrt\\pi", "v": 1.772453850905516, "h": "Théorème de Glasser : \\(x\\mapsto x-\\frac1x\\) conserve les intégrales sur \\(\\R\\).", "s": "Sur \\(]0,\\infty[\\), \\(u=x-\\frac1x\\) est une bijection vers \\(\\R\\), de même sur \\(]-\\infty,0[\\). Les deux branches réciproques \\(x_\\pm(u)\\) vérifient \\(x_+'+x_-'=1\\), donc \\(I=\\int_\\R e^{-u^2}du=\\sqrt\\pi.\\)", "name": "Glasser", "cost": 480}, {"id": "x16", "i": "\\int_0^1\\left(\\frac1{\\ln x}+\\frac1{1-x}\\right)dx", "r": "\\gamma", "v": 0.5772156649015329, "h": "Écrivez l'intégrale comme limite de \\(\\int_0^1(1-x^n)\\big(\\frac1{1-x}+\\frac1{\\ln x}\\big)dx\\), et rappelez-vous que \\(\\gamma=\\lim(H_n-\\ln n)\\).", "s": "On approche l'intégrande par \\((1-x^n)\\big(\\frac1{1-x}+\\frac1{\\ln x}\\big)\\). D'une part \\(\\int_0^1\\frac{1-x^n}{1-x}dx=\\int_0^1(1+x+\\dots+x^{n-1})dx=H_n\\). D'autre part \\(\\int_0^1\\frac{x^n-1}{\\ln x}dx=\\ln(n+1)\\) (astuce de Feynman, comme pour \\(\\int_0^1\\frac{x-1}{\\ln x}dx\\)). L'intégrale approchée vaut donc \\(H_n-\\ln(n+1)\\to\\gamma\\), et la convergence dominée justifie le passage à la limite (la fonction \\(\\frac1{\\ln x}+\\frac1{1-x}\\) est bornée sur \\(]0,1[\\)). Valeur \\(\\gamma\\approx0{,}5772.\\)", "name": "Euler, version intégrale", "cost": 520}, {"id": "x17", "i": "\\int_0^{\\pi/2}\\frac{x}{\\sin x}\\,dx", "r": "2G", "v": 1.831931188354438, "h": "\\(t=\\tan\\frac x2\\) ramène à \\(\\int_0^1\\frac{\\arctan t}{t}dt\\).", "s": "\\(x=2\\arctan t\\), \\(\\sin x=\\frac{2t}{1+t^2}\\), \\(dx=\\frac{2dt}{1+t^2}\\) : \\(I=\\int_0^1\\frac{2\\arctan t}{t}dt=2G.\\)", "name": "Deux fois Catalan", "cost": 560}, {"id": "x18", "i": "\\int_0^1\\frac{\\ln x\\,\\ln(1-x)}{x}\\,dx", "r": "\\zeta(3)", "v": 1.2020569031595942, "h": "\\(\\ln(1-x)=-\\sum\\frac{x^n}n\\) et \\(\\int_0^1x^{n-1}\\ln x\\,dx=-\\frac1{n^2}\\).", "s": "\\(I=\\sum_{n\\ge1}\\frac1n\\cdot\\frac1{n^2}=\\zeta(3)\\approx1{,}2021.\\)", "name": "Apéry et le dilogarithme", "cost": 600}, {"id": "x19", "i": "\\int_0^1\\ln\\Gamma(x)\\,dx", "r": "\\frac12\\ln(2\\pi)", "v": 0.9189385332046728, "h": "Formule des compléments \\(\\Gamma(x)\\Gamma(1-x)=\\frac{\\pi}{\\sin\\pi x}\\) et \\(x\\mapsto1-x\\).", "s": "\\(2I=\\int_0^1\\ln\\frac{\\pi}{\\sin\\pi x}dx=\\ln\\pi-\\int_0^1\\ln\\sin\\pi x\\,dx=\\ln\\pi+\\ln2\\). Donc \\(I=\\frac12\\ln(2\\pi).\\)", "name": "Raabe", "cost": 650}, {"id": "x20", "i": "\\int_1^{+\\infty}\\frac{\\ln\\ln x}{1+x^2}\\,dx", "r": "\\frac{\\pi}{2}\\ln\\frac{\\sqrt{2\\pi}\\,\\Gamma(3/4)}{\\Gamma(1/4)}", "v": -0.2604428063009884, "h": "\\(x=e^t\\) puis \\(\\frac1{\\cosh t}\\) en série ; dérivée en \\(s\\) de la fonction bêta de Dirichlet. (Tapez <code>Gamma(1/4)<\/code> pour \\(\\Gamma(\\frac14)\\).)", "s": "Avec \\(x=e^t\\) : \\(I=\\frac12\\int_0^\\infty\\frac{\\ln t}{\\cosh t}dt\\). On écrit \\(\\int_0^\\infty\\frac{t^{s-1}}{\\cosh t}dt=2\\Gamma(s)\\beta(s)\\), on dérive en \\(s=1\\) et on utilise la valeur de \\(\\beta'(1)\\) donnée par la formule de Lerch : \\(I=\\frac\\pi2\\ln\\frac{\\sqrt{2\\pi}\\,\\Gamma(3/4)}{\\Gamma(1/4)}\\approx-0{,}2604.\\)", "name": "Malmsten", "cost": 700}]};
+const I=D.I,X=D.X,N=I.length,XR=80,DAILY=50;
+const BYID={};I.forEach((it,k)=>{it.k=k;BYID[it.id]=it});X.forEach((x,k)=>{x.k=k;x.x=1});
+const TIERS=[['Échauffement','Primitives usuelles, formes u′/u et u′u','#3ef2a8',60],['Techniques de base','Intégration par parties, changements de variable, fractions rationnelles','#36e2ff',120],['Généralisées et astuces','Intégrales impropres, Wallis, symétries, t = tan(x/2)','#8c9eff',180],['Grands classiques','Gauss, Dirichlet, Feynman, séries et intégrales','#ffc94a',300],['Niveau ENS','Séries de Fourier, fonctions spéciales, résidus','#ff6b8b',420]];
+const XPAR=600;
+const RANKS=[[0,'Débutant'],[10,'Apprenti'],[28,'Calculateur'],[61,'Intégrateur'],[94,'Analyste'],[122,'Virtuose'],[150,'Maître des intégrales']];
+const LEAGUES=[[0,'Bronze','#d08a57'],[300,'Argent','#c9d3ea'],[900,'Or','#ffc94a'],[2000,'Platine','#5ee8d8'],[3500,'Diamant','#8fb4ff'],[5500,'Légende','#ff6b8b']];
+const view=document.getElementById('view');
+const KEY='integrales-v2';
+const fresh=()=>({ok:{},got:{},hint:{},cor:{},tries:{},buy:{},t0:{},fastIds:{},days:{},daily:{},dstart:{},xt:{},clean:0,night:0,best:0,wk:{sem:'',pts:0}});
+let S;
+try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=fresh()}
+const pad=n=>String(n).padStart(2,'0');
+const today=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const weekKey=(d=new Date())=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const dn=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-dn);const y0=new Date(Date.UTC(t.getUTCFullYear(),0,1));return t.getUTCFullYear()+'-S'+pad(Math.ceil(((t-y0)/864e5+1)/7))};
+const ok=it=>!!S.ok[it.id];
+const nOk=()=>I.filter(ok).length;
+const xOk=()=>X.filter(ok).length;
+const earned=()=>Object.values(S.got).reduce((a,b)=>a+b,0)+Object.values(S.daily).reduce((a,d)=>a+(d.got||0),0);
+const spent=()=>X.reduce((a,x)=>a+(S.buy[x.id]?x.cost:0),0);
+const points=()=>earned()-spent();
+const weekPts=()=>S.wk.sem===weekKey()?S.wk.pts:0;
+const cur=()=>{for(let k=0;k<N;k++)if(!ok(I[k]))return k;return N};
+let OWNER=false,PREVIEW=false;try{PREVIEW=localStorage.getItem('integrales-apercu')==='1'}catch(e){}
+const open_=k=>PREVIEW||k===0||ok(I[k-1]);
+const rank=n=>RANKS.filter(r=>n>=r[0]).pop()[1];
+const league=sc=>LEAGUES.filter(l=>sc>=l[0]).pop();
+const nextLeague=sc=>LEAGUES.find(l=>l[0]>sc);
+const streak=()=>{let d=new Date(),n=0;if(!S.days[today(d)])d.setDate(d.getDate()-1);while(S.days[today(d)]){n++;d.setDate(d.getDate()-1)}return n};
+const multFor=()=>{let s=streak();if(!S.days[today()])s+=1;return 1+0.1*Math.min(Math.max(s-1,0),5)};
+const fmt=n=>Math.round(n).toLocaleString('fr-FR');
+const fmtT=ms=>{const s=Math.floor(ms/1000);return(s>=3600?Math.floor(s/3600)+' h ':'')+pad(Math.floor(s/60)%60)+':'+pad(s%60)};
+const lockSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const esc=UI.esc;
+const par=it=>it.x?XPAR:TIERS[it.t][3];
+const base=it=>it.x?XR:it.p;
+function quote(it){const i=it.id;if(S.cor[i])return{g:0,why:'correction lue'};
+  const h=!!S.hint[i],t0=S.t0[i],fast=!h&&t0&&(Date.now()-t0)<par(it)*1000,m=multFor();
+  return{g:Math.round(base(it)*(h?.6:1)*(fast?1.25:1)*m),h,fast,m}}
+function setTop(bump){const el=document.getElementById('pts');el.querySelector('span').textContent=fmt(points())+' pts';if(bump){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
+  const f=document.getElementById('flame'),s=streak();f.querySelector('span').textContent=s;f.classList.toggle('off',!S.days[today()]);f.title=s+' jour'+(s>1?'s':'')+' de suite'}
+function addPts(g){const w=weekKey();if(S.wk.sem!==w)S.wk={sem:w,pts:0};S.wk.pts+=g;
+  const d=today();S.days[d]=1;S.best=Math.max(S.best,streak());const h=new Date().getHours();if(h<5)S.night=1}
+
+/* ---------- Sauvegarde : navigateur + compte (db) ---------- */
+let DB=null,USER=null,UID=null,canWrite=false,remoteBusy=false,remoteAgain=false,PL=[],plReady=false,plErr='',STATIC=false;
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{saveLocal();queueRemote()};
+let rt0;function queueRemote(){if(STATIC){PL=[Object.assign({id:UID},meRow())];return}if(!canWrite)return;clearTimeout(rt0);rt0=setTimeout(pushRemote,800)}
+function meRow(){const d=today(),dd=S.daily[d];return{score:earned(),sem:weekKey(),wk:weekPts(),solved:nOk(),xs:xOk(),streak:streak(),best:S.best,badges:BADGES.filter(b=>b.test()).length,jour:dd&&dd.ms?d:'',jms:dd&&dd.ms?dd.ms:0,xt:S.xt,at:Date.now()}}
+async function pushRemote(){if(!canWrite)return;if(remoteBusy){remoteAgain=true;return}remoteBusy=true;
+  try{await DB.doc('data/users/'+UID+'/progress').set({v:2,s:JSON.stringify(S),at:Date.now()});
+    await DB.doc('joueurs/'+UID).set(meRow())}
+  catch(e){if(e&&e.code==='invalid_argument'){canWrite=false;plErr='ro';refreshLive()}}
+  remoteBusy=false;if(remoteAgain){remoteAgain=false;pushRemote()}}
+function merge(r){if(!r)return;for(const k of ['ok','hint','cor','buy','days','fastIds'])S[k]=Object.assign({},r[k]||{},S[k]);
+  for(const k of ['got','tries'])for(const [i,v] of Object.entries(r[k]||{}))S[k][i]=Math.max(S[k][i]||0,v);
+  for(const k of ['t0','dstart','xt'])for(const [i,v] of Object.entries(r[k]||{}))S[k][i]=S[k][i]?Math.min(S[k][i],v):v;
+  for(const [d,v] of Object.entries(r.daily||{}))if(!S.daily[d]||(v.got||0)>(S.daily[d].got||0))S.daily[d]=v;
+  S.clean=Math.max(S.clean,r.clean||0);S.night=S.night||r.night||0;S.best=Math.max(S.best,r.best||0);
+  if(r.wk&&r.wk.sem===weekKey()&&(S.wk.sem!==r.wk.sem||r.wk.pts>S.wk.pts))S.wk=r.wk}
+(async()=>{try{if(!window.claude||!claude.use){await null;STATIC=true;UID='moi';plErr='static';PL=[Object.assign({id:UID},meRow())];plReady=true;refreshLive();return}
+  [USER,DB]=await Promise.all([claude.use('user'),claude.use('db')]);if(!DB){plErr='nodb';refreshLive();return}
+  if(USER){UID=await USER.id();try{OWNER=!!(await USER.isOwner())}catch(e){}}
+  if(!OWNER&&PREVIEW){PREVIEW=false}
+  if(OWNER){ownerBar();route(true)}
+  const tm=setTimeout(()=>{if(!plReady){plErr='slow';refreshLive()}},10000);
+  DB.collection('joueurs').onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(tm);PL=s.docs.map(d=>Object.assign({id:d.id},d.data()));plReady=true;if(plErr==='slow')plErr='';refreshLive()},e=>{clearTimeout(tm);plErr='err';refreshLive()});
+  if(!UID){plErr='anon';refreshLive();return}
+  const w=USER&&USER.can?await USER.can('data.write'):null;
+  try{const p=await DB.doc('data/users/'+UID+'/progress').get();if(p.exists){merge(JSON.parse(p.data().s||'{}'));saveLocal();setTop();if(!/^#?(i|x)-/.test(location.hash))route(true)}}catch(e){}
+  if(w===false){plErr='ro';refreshLive();return}
+  canWrite=true;pushRemote()}catch(e){}})();
+
+/* ---------- Trophées ---------- */
+const tierDone=t=>I.filter(it=>it.t===t).every(ok);
+const BADGES=[
+ ['1','Premier pas','Résoudre une première intégrale',()=>nOk()>=1],
+ ...[0,1,2,3,4].map(t=>['P'+(t+1),'Palier '+(t+1),'Terminer le palier « '+TIERS[t][0]+' »',()=>tierDone(t)]),
+ ['∅','Sans filet','25 intégrales sans indice ni correction',()=>S.clean>=25],
+ ['⚡','Éclair','10 bonus de vitesse',()=>Object.keys(S.fastIds).length>=10],
+ ['3','Régulier','Une série de 3 jours',()=>S.best>=3],
+ ['7','Inarrêtable','Une série de 7 jours',()=>S.best>=7],
+ ['30','Marathon','Une série de 30 jours',()=>S.best>=30],
+ ['J','Habitué du jour','5 défis du jour réussis',()=>Object.values(S.daily).filter(d=>d.ms).length>=5],
+ ['☾','Noctambule','Une intégrale résolue entre minuit et 5 h',()=>!!S.night],
+ ['5','Collectionneur','5 exclusives résolues',()=>xOk()>=5],
+ ['∞','Légende','Les 20 exclusives résolues',()=>xOk()>=X.length]
+].map(([ic,n,d,test])=>({ic,n,d,test}));
+const firstSolvers=()=>{const f={};for(const p of PL){for(const [x,t] of Object.entries(p.xt||{}))if(!f[x]||t<f[x].t)f[x]={id:p.id,t}}return f};
+
+/* ---------- Lecture de la réponse ---------- */
+const zeta=s=>{if(!(s>1))return NaN;const M=1000;let t=0;for(let k=1;k<M;k++)t+=Math.pow(k,-s);return t+Math.pow(M,1-s)/(s-1)+Math.pow(M,-s)/2+s*Math.pow(M,-s-1)/12};
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+const Gam=z=>{if(z<0.5)return Math.PI/(Math.sin(Math.PI*z)*Gam(1-z));z-=1;let a=LG[0];const t=z+7.5;for(let i=1;i<9;i++)a+=LG[i]/(z+i);return Math.sqrt(2*Math.PI)*Math.pow(t,z+.5)*Math.exp(-t)*a};
+const FN={sqrt:Math.sqrt,'√':Math.sqrt,racine:Math.sqrt,ln:Math.log,log:Math.log,exp:Math.exp,sin:Math.sin,cos:Math.cos,tan:Math.tan,arctan:Math.atan,atan:Math.atan,arcsin:Math.asin,asin:Math.asin,arccos:Math.acos,acos:Math.acos,cosh:Math.cosh,ch:Math.cosh,sinh:Math.sinh,sh:Math.sinh,tanh:Math.tanh,th:Math.tanh,zeta,'ζ':zeta,Gamma:Gam,'Γ':Gam};
+const CST={pi:Math.PI,'π':Math.PI,e:Math.E,gamma:0.5772156649015329,'γ':0.5772156649015329,G:0.915965594177219,catalan:0.915965594177219};
+const NAMES=Object.keys(FN).concat(Object.keys(CST)).sort((a,b)=>b.length-a.length);
+function evalExpr(src){
+  let s=String(src).replace(/\s+/g,'').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/[−–]/g,'-').replace(/\*\*/g,'^').replace(/[\[{]/g,'(').replace(/[\]}]/g,')').replace(/²/g,'^2').replace(/³/g,'^3');
+  if(!s)throw'';
+  const T=[];let i=0;
+  while(i<s.length){const c=s[i];
+    if(/[0-9.,]/.test(c)){let j=i;while(j<s.length&&/[0-9.,]/.test(s[j]))j++;const t=s.slice(i,j).replace(',','.');if(!/^(\d+\.?\d*|\.\d+)$/.test(t))throw'nombre mal écrit : '+s.slice(i,j);T.push(['n',parseFloat(t)]);i=j;continue}
+    if('+-*/^()'.includes(c)){T.push([c]);i++;continue}
+    const m=NAMES.find(nm=>s.startsWith(nm,i));
+    if(!m)throw'symbole inconnu « '+c+' »';
+    T.push(FN[m]?['f',FN[m]]:['n',CST[m]]);i+=m.length}
+  let p=0;const pk=()=>T[p]&&T[p][0];
+  const expr=()=>{let v=term();while(pk()==='+'||pk()==='-'){const o=T[p++][0],w=term();v=o==='+'?v+w:v-w}return v};
+  const term=()=>{let v=unary();for(;;){const k=pk();if(k==='*'||k==='/'){p++;const w=unary();v=k==='*'?v*w:v/w}else if(k==='n'||k==='f'||k==='('){v*=unary()}else return v}};
+  const unary=()=>{if(pk()==='-'){p++;return-unary()}if(pk()==='+'){p++;return unary()}return power()};
+  const power=()=>{const b=prim();if(pk()==='^'){p++;return Math.pow(b,unary())}return b};
+  const prim=()=>{const t=T[p++];if(!t)throw'expression incomplète';
+    if(t[0]==='n')return t[1];
+    if(t[0]==='('){const v=expr();if(pk()!==')')throw'parenthèse non fermée';p++;return v}
+    if(t[0]==='f'){if(pk()==='('){p++;const v=expr();if(pk()!==')')throw'parenthèse non fermée';p++;return t[1](v)}return t[1](power())}
+    throw'symbole mal placé « '+t[0]+' »'};
+  const v=expr();if(p<T.length)throw'symbole en trop « '+T[p][0]+' »';
+  return v}
+const close=(x,v)=>Number.isFinite(x)&&Math.abs(x-v)<=1e-6*Math.max(Math.abs(v),1e-2);
+const num=x=>{if(!Number.isFinite(x))return'—';const a=Math.abs(x);return(a!==0&&(a<1e-4||a>=1e7)?x.toExponential(8):String(+x.toPrecision(10))).replace('.',',')};
+
+/* ---------- MathJax ---------- */
+const fit=()=>{view.querySelectorAll('mjx-container:not([display=true])').forEach(m=>{m.classList.remove('wide');const par=m.closest('p,li,div');if(par&&m.getBoundingClientRect().width>par.clientWidth-4)m.classList.add('wide')})};
+const typeset=el=>{const p=window.MathJax&&MathJax.startup&&MathJax.startup.promise;return p?p.then(()=>MathJax.typesetPromise([el||view])).then(fit).catch(()=>{}):Promise.resolve()};
+
+/* ---------- Défi du jour ---------- */
+const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const POOL=I.filter(it=>it.t>=1&&it.t<=3);
+const dailyIt=(d=today())=>POOL[hash('jour'+d)%POOL.length];
+
+/* ---------- Accueil ---------- */
+function renderHome(){
+  const n=nOk(),c=cur(),sc=earned(),lg=league(sc),d=S.daily[today()];
+  view.innerHTML=`<section class="hero band"><div class="wrap hgrid">
+  <div><h1 data-rise>Le défi des ${N} intégrales</h1>
+  <p class="lead" data-rise>Des intégrales rangées de la plus simple à la plus redoutable. Chacune ouvre la suivante, chaque bonne réponse rapporte des points. Les points ouvrent ${X.length} intégrales exclusives et vous font monter au classement.</p>
+  <div class="stats" data-rise><div><b data-count="${n}">0</b><span>sur ${N} résolues</span></div><div><b data-count="${sc}">0</b><span>points gagnés</span></div><div><b data-count="${streak()}">0</b><span>jours de suite</span></div></div>
+  <p class="lead" data-rise style="margin-top:14px;font-size:15.5px">Rang <b class="rank">${rank(n)}</b> · ligue <span class="league" style="--lc:${lg[2]}"><i></i>${lg[1]}</span></p>
+  <div class="cta" data-rise>${c<N?`<a class="btn pri" href="#i-${c+1}">${n?'Reprendre : intégrale n°'+(c+1):'Commencer le défi'}</a>`:`<a class="btn pri" href="#exclusives">Parcours terminé : place aux exclusives</a>`}<a class="btn ghost" href="#jour">Défi du jour</a><a class="btn ghost" href="#classement">Classement</a></div></div>
+  <div class="figbox hfig" data-rise><div class="fig"><canvas id="cv" role="img" aria-label="Sommes de Riemann qui s'affinent sous une courbe"></canvas></div>
+  <div class="figctl"><span>Des sommes de Riemann à \\(n\\) rectangles qui convergent vers l'aire sous la courbe : <b id="rn">n = 4</b></span></div></div>
+  </div></section>
+  <section class="band"><div class="wrap"><div class="hub">
+   <div class="panel neon" data-rise><h3>Défi du jour</h3><p>Une intégrale tirée au sort chaque jour, la même pour tout le monde. Chronométrée : le plus rapide prend la tête du chrono du jour. ${DAILY} pts, multipliés par votre série.</p>${d&&d.ms?`<p>Réussi aujourd'hui en <b class="timer" style="font-size:22px">${fmtT(d.ms)}</b></p>`:''}<a class="btn ${d&&d.ms?'ghost':'pri'}" href="#jour">${d&&d.ms?'Voir le chrono':'Relever le défi'}</a></div>
+   <div class="panel" data-rise><h3>Série de jours</h3><div class="big-n">${streak()} <small style="font-size:15px;color:var(--soft)">jour${streak()>1?'s':''}</small></div><p>Résolvez au moins une intégrale par jour : chaque jour de série ajoute 10 % à tous vos gains, jusqu'à +50 %. Multiplicateur actuel : <b>×${multFor().toFixed(1).replace('.',',')}</b>.</p></div>
+   <div class="panel" data-rise><h3>Classement de la semaine</h3><div id="mini"></div><a class="btn ghost" href="#classement">Tout le classement</a></div>
+  </div></div></section>
+  <section class="band" id="parcours"><div class="wrap">
+  <div class="sechead"><div><h2>Le parcours</h2><p>${N} intégrales en cinq paliers. La tuile qui brille est la prochaine à résoudre.</p></div></div>
+  ${TIERS.map(([nm,ds,col,pr],t)=>{const ks=I.filter(it=>it.t===t),f=ks.filter(ok).length;
+    return `<div class="tier" style="--tc:${col}"><header><div><h3><i></i>Palier ${t+1} · ${nm}</h3><p>${ds}</p></div><span class="meta">${f}/${ks.length} · ${ks[0].p} pts · bonus éclair sous ${pr<120?pr+' s':pr/60+' min'}</span></header>
+    <div class="meter"><i data-w="${100*f/ks.length}"></i></div>
+    <div class="tiles">${ks.map(it=>{const k=it.k;
+      if(ok(it))return `<a class="tile ok${S.cor[it.id]?' cor':''}" href="#i-${k+1}" aria-label="Intégrale ${k+1}, résolue">${k+1}</a>`;
+      if(open_(k))return `<a class="tile cur" href="#i-${k+1}" aria-label="Intégrale ${k+1}, à résoudre">${k+1}</a>`;
+      return `<span class="tile lock" aria-label="Intégrale ${k+1}, verrouillée">${k+1}${lockSvg}</span>`}).join('')}</div></div>`}).join('')}
+  </div></section>
+  <section class="band" id="regles"><div class="wrap">
+  <div class="sechead"><div><h2>Règles du jeu</h2><p>Simples, mais sans raccourci.</p></div></div>
+  <div class="rules">
+   <div class="panel"><h3>Pas à pas</h3><p>L'intégrale suivante s'ouvre seulement quand vous avez trouvé la valeur de la précédente.</p></div>
+   <div class="panel"><h3>Les points</h3><ul><li>Palier 1 : 10 pts, puis 15, 20, 30, 40.</li><li><b>Bonus éclair</b> +25 % si vous trouvez sans indice en moins du temps indiqué.</li><li><b>Série</b> : +10 % par jour consécutif, jusqu'à +50 %.</li><li>Indice : 60 % des points. Correction lue : 0 point.</li><li>Exclusive résolue : ${XR} pts. Défi du jour : ${DAILY} pts.</li></ul></div>
+   <div class="panel"><h3>Ligues et trophées</h3><p>Vos points gagnés (pas ceux dépensés) fixent votre ligue : Bronze, Argent, Or, Platine, Diamant, Légende. ${BADGES.length} trophées sont à débloquer, et le premier à résoudre une exclusive y laisse son nom.</p></div>
+   <div class="panel how"><h3>Écrire sa réponse</h3><p>Valeur exacte ou décimale à 6 chiffres : <code>pi/4</code>, <code>ln(2)</code>, <code>sqrt(3)/2</code>, <code>e^2-1</code>, <code>pi^2/6</code>, <code>2ln2-1</code>, <code>0,785398</code>. Aussi : <code>π</code>, <code>√</code>, <code>gamma</code>, <code>G</code>, <code>zeta(3)</code>, <code>Gamma(1/4)</code>.</p></div>
+  </div>
+  <p style="margin-top:20px"><button type="button" class="reset" id="reset">Recommencer le défi à zéro</button></p>
+  </div></section>`;
+  UI.count(view);UI.enter(view);UI.meters(view);riemann();fillMini();
+  const r=document.getElementById('reset');
+  r.onclick=()=>{if(!r.classList.contains('arm')){r.classList.add('arm');r.textContent='Confirmer : tout effacer (points, série et exclusives compris)';setTimeout(()=>{if(r.isConnected){r.classList.remove('arm');r.textContent='Recommencer le défi à zéro'}},5000);return}
+    S=fresh();save();setTop();renderHome();typeset()};
+}
+function riemann(){
+  const cv=document.getElementById('cv');if(!cv)return;const rn=document.getElementById('rn');
+  const f=x=>.55+.32*Math.sin(2.2*x+.4)+.18*Math.sin(5.3*x+1.1)*Math.exp(-.4*x)+.08*x;
+  UI.loop(cv,(g,W,H,t)=>{g.clearRect(0,0,W,H);const pd=28,x0=pd,x1=W-pd,y0=H-pd,sc=(H-2*pd)/1.25;
+    const ph=UI.reduce?3:(t/1.6)%7,n=[4,8,16,32,64,128,256][Math.floor(ph)];if(rn)rn.textContent='n = '+n;
+    g.strokeStyle='rgba(200,210,255,.25)';g.lineWidth=1;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y0);g.moveTo(x0,y0);g.lineTo(x0,pd*.5);g.stroke();
+    const w=(x1-x0)/n;
+    for(let k=0;k<n;k++){const u=(k+.5)/n*3,h=f(u)*sc;g.fillStyle=`rgba(54,226,255,${n<=16?.35:.25})`;g.fillRect(x0+k*w,y0-h,Math.max(w-(n<64?1.5:0),.6),h);
+      if(n<=32){g.strokeStyle='rgba(54,226,255,.8)';g.strokeRect(x0+k*w+.5,y0-h+.5,w-2,h-.5)}}
+    g.beginPath();for(let i=0;i<=300;i++){const u=i/300*3,X_=x0+(x1-x0)*i/300,Y=y0-f(u)*sc;i?g.lineTo(X_,Y):g.moveTo(X_,Y)}
+    g.strokeStyle='#ff7a8c';g.lineWidth=2.5;g.shadowColor='#ff7a8c';g.shadowBlur=12;g.stroke();g.shadowBlur=0;
+    g.fillStyle='rgba(238,241,255,.85)';g.font='600 14px Inter,sans-serif';g.fillText('∫ f = aire',x1-80,pd)});
+}
+
+/* ---------- Classement ---------- */
+const lbMsg=()=>({static:'Le classement entre joueurs n\'existe que sur la version en ligne liée à un compte. Ici, seul votre score apparaît : il est enregistré dans ce navigateur.',nodb:'Le classement partagé apparaît quand la page est ouverte dans Claude. Vos points restent enregistrés dans ce navigateur.',anon:'Connectez-vous à Claude pour apparaître au classement.',ro:'Votre accès à cette page est en lecture seule : vous voyez le classement, mais pour y figurer il faut un accès Contributeur. Vos points restent enregistrés dans ce navigateur.',err:'Le classement est indisponible pour le moment.',slow:'Le classement met du temps à arriver…'})[plErr]||'';
+let LBTAB='sem';
+function rows(tab){const w=weekKey(),d=today();
+  if(tab==='sem')return PL.filter(p=>p.sem===w&&p.wk>0).sort((a,b)=>b.wk-a.wk).map(p=>[p,fmt(p.wk),'pts cette semaine']);
+  if(tab==='jour')return PL.filter(p=>p.jour===d&&p.jms>0).sort((a,b)=>a.jms-b.jms).map(p=>[p,fmtT(p.jms),'défi du jour']);
+  return PL.filter(p=>p.score>0).sort((a,b)=>b.score-a.score).map(p=>[p,fmt(p.score),'pts au total'])}
+async function names(ids){try{if(USER&&USER.profiles&&ids.length)return await USER.profiles(ids)}catch(e){}return{}}
+async function drawList(el,list,max){
+  const top=list.slice(0,max),ps=await names(top.map(r=>r[0].id));if(!el.isConnected)return;
+  if(!top.length){el.innerHTML=`<p style="color:var(--soft);margin:0">${STATIC?'Résolvez une intégrale pour voir votre score ici.':plReady?'Personne pour l\'instant : à vous de prendre la première place.':esc(lbMsg()||'Chargement…')}</p>`;return}
+  el.innerHTML=`<ol class="lb"></ol>`;const ol=el.firstChild;
+  top.forEach(([p,val,lab],i)=>{const li=document.createElement('li');if(p.id===UID)li.className='me';const pr=ps[p.id]||{},lg=league(p.score||0);
+    li.innerHTML=`<span class="pos">${i+1}</span><img alt=""><span class="who"><b></b><small><span class="league" style="--lc:${lg[2]}"><i></i>${lg[1]}</span> · ${p.solved||0}/${N} · série ${p.streak||0} · ${p.badges||0} trophées</small></span><span class="sc">${val}<small>${lab}</small></span>`;
+    li.querySelector('b').textContent=STATIC?'Vous':(pr.name||'Anonyme')+(p.id===UID?' (vous)':'');const im=li.querySelector('img');if(pr.avatarUrl)im.src=pr.avatarUrl;else im.style.visibility='hidden';
+    ol.appendChild(li)})}
+function fillMini(){const el=document.getElementById('mini');if(el)drawList(el,rows('sem'),3)}
+function renderLB(){
+  const sc=earned(),lg=league(sc),nx=nextLeague(sc);
+  view.innerHTML=`<section class="band"><div class="wrap stage">
+  <div class="sechead"><div><h2>Classement</h2><p>La semaine repart à zéro chaque lundi ; le chrono du jour à minuit.</p></div></div>
+  ${lbMsg()?`<p class="note2">${esc(lbMsg())}</p>`:''}
+  <div class="panel" style="padding:16px 20px;margin-bottom:16px"><span class="league" style="--lc:${lg[2]}"><i></i>Ligue ${lg[1]}</span> · ${fmt(sc)} pts gagnés${nx?`<div class="lgbar"><i style="width:${Math.round(100*(sc-lg[0])/(nx[0]-lg[0]))}%"></i></div><small style="color:var(--soft)">Encore ${fmt(nx[0]-sc)} pts pour la ligue ${nx[1]}</small>`:''}</div>
+  <div class="tabs" id="tabs">${[['sem','Cette semaine'],['all','Général'],['jour','Chrono du jour']].map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===LBTAB}">${l}</button>`).join('')}</div>
+  <div id="lbl"></div></div></section>`;
+  document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;LBTAB=b.dataset.k;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));fillLB()};
+  fillLB()}
+function fillLB(){const el=document.getElementById('lbl');if(el)drawList(el,rows(LBTAB),50)}
+function refreshLive(){const h=location.hash;if(h==='#classement')renderLB();else{fillMini();fillLB();fillPion()}}
+
+/* ---------- Profil ---------- */
+function renderProfile(){
+  const sc=earned(),lg=league(sc),nx=nextLeague(sc),got=BADGES.filter(b=>b.test()).length;
+  const fs=firstSolvers(),mine=X.filter(x=>fs[x.id]&&fs[x.id].id===UID);
+  view.innerHTML=`<section class="band"><div class="wrap stage">
+  <div class="sechead"><div><h2>Mon profil</h2><p>Rang ${rank(nOk())} · ${nOk()}/${N} intégrales · ${xOk()}/${X.length} exclusives</p></div></div>
+  <div class="hub" style="margin-bottom:22px">
+   <div class="panel"><h3>Points</h3><div class="big-n">${fmt(points())}</div><p>disponibles · ${fmt(sc)} gagnés au total · ${fmt(weekPts())} cette semaine</p></div>
+   <div class="panel"><h3>Ligue</h3><span class="league" style="--lc:${lg[2]};font-size:20px"><i></i>${lg[1]}</span>${nx?`<div class="lgbar"><i style="width:${Math.round(100*(sc-lg[0])/(nx[0]-lg[0]))}%"></i></div><p>Encore ${fmt(nx[0]-sc)} pts pour ${nx[1]}</p>`:'<p>La ligue la plus haute.</p>'}</div>
+   <div class="panel"><h3>Série</h3><div class="big-n">${streak()}</div><p>record : ${S.best} jour${S.best>1?'s':''} · gains ×${multFor().toFixed(1).replace('.',',')}</p></div>
+  </div>
+  <h3>Trophées · ${got}/${BADGES.length + 1}</h3>
+  <div class="badges">${BADGES.map(b=>`<div class="badge ${b.test()?'':'no'}"><span class="ic">${b.ic}</span><span><b>${b.n}</b><small>${b.d}</small></span></div>`).join('')}<div class="badge ${mine.length?'':'no'}"><span class="ic">★</span><span><b>Pionnier</b><small>${mine.length?'Premier à résoudre : '+mine.map(x=>esc(x.name)).join(', '):'Être le premier à résoudre une exclusive'}</small></span></div></div>
+  </div></section>`}
+
+/* ---------- Page d'une intégrale (parcours, exclusive ou défi du jour) ---------- */
+function renderOne(it,mode){
+  const daily=mode==='jour',x=!!it.x,k=it.k;
+  if(x&&!S.buy[it.id]&&!PREVIEW){view.innerHTML=`<section class="band"><div class="wrap stage"><div class="panel neon locked"><div>${lockSvg}</div><h2>Exclusive verrouillée</h2><p>« ${it.name} » coûte ${it.cost} points. Vous en avez ${fmt(points())}.</p><div class="cta" style="justify-content:center"><a class="btn pri" href="#exclusives">Aller aux exclusives</a></div></div></div></section>`;return}
+  if(!x&&!daily&&!open_(k)){const c=cur();view.innerHTML=`<section class="band"><div class="wrap stage"><div class="panel neon locked"><div>${lockSvg}</div><h2>Intégrale n°${k+1} verrouillée</h2><p>Résolvez d'abord l'intégrale n°${c+1} : chaque intégrale ouvre la suivante.</p><div class="cta" style="justify-content:center"><a class="btn pri" href="#i-${c+1}">Aller à l'intégrale n°${c+1}</a></div></div></div></section>`;return}
+  const dk=today(),key=daily?'jour:'+dk:it.id;
+  const solved=daily?!!(S.daily[dk]&&S.daily[dk].ms):ok(it);
+  if(PREVIEW){}else if(daily){if(!S.dstart[dk]){S.dstart[dk]=Date.now();save()}}else if(!solved&&!S.t0[it.id]){S.t0[it.id]=Date.now();save()}
+  const col=daily?'#36e2ff':x?'#ffc94a':TIERS[it.t][2];
+  const tries=S.tries[key]||0,usedCor=!!S.cor[key],usedHint=!!S.hint[key];
+  const q=daily?null:quote(it);
+  const chip=()=>daily?(solved?'+'+(S.daily[dk].got)+' pts gagnés':Math.round(DAILY*multFor()*(S.hint[key]?.6:1))+' pts en jeu'):solved?'+'+(S.got[it.id]||0)+' pts gagnés':quote(it).g+' pts en jeu';
+  const title=daily?'Défi du jour · '+new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):x?'Exclusive · '+esc(it.name):'Intégrale n°'+(k+1)+'<small style="color:var(--soft);font-weight:500;font-size:.6em"> / '+N+'</small>';
+  view.innerHTML=`<section class="band"><div class="wrap stage" style="--tc:${col}">
+  <p class="crumb"><a href="${daily?'#accueil':x?'#exclusives':'#parcours'}">${daily?'Accueil':x?'Exclusives':'Parcours'}</a> › ${daily?'Défi du jour':x?esc(it.name):'Palier '+(it.t+1)+' · '+TIERS[it.t][0]}</p>
+  <div class="panel neon icard" id="card">
+   <div class="ihead"><h2 style="margin:0">${title}</h2>
+   <span class="chips"><span class="chip t" id="chip">${chip()}</span></span></div>
+   ${daily?`<p style="margin:6px 0 0"><span class="timer" id="tmr">${solved?fmtT(S.daily[dk].ms):'00:00'}</span> <small style="color:var(--soft)">${solved?'votre temps':'le chrono tourne depuis votre première ouverture'}</small></p>`:
+     (!solved&&!usedCor?`<div class="bonus"><span class="${q.fast?'on':''}" id="bfast">Éclair +25 % sous ${par(it)<120?par(it)+' s':par(it)/60+' min'}</span><span class="${q.m>1?'on':''}">Série ×${q.m.toFixed(1).replace('.',',')}</span></div>`:'')}
+   <div class="big">\\[ ${x||daily?'':'I_{'+(k+1)+'}='}${it.i} \\]</div>
+   <form class="ans" id="f" autocomplete="off"><input id="a" aria-label="Votre réponse" placeholder="${solved?'Résolue':'Votre réponse, par exemple pi/4 ou ln(2)'}" ${solved?'disabled':''}><button class="btn pri" ${solved?'disabled':''}>Valider</button></form>
+   ${solved?'':`<div class="keys" id="keys">${[['π','π'],['√(','√'],['ln(','ln'],['e','e'],['^','^'],['/','÷'],['(','('],[')',')']].map(([v,l])=>`<button type="button" data-v="${v}">${l}</button>`).join('')}</div>`}
+   <p class="read" id="rd">${solved?'':'Exacte ou décimale à 6 chiffres.'}</p>
+   <div class="fb${solved?' show ok':''}" id="fb">${solved?'Résolue. Valeur : \\('+it.r+'\\)':''}</div>
+   <div class="tools">
+    <button type="button" class="btn ghost" id="bh">${usedHint||solved?'Indice':'Indice (récompense × 0,6)'}</button>
+    <button type="button" class="btn ghost" id="bs" ${solved||tries>=3||usedCor||PREVIEW?'':'disabled'}>${solved||usedCor||PREVIEW?'Correction':'Correction (après 3 essais)'}</button>
+   </div>
+   <div id="hint"></div><div id="sol"></div>
+  </div>
+  <div class="stepnav">${daily?`<a class="btn ghost" href="#classement" onclick="setTimeout(()=>document.querySelector('[data-k=jour]')?.click(),50)">Chrono du jour →</a><span></span>`:x?`<a class="btn ghost" href="#exclusives">← Toutes les exclusives</a>`:`${k>0?`<a class="btn ghost" href="#i-${k}">← n°${k}</a>`:'<span></span>'}${k<N-1?`<a class="btn ${solved?'pri':'ghost'}" id="nx" href="#i-${k+2}" ${solved?'':'aria-disabled="true" style="opacity:.45;pointer-events:none"'}>n°${k+2} →</a>`:`<a class="btn pri" href="#exclusives">Les exclusives →</a>`}`}</div>
+  </div></section>`;
+  const a=document.getElementById('a'),rd=document.getElementById('rd'),fb=document.getElementById('fb'),bs=document.getElementById('bs'),bh=document.getElementById('bh');
+  const showHint=()=>{document.getElementById('hint').innerHTML=`<div class="reveal h"><b class="k">Indice</b><p>${it.h}</p></div>`;typeset(document.getElementById('hint'))};
+  const showSol=()=>{document.getElementById('sol').innerHTML=`<div class="reveal s"><b class="k">Correction</b><p>${it.s}</p><p style="margin-top:8px">Réponse : \\(${it.r}\\)</p></div>`;typeset(document.getElementById('sol'))};
+  const upd=()=>{if(!solvedNow())document.getElementById('chip').textContent=chip();bh.textContent='Indice';const bf=document.getElementById('bfast');if(bf&&!daily)bf.classList.toggle('on',quote(it).fast)};
+  const solvedNow=()=>daily?!!(S.daily[dk]&&S.daily[dk].ms):ok(it);
+  if(usedHint)showHint();if(usedCor)showSol();
+  bh.onclick=()=>{if(!S.hint[key]&&!solvedNow()&&!PREVIEW){S.hint[key]=1;save();upd()}showHint()};
+  bs.onclick=()=>{if(solvedNow()||S.cor[key]||PREVIEW){showSol();return}
+    if(!bs.dataset.arm){bs.dataset.arm=1;bs.textContent='Confirmer : cette intégrale ne rapportera plus de points';return}
+    S.cor[key]=1;save();upd();bs.textContent='Correction';showSol()};
+  if(PREVIEW){}else if(daily&&!solved){const tm=document.getElementById('tmr');const iv=setInterval(()=>{if(!tm.isConnected||solvedNow()){clearInterval(iv);return}tm.textContent=fmtT(Date.now()-S.dstart[dk])},250)}
+  else if(!solved&&!x&&!usedCor){const iv=setInterval(()=>{const bf=document.getElementById('bfast');if(!bf||solvedNow()){clearInterval(iv);return}bf.classList.toggle('on',quote(it).fast)},1000)}
+  if(solved)return;
+  a.focus({preventScroll:true});
+  a.oninput=()=>{fb.className='fb';const v=a.value.trim();if(!v){rd.textContent='Exacte ou décimale à 6 chiffres.';return}
+    try{rd.textContent='Lu comme ≈ '+num(evalExpr(v))}catch(err){rd.textContent=err?'Écriture à revoir : '+err:''}};
+  document.getElementById('keys').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=a.selectionStart??a.value.length,t=a.selectionEnd??a.value.length;
+    a.value=a.value.slice(0,s)+b.dataset.v+a.value.slice(t);a.focus();a.setSelectionRange(s+b.dataset.v.length,s+b.dataset.v.length);a.oninput()};
+  document.getElementById('f').onsubmit=e=>{e.preventDefault();let v;
+    try{v=evalExpr(a.value)}catch(err){fb.className='fb show mid';fb.textContent=err?'Je ne sais pas lire cette réponse : '+err+'.':'Entrez une réponse.';return}
+    if(close(v,it.v)&&PREVIEW){fb.className='fb show ok';fb.innerHTML=`Exact ! \\(${it.r}\\). Mode aperçu : rien n'est enregistré.`;typeset(fb);return}
+    if(close(v,it.v)){
+      let g,extra='';
+      if(daily){const ms=Date.now()-S.dstart[dk];g=S.cor[key]?0:Math.round(DAILY*multFor()*(S.hint[key]?.6:1));S.daily[dk]={ms,got:g};extra=' Temps : '+fmtT(ms)+'.'}
+      else{const qq=quote(it);g=qq.g;S.ok[it.id]=1;S.got[it.id]=g;if(qq.fast){S.fastIds[it.id]=1;extra+=' Bonus éclair !'}if(!S.hint[it.id]&&!S.cor[it.id])S.clean++;if(x)S.xt[it.id]=Date.now()}
+      addPts(g);save();setTop(g>0);
+      const card=document.getElementById('card');card.classList.remove('pop');void card.offsetWidth;card.classList.add('pop');burst(card,g);
+      const nxt=x||daily?null:(k<N-1?k+2:null);
+      fb.className='fb show ok';fb.innerHTML=`Exact ! \\(${it.r}\\). ${g?'+'+g+' points.':'Pas de points (correction lue).'}${extra} ${nxt?'L\'intégrale n°'+nxt+' est débloquée.':''}`;
+      a.disabled=true;document.querySelector('#f .btn').disabled=true;const kk=document.getElementById('keys');if(kk)kk.remove();rd.textContent='';
+      document.getElementById('chip').textContent='+'+g+' pts gagnés';
+      bs.disabled=false;bs.textContent='Correction';bs.onclick=showSol;bh.textContent='Indice';
+      const nx=document.getElementById('nx');if(nx){nx.removeAttribute('aria-disabled');nx.style.cssText='';nx.classList.replace('ghost','pri');nx.focus({preventScroll:true})}
+      typeset(fb);
+    }else{
+      if(PREVIEW){fb.className='fb show no';fb.textContent='Ce n\'est pas la bonne valeur (mode aperçu).';return}
+      S.tries[key]=(S.tries[key]||0)+1;save();const t=S.tries[key];
+      const rel=Math.abs(v-it.v)/Math.max(Math.abs(it.v),1e-2);
+      let msg=close(-v,it.v)&&it.v!==0?'Presque : vérifiez le signe.':rel<1e-2?'Très proche ! Vérifiez vos décimales ou un petit terme oublié.':'Ce n\'est pas la bonne valeur.';
+      fb.className='fb show no';fb.textContent=msg+(t>=3?' La correction est disponible.':' Essai '+t+' : la correction s\'ouvre au 3e essai.');
+      if(t>=3&&!S.cor[key]){bs.disabled=false;if(!bs.dataset.arm)bs.textContent='Correction (0 point ensuite)'}
+      a.select()}
+  };
+}
+function burst(card,g){const b=document.createElement('div');b.className='burst';const cols=['#3ef2a8','#36e2ff','#ffc94a','#ff6b8b','#8c9eff'];
+  if(!UI.reduce)for(let j=0;j<28;j++){const s=document.createElement('i'),an=Math.random()*Math.PI*2,r=90+Math.random()*170;s.style.background=cols[j%5];s.style.setProperty('--dx',Math.cos(an)*r+'px');s.style.setProperty('--dy',Math.sin(an)*r+'px');b.appendChild(s)}
+  card.appendChild(b);if(g){const p=document.createElement('div');p.className='gain';p.textContent='+'+g;card.appendChild(p);setTimeout(()=>p.remove(),1500)}setTimeout(()=>b.remove(),1000)}
+
+/* ---------- Exclusives ---------- */
+function renderX(){
+  const pts=points();
+  view.innerHTML=`<section class="band"><div class="wrap">
+  <div class="sechead"><div><h2>Les exclusives</h2><p>${X.length} intégrales célèbres, à débloquer avec les points du parcours, dans l'ordre que vous voulez. Chacune résolue rapporte ${XR} points, et le premier à la résoudre y laisse son nom.</p></div><span class="pts" style="font-size:18px">${fmt(pts)} pts disponibles</span></div>
+  <div class="xgrid">${X.map(x=>{const b=!!S.buy[x.id]||PREVIEW,o=ok(x);
+    return `<div class="panel xc ${b?'':'lk'} ${o?'ok':''}" data-rise><span class="n chip ${o?'t':''}" style="--tc:#3ef2a8;align-self:flex-start">${o?'Résolue':b?'Débloquée':'Exclusive '+(x.k+1)}</span><b class="nm">${esc(x.name)}</b>
+    <div class="teaser">${b?`\\(\\displaystyle ${x.i}\\)`:`<span>\\(\\displaystyle ${x.i}\\)</span>`}</div><span class="pion" data-pion="${x.id}"></span>
+    <div class="row2">${b?`<span class="need">${o?'+'+(S.got[x.id]||0)+' pts gagnés':XR+' pts à gagner'}</span><a class="btn ${o?'ghost':'pri'}" href="#x-${x.k+1}">${o?'Revoir':'Ouvrir'}</a>`:`<span class="cost">${x.cost} pts</span>${pts>=x.cost?`<button type="button" class="btn pri" data-buy="${x.k}">Débloquer</button>`:`<span class="need">Encore ${x.cost-pts} pts</span>`}`}</div></div>`}).join('')}</div>
+  </div></section>`;
+  UI.enter(view);fillPion();
+  view.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const x=X[+b.dataset.buy];if(points()<x.cost||S.buy[x.id])return;
+    if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Confirmer (−'+x.cost+' pts)';return}
+    S.buy[x.id]=1;save();setTop(true);location.hash='#x-'+(x.k+1)});
+}
+async function fillPion(){const els=[...document.querySelectorAll('[data-pion]')];if(!els.length||!PL.length)return;const fs=firstSolvers();
+  const ps=await names([...new Set(Object.values(fs).map(f=>f.id))]);
+  els.forEach(el=>{const f=fs[el.dataset.pion];el.textContent=f?'★ Pionnier : '+((ps[f.id]||{}).name||'Anonyme')+(f.id===UID?' (vous)':''):''})}
+
+/* ---------- Mode aperçu (propriétaire seulement) ---------- */
+function ownerBar(){let el=document.getElementById('obar');if(!el){el=document.createElement('div');el.id='obar';document.querySelector('.top').after(el)}
+  el.className='obar'+(PREVIEW?' on':'');
+  el.innerHTML=`<div class="wrap"><span>${PREVIEW?'<b>Mode aperçu</b> : tout est ouvert (150 intégrales, 20 exclusives, corrections). Rien de ce que vous faites n\'est enregistré ni compté au classement.':'Accès propriétaire : vous pouvez tout ouvrir pour relire le contenu, sans toucher aux scores.'}</span><button type="button" class="btn ${PREVIEW?'ghost':'pri'}" id="obtn">${PREVIEW?'Quitter le mode aperçu':'Tout ouvrir (mode aperçu)'}</button></div>`;
+  document.getElementById('obtn').onclick=()=>{PREVIEW=!PREVIEW;try{localStorage.setItem('integrales-apercu',PREVIEW?'1':'0')}catch(e){}ownerBar();route()}}
+
+/* ---------- Routeur ---------- */
+UI.palette(()=>I.filter(it=>open_(it.k)).map(it=>({t:'Intégrale n°'+(it.k+1)+(ok(it)?' ✓':''),sub:'Palier '+(it.t+1)+' · '+TIERS[it.t][0],href:'#i-'+(it.k+1)})).concat(X.map(x=>({t:'Exclusive · '+x.name,sub:S.buy[x.id]?'Débloquée':x.cost+' pts',href:S.buy[x.id]?'#x-'+(x.k+1):'#exclusives'}))).concat([{t:'Défi du jour',sub:'Chronométré',href:'#jour'},{t:'Classement',sub:'Semaine, général, chrono',href:'#classement'},{t:'Mon profil',sub:'Trophées et ligue',href:'#profil'}]));
+function route(soft){
+  const h=decodeURIComponent(location.hash.slice(1))||'accueil';let m;
+  const nav=h==='exclusives'||h.startsWith('x-')?'x':h==='jour'?'jour':h==='classement'?'lb':h==='profil'?'':'home';
+  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===nav));
+  if((m=h.match(/^i-(\d+)$/))&&I[+m[1]-1])renderOne(I[+m[1]-1]);
+  else if((m=h.match(/^x-(\d+)$/))&&X[+m[1]-1])renderOne(X[+m[1]-1]);
+  else if(h==='jour')renderOne(dailyIt(),'jour');
+  else if(h==='exclusives')renderX();
+  else if(h==='classement')renderLB();
+  else if(h==='profil')renderProfile();
+  else{const y=scrollY;renderHome();const el=document.getElementById(h);if(!soft)UI.swap(view);typeset();if(soft)scrollTo(0,y);else if(el&&h!=='accueil')requestAnimationFrame(()=>el.scrollIntoView());else scrollTo(0,0);return}
+  if(!soft){UI.swap(view);scrollTo(0,0)}typeset()}
+addEventListener('hashchange',()=>route());
+UI.hub('integrales');UI.space();setTop();route();
+}
+</script>
+</html>

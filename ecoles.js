@@ -1,0 +1,51 @@
+/* Guide des écoles et des oraux. Informations générales : les durées et coefficients exacts changent, renvoyer à la notice officielle. */
+window.ECOLES=[
+{id:'xens',nom:'X-ENS',sub:'Concours commun Polytechnique et ENS',fil:'MP, PC, PSI (et MPI)',ecoles:['École polytechnique','ENS Ulm (Paris)','ENS Paris-Saclay','ENS de Lyon','ENS Rennes','ESPCI (PC)'],
+ecrit:'Plusieurs épreuves longues de mathématiques (4 heures en général), sous forme d\'un problème unique de plusieurs parties qui part de définitions simples et monte très haut. Une partie des épreuves est commune à l\'X et aux ENS, d\'autres sont propres à une école.',
+oral:'Oraux de mathématiques d\'environ 45 minutes à une heure, au tableau, souvent sans préparation : un exercice court suivi d\'un exercice plus ouvert. L\'examinateur relance et guide ; on évalue la capacité à chercher, pas seulement le résultat. L\'X ajoute notamment une épreuve sportive.',
+attend:['Autonomie devant un énoncé ouvert : proposer des pistes, tester des cas particuliers à voix haute','Rigueur sur les quantificateurs et les hypothèses','Culture des grands exemples et contre-exemples','Réactivité aux indications de l\'examinateur'],
+prep:['Les problèmes des DS de niveau X-ENS du site, chronométrés','Les oraux X-ENS de la rubrique Oraux','Les olympiades pour l\'habitude de chercher longtemps']},
+{id:'mines',nom:'Mines-Ponts',sub:'Concours commun Mines-Ponts',fil:'MP, PC, PSI (et MPI)',ecoles:['Mines Paris - PSL','École des Ponts ParisTech','ISAE-Supaéro','ENSTA Paris','Télécom Paris','Mines Saint-Étienne','Mines Nancy','IMT Atlantique'],
+ecrit:'Deux épreuves de mathématiques de 3 heures environ, chacune construite comme un problème long sur un thème (souvent à l\'interface algèbre-analyse ou probabilités). Le rythme est rapide : il faut avancer.',
+oral:'Oral de mathématiques au tableau, souvent sans temps de préparation, sur un ou deux exercices. L\'examinateur attend une démarche claire et des calculs menés proprement en direct.',
+attend:['Vitesse et sûreté sur les techniques classiques (réduction, intégrales à paramètre, séries entières, probabilités)','Savoir rédiger vite sans trous logiques','Expliquer ce qu\'on fait pendant qu\'on le fait'],
+prep:['Les colles marquées Mines-Centrale','Les DS chronométrés en 3 heures sur un sous-ensemble de parties','Le générateur d\'exercices pour automatiser les calculs']},
+{id:'centrale',nom:'Centrale-Supélec',sub:'Concours Centrale-Supélec',fil:'MP, PC, PSI, TSI (et MPI)',ecoles:['CentraleSupélec','Centrale Lyon','Centrale Lille','Centrale Nantes','Centrale Méditerranée','Institut d\'Optique'],
+ecrit:'Deux épreuves de mathématiques de 4 heures environ. Les sujets sont longs et progressifs, avec beaucoup de questions abordables : la régularité paie.',
+oral:'Deux oraux de mathématiques : un oral « classique » avec un temps de préparation puis un passage au tableau, et un oral avec ordinateur où l\'on utilise Python pour expérimenter (tracés, simulations, calculs numériques) avant de démontrer.',
+attend:['Mener une étude complète et structurée','Pour l\'oral avec Python : savoir écrire vite une boucle, tracer une courbe, simuler une variable aléatoire','Interpréter un résultat numérique et en tirer une conjecture'],
+prep:['Les visualisations interactives du site pour l\'intuition','Les colles Mines-Centrale','Refaire en Python les simulations des exercices de probabilités']},
+{id:'ccinp',nom:'CCINP',sub:'Concours commun INP',fil:'MP, PC, PSI, TSI (et MPI)',ecoles:['Écoles du groupe INP (Toulouse, Grenoble, Bordeaux, Nancy…)','Nombreuses écoles d\'ingénieurs publiques en France'],
+ecrit:'Épreuves de mathématiques de 4 heures, souvent composées de plusieurs exercices et d\'un problème. Les questions sont proches du cours : la précision et la présentation font la différence.',
+oral:'Oral de mathématiques avec une préparation puis un passage au tableau, sur deux exercices dont l\'un est tiré d\'une banque d\'exercices publiée à l\'avance par le concours. Connaître cette banque est un vrai avantage.',
+attend:['Énoncer précisément les théorèmes utilisés, avec leurs hypothèses','Des calculs justes et une rédaction propre','Traiter entièrement les questions classiques'],
+prep:['Les flashcards pour avoir tous les énoncés sur le bout des doigts','Les colles marquées CCINP-e3a','La banque d\'exercices officielle du concours, à faire en entier']},
+{id:'e3a',nom:'e3a-Polytech',sub:'Concours e3a-Polytech',fil:'MP, PC, PSI (et MPI)',ecoles:['Réseau des écoles Polytech (une quinzaine d\'écoles universitaires)','Plusieurs autres écoles d\'ingénieurs'],
+ecrit:'Épreuves de mathématiques de 4 heures, souvent sous forme de plusieurs exercices indépendants couvrant largement le programme.',
+oral:'Selon les écoles, l\'admission peut reposer sur les écrits seuls ou comporter des entretiens et oraux. Vérifier chaque école sur la notice du concours.',
+attend:['Couvrir tout le programme sans impasse','Être efficace sur les questions de cours et les calculs'],
+prep:['Le générateur d\'exercices et les flashcards','Les colles CCINP-e3a','Le plan de révision personnalisé pour ne laisser aucun chapitre de côté']},
+];
+window.ECOLES_CAL=[
+['Septembre – novembre','Inscriptions aux concours sur le site du SCEI (dates limites strictes : ne pas les manquer).'],
+['Décembre – mars','Concours blancs, DS longs ; c\'est le moment de combler les chapitres faibles.'],
+['Avril – mai','Épreuves écrites des différentes banques, souvent sur plusieurs semaines d\'affilée.'],
+['Juin','Résultats d\'admissibilité, puis début des oraux.'],
+['Juin – juillet','Oraux des concours (dans les écoles ou des centres d\'examen).'],
+['Juillet','Résultats d\'admission, classement des vœux et affectation en plusieurs tours via le SCEI.'],
+];
+window.ECOLES_ORAL=[
+['Avant l\'oral','Refaire des exercices <b>à voix haute</b>, debout, devant un tableau ou une feuille, chronomètre en marche. Simuler avec un camarade qui joue l\'examinateur. Revoir la liste des théorèmes du programme avec leurs hypothèses exactes.'],
+['Les cinq premières minutes','Lire l\'énoncé en entier, reformuler la question, annoncer un plan. Commencer par les petits cas, un dessin, une idée simple : un examinateur préfère une piste annoncée à un long silence.'],
+['Quand on bloque','Dire ce qu\'on essaie et pourquoi ça ne marche pas. Revenir aux hypothèses non utilisées. Accepter les indications sans se décourager : savoir rebondir est noté.'],
+['Au tableau','Écrire lisiblement, de haut en bas et de gauche à droite, garder les résultats intermédiaires visibles. Citer les théorèmes par leur nom et vérifier leurs hypothèses à voix haute.'],
+['Après un oral raté','Il compte pour une part seulement de la note totale. Passer au suivant sans le ressasser : l\'oral suivant est une nouvelle partie.'],
+['Logistique','Repérer le lieu la veille, prévoir convocation et pièce d\'identité, arriver en avance. Dormir est plus utile que réviser la nuit précédente.'],
+];
+window.ECOLES_FAQ=[
+['Comment choisir entre plusieurs écoles ?','Regarder les spécialités proposées en 2e et 3e année, les doubles diplômes, les débouchés, la vie de campus, la ville et les frais de scolarité. Les journées portes ouvertes et les échanges avec des élèves de l\'école sont très utiles.'],
+['Faut-il viser plusieurs banques ?','Oui : on s\'inscrit en général à plusieurs concours pour multiplier les chances. Les épreuves écrites étant en partie mutualisées, cela demande peu de travail supplémentaire, mais il faut gérer la fatigue des semaines d\'écrits.'],
+['5/2 ou pas ?','Redoubler la deuxième année (faire « 5/2 ») permet souvent de gagner en niveau et en maturité. C\'est une décision à prendre avec ses professeurs, selon les résultats obtenus et l\'école visée.'],
+['L\'informatique compte-t-elle ?','Oui : il y a des épreuves d\'informatique (Python, algorithmique, bases de données), et l\'oral Centrale avec ordinateur utilise Python en mathématiques.'],
+['Où trouver les informations officielles ?','Sur les sites de chaque concours (notices, rapports de jury) et sur le site du SCEI. Les rapports de jury listent les erreurs fréquentes : ils valent la lecture.'],
+];

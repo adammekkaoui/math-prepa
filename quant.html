@@ -1,0 +1,1592 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Préparation aux entretiens quant : probabilités, espérances, jeux et calcul mental, 108 problèmes corrigés.">
+<meta name="theme-color" content="#04060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maths Prépa Quant">
+<meta property="og:description" content="Préparation aux entretiens quant : probabilités, espérances, jeux et calcul mental, 108 problèmes corrigés.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>Maths Prépa Quant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, direct : le carnet d'entraînement aux entretiens quant, même appli que le site de prépa et les olympiades
+   IDEA la salle de marché sur écran : bandeau nuit où des marches aléatoires s'étalent en gaussienne, pages claires pour chercher
+   PICTURE 60 marches aléatoires de 200 pas, enveloppe ±2√n, histogramme des positions finales et densité normale
+   COLOUR nuit #070b1a, blanc, bleu électrique dominant, corail pour les théorèmes et solutions, menthe pour les méthodes
+   TYPE Sora (titres) + Inter (texte), MathJax pour les formules
+   LAYOUT laptop : bandeau texte + figure, niveaux, puis mini-cours en cartes par partie ; chapitre avec sommaire collant ; banque filtrable */
+/*THEME-START*/
+/* Thème partagé : site principal (index.html) et olympiades (olympiades.html).
+   Source unique : build.py recopie ce fichier entre les marqueurs THEME de chaque page. */
+:root{color-scheme:dark;
+--bg:#04060f;--ink:#e8ecff;--soft:#9aa4d0;
+--pri:#7d8cff;--cyan:#36e2ff;--coral:#ff6b8b;--mint:#3ef2a8;--sun:#ffc94a;
+--surf:rgb(130 150 255/.06);--card:rgb(14 20 44/.62);--line:rgb(150 170 255/.16);
+--night:#04060f;--nink:#eef1ff;--nsoft:#aab4e2;--r:18px;
+--glass:rgb(16 22 48/.55);--shadow:0 0 0 1px rgb(125 140 255/.25),0 18px 50px -18px rgb(54 226 255/.35)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
+body{background:radial-gradient(1200px 700px at 80% -10%,rgb(54 226 255/.08),transparent 60%),radial-gradient(900px 600px at -10% 30%,rgb(125 140 255/.10),transparent 60%),var(--bg) fixed;color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;margin:0;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--night);z-index:60}
+h1,h2,h3{font-family:'Space Grotesk',Sora,Inter,sans-serif;line-height:1.12;letter-spacing:-.025em;margin:0 0 .45em;font-weight:700}
+h1{font-size:clamp(34px,4.8vw,56px)}h2{font-size:clamp(23px,2.6vw,30px)}h3{font-size:18px}
+a{color:var(--pri)}
+.band{padding-block:clamp(28px,4.5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1220px;margin:0 auto}
+
+/* Barre de navigation en verre */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--night) 94%,transparent);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border-bottom:1px solid rgb(255 255 255/.08);padding-block:10px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px 'Space Grotesk',Sora,sans-serif;color:#fff;text-decoration:none;letter-spacing:-.02em}
+.logo svg{width:30px;height:30px;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.logo:hover svg{transform:rotate(72deg)}
+.logo em{font-style:normal;color:#ff9aab}
+.top nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.top nav a,.top nav button{color:#dfe4ff;text-decoration:none;font:600 15px Inter,sans-serif;background:none;border:0;padding:8px 12px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s;min-height:38px;display:inline-flex;align-items:center;gap:6px}
+.top nav a:hover,.top nav button:hover,.top nav a.on{background:rgb(255 255 255/.1);color:#fff}
+.kbd{font:600 12px Inter,sans-serif;border:1px solid rgb(255 255 255/.25);border-radius:6px;padding:1px 6px;color:#c7cff5}
+.readbar{position:absolute;left:0;bottom:-1px;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#8c9eff,#ff7a8c);transition:transform .1s linear}
+
+/* Bandeau sombre */
+.hero{position:relative;overflow:hidden;background:var(--night);color:var(--nink);isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-20%;z-index:-1;background:radial-gradient(40% 50% at 15% 20%,rgb(70 90 255/.35),transparent 70%),radial-gradient(35% 45% at 85% 70%,rgb(255 90 120/.22),transparent 70%);animation:glow 14s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgb(255 255 255/.045) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.045) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(70% 80% at 50% 40%,#000,transparent);animation:drift 40s linear infinite}
+@keyframes glow{to{transform:translate(4%,-3%) scale(1.08)}}
+@keyframes drift{to{background-position:44px 44px}}
+.hero p.lead{max-width:58ch;color:var(--nsoft);font-size:18px;margin:0}
+.hero a{color:#fff}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin:26px 0 0}
+.stats b{display:block;font:700 clamp(30px,3.4vw,42px)/1 'Space Grotesk',Sora,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.stats span{color:var(--nsoft);font-size:14px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:600 15.5px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s}
+.btn.pri{background:#4d66ff;color:#fff;box-shadow:0 8px 24px -8px rgb(77 102 255/.8)}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 12px 30px -8px rgb(77 102 255/.95)}
+.btn.ghost{background:rgb(255 255 255/.06);color:#fff;border-color:rgb(255 255 255/.2)}
+.btn.ghost:hover{background:rgb(255 255 255/.12);transform:translateY(-2px)}
+.btn:focus-visible,.seg button:focus-visible,.card:focus-visible{outline:3px solid #8c9eff;outline-offset:3px}
+
+/* Figure du bandeau */
+.figbox{position:relative;border-radius:24px;background:linear-gradient(160deg,rgb(255 255 255/.07),rgb(255 255 255/.02));border:1px solid rgb(255 255 255/.12);box-shadow:0 30px 80px -30px rgb(0 0 0/.8);padding:14px}
+.fig{position:relative;height:clamp(300px,34vw,420px)}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.figctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 6px 2px;color:var(--nsoft);font-size:14px}
+.figctl b{color:#fff;font:700 18px 'Space Grotesk',Sora,sans-serif;font-variant-numeric:tabular-nums}
+.figctl input[type=range]{flex:1 1 160px;accent-color:#ff7a8c;height:36px}
+.figctl .mini{display:inline-flex;gap:4px}
+.figctl .mini button{border:1px solid rgb(255 255 255/.2);background:transparent;color:#dfe4ff;border-radius:999px;padding:4px 12px;font:600 14px Inter,sans-serif;cursor:pointer;min-height:34px}
+.figctl .mini button[aria-pressed=true]{background:#ff7a8c;border-color:#ff7a8c;color:#1a0710}
+
+/* Sélecteur segmenté à indicateur glissant */
+.seg{position:relative;display:inline-flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:22px;background:var(--surf);border:1px solid var(--line)}
+.seg button{position:relative;z-index:1;border:0;background:none;padding:9px 16px;border-radius:999px;font:600 15px Inter,sans-serif;color:var(--soft);min-height:40px;cursor:pointer;transition:color .25s}
+.seg button[aria-pressed=true]{color:#fff}
+.seg .ind{position:absolute;z-index:0;border-radius:999px;background:var(--pri);box-shadow:0 6px 18px -6px color-mix(in srgb,var(--pri) 80%,transparent);transition:left .4s cubic-bezier(.3,1.3,.5,1),top .4s cubic-bezier(.3,1.3,.5,1),width .4s cubic-bezier(.3,1.3,.5,1),height .4s}
+.sechead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 24px;margin-bottom:26px}
+.sechead h2{margin:0}
+.sechead p{margin:4px 0 0;color:var(--soft)}
+
+/* Cartes de chapitres */
+.group{margin-bottom:34px}
+.group>h3{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:19px}
+.group>h3 small{font:600 13px Inter,sans-serif;color:var(--soft);background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.group>p{margin:-8px 0 14px;color:var(--soft);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;gap:6px;padding:18px 18px 16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--pri) 12%,transparent),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--pri) 45%,var(--line))}
+.card:hover::after{opacity:1}
+.card .n{font:700 13px 'Space Grotesk',Sora,sans-serif;color:var(--pri)}
+.card b{font:700 16.5px/1.25 'Space Grotesk',Sora,sans-serif;letter-spacing:-.01em}
+.card small{color:var(--soft);font-size:14px;line-height:1.4}
+.card .foot{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--soft)}
+.card .go{transition:transform .3s}
+.card:hover .go{transform:translateX(4px);color:var(--pri)}
+.meter{height:6px;background:var(--surf);border-radius:3px;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--pri),var(--coral));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.card.soon{background:transparent;border-style:dashed;color:var(--soft);pointer-events:none}
+.card.soon b{color:var(--soft);font-weight:600}
+
+/* Page chapitre */
+.crumb{font-size:14.5px;color:var(--nsoft)}.crumb a{color:#fff;text-decoration:none}.crumb a:hover{text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#dfe4ff;background:rgb(255 255 255/.07);border:1px solid rgb(255 255 255/.14);border-radius:999px;padding:5px 12px}
+.ring{--p:0;width:20px;height:20px;border-radius:50%;background:conic-gradient(#4fe0a8 calc(var(--p)*1%),rgb(255 255 255/.18) 0);transition:--p .6s}
+.src{margin-top:14px;font-size:14px;color:var(--nsoft)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:48px;max-width:1120px;margin:0 auto}
+.side{display:none}
+@media(min-width:1080px){.layout{grid-template-columns:230px minmax(0,1fr)}.side{display:block;position:sticky;top:calc(84px + env(safe-area-inset-top,0px));align-self:start;max-height:calc(100vh - 110px);overflow:auto}.mtoc{display:none!important}}
+.side p{font:700 13px 'Space Grotesk',Sora,sans-serif;color:var(--soft);margin:0 0 8px}
+.side a{display:block;padding:7px 12px;border-left:2px solid var(--line);color:var(--soft);text-decoration:none;font-size:14.5px;line-height:1.35;transition:color .2s,border-color .2s,background .2s}
+.side a:hover{color:var(--ink)}
+.side a.on{color:var(--pri);border-left-color:var(--pri);background:color-mix(in srgb,var(--pri) 7%,transparent);font-weight:600}
+.mtoc{display:flex;gap:8px;overflow-x:auto;margin-top:18px;padding-bottom:4px;scrollbar-width:none}
+.mtoc a{flex:none;font-size:14px;font-weight:600;color:#dfe4ff;text-decoration:none;border:1px solid rgb(255 255 255/.18);border-radius:999px;padding:6px 12px}
+article.doc{max-width:780px}
+article.doc>h2,article.doc>div>h2{margin-top:44px}
+article.doc>h2:first-child,article.doc>div>h2:first-child{margin-top:0}
+
+/* Blocs de cours */
+x-def,x-thm,x-met,.box{display:block;position:relative;padding:16px 20px;margin:20px 0;border-radius:16px;background:var(--surf);border:1px solid var(--line)}
+x-thm,.box.thm{background:color-mix(in srgb,var(--coral) 5%,var(--card));border-color:color-mix(in srgb,var(--coral) 25%,var(--line))}
+x-met,.box.met{background:color-mix(in srgb,var(--mint) 5%,var(--card));border-color:color-mix(in srgb,var(--mint) 25%,var(--line))}
+x-def::before,x-thm::before,x-met::before,.box b.k{content:attr(k);display:table;font:600 13px/1.5 Inter,sans-serif;letter-spacing:.01em;margin:0 0 8px;padding:2px 10px;border-radius:999px;color:var(--pri);background:color-mix(in srgb,var(--pri) 13%,transparent)}
+x-thm::before,.box.thm b.k{color:var(--coral);background:color-mix(in srgb,var(--coral) 13%,transparent)}
+x-met::before,.box.met b.k{color:var(--mint);background:color-mix(in srgb,var(--mint) 14%,transparent)}
+x-met::before{content:'Méthode'}
+.box ul,.box ol{margin:.3em 0;padding-left:1.3em}
+
+/* Dépliants animés */
+details{margin:10px 0}
+summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--pri);min-height:36px;padding:4px 14px 4px 10px;border-radius:999px;transition:background .2s;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+details[open]>summary::before{transform:rotate(45deg) translate(-2px,-2px)}
+summary:hover{background:color-mix(in srgb,currentColor 9%,transparent)}
+details.cor>summary{color:var(--coral)}
+details>div{padding:6px 0 6px 18px;border-left:2px solid color-mix(in srgb,var(--pri) 40%,transparent);margin:4px 0 4px 14px}
+details.cor>div{border-left-color:color-mix(in srgb,var(--coral) 50%,transparent)}
+details[open]>div{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+
+/* Exercices */
+.ex{position:relative;padding:20px 22px;margin:16px 0;border-radius:var(--r);background:var(--card);border:1px solid var(--line);transition:border-color .4s,background .4s,box-shadow .3s}
+.ex:hover{box-shadow:var(--shadow)}
+.ex.done{border-color:color-mix(in srgb,var(--mint) 55%,var(--line));background:color-mix(in srgb,var(--mint) 5%,var(--card))}
+.ex.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.exhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.exhead h3{margin:0}
+.lvl{display:inline-flex;gap:3px;white-space:nowrap}
+.lvl i{width:22px;height:6px;border-radius:3px;background:var(--line)}
+.lvl i.f{background:var(--sun)}
+.lvl[data-s="3"] i.f{background:var(--coral)}
+.orig{font-size:14px;color:var(--soft);margin-top:2px}
+.chk{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;color:var(--soft);cursor:pointer;margin-top:10px;user-select:none}
+.chk input{appearance:none;-webkit-appearance:none;margin:0;width:42px;height:24px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;transition:background .3s}
+.chk input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.3);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.chk input:checked{background:var(--mint)}
+.chk input:checked::after{transform:translateX(18px)}
+.chk input:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.ex.done .chk{color:var(--mint)}
+
+/* Navigation entre chapitres */
+.pager{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:48px}
+.pager a{display:block;padding:16px 18px;border-radius:var(--r);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .3s,border-color .3s,box-shadow .3s}
+.pager a:hover{transform:translateY(-3px);border-color:var(--pri);box-shadow:var(--shadow)}
+.pager small{display:block;color:var(--soft);font-size:13px}
+.pager b{font:700 16px/1.3 'Space Grotesk',Sora,sans-serif}
+.pager a.nx{text-align:right}
+
+/* Palette de recherche */
+.pal{position:fixed;inset:0;z-index:80;background:rgb(4 6 16/.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:calc(10vh + env(safe-area-inset-top,0px)) 16px 16px;animation:fade .2s both}
+.palbox{max-width:620px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 40px 90px -30px rgb(0 0 0/.6);overflow:hidden;animation:rise .3s cubic-bezier(.2,.8,.2,1) both}
+.palbox input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:500 17px Inter,sans-serif;padding:18px 20px;outline:none}
+.palbox ul{list-style:none;margin:0;padding:8px;max-height:min(60vh,460px);overflow:auto}
+.palbox li a{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 12px;border-radius:12px;color:var(--ink);text-decoration:none}
+.palbox li a small{color:var(--soft);font-size:13px;white-space:nowrap}
+.palbox li a.on{background:color-mix(in srgb,var(--pri) 12%,transparent)}
+.palbox .empty{padding:18px;color:var(--soft)}
+
+/* Pied de page */
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px}
+footer a{color:var(--ink)}
+
+mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding-block:4px}
+mjx-container.wide{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding-block:4px;margin:2px 0}
+
+/* Animations d'entrée */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{40%{transform:scale(1.02)}}
+.rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*55ms)}
+#view.swap{animation:fade .35s ease both}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}.fig{height:300px}}
+@media(max-width:560px){body{font-size:16px}.ex{padding:16px}.top nav .lbl,.top nav .kbd{display:none}.stats{gap:10px 26px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== Couche futuriste : champ d'étoiles, verre, néon, inclinaison 3D ===== */
+#space{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px circle at var(--cx,50%) var(--cy,-20%),rgb(54 226 255/.07),transparent 60%)}
+.top{background:rgb(4 6 15/.72);border-bottom:1px solid rgb(125 140 255/.18);box-shadow:0 1px 0 rgb(54 226 255/.08),0 10px 30px -20px rgb(54 226 255/.5)}
+.hero{background:transparent}
+.hero::after{background-image:linear-gradient(rgb(54 226 255/.07) 1px,transparent 1px),linear-gradient(90deg,rgb(54 226 255/.07) 1px,transparent 1px);background-size:48px 48px;transform:perspective(700px) rotateX(58deg) translateY(28%) scale(2.2);transform-origin:50% 100%;mask-image:linear-gradient(transparent 10%,#000 70%,transparent);animation:floor 6s linear infinite}
+@keyframes floor{to{background-position:0 48px}}
+.holo{background:linear-gradient(100deg,#fff 0%,#bfe9ff 30%,#9ea8ff 55%,#ff9ab3 75%,#fff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:holo 9s ease-in-out infinite alternate}
+@keyframes holo{to{background-position:100% 0}}
+.btn.pri{background:linear-gradient(120deg,#4d66ff,#22c7f0);box-shadow:0 0 0 1px rgb(54 226 255/.5),0 10px 30px -8px rgb(54 226 255/.7)}
+.btn.pri:hover{box-shadow:0 0 0 1px rgb(54 226 255/.8),0 14px 40px -8px rgb(54 226 255/.95)}
+.btn.ghost{background:rgb(125 140 255/.08);border-color:rgb(125 140 255/.3)}
+.figbox{background:linear-gradient(160deg,rgb(54 226 255/.08),rgb(125 140 255/.03));border-color:rgb(54 226 255/.22);box-shadow:0 0 60px -20px rgb(54 226 255/.45),inset 0 0 40px -20px rgb(125 140 255/.4);backdrop-filter:blur(6px)}
+.card,.ex,.pager a,.panel{background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card{transform-style:preserve-3d;will-change:transform}
+.card::before,.panel.neon::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang,0deg),transparent 0 60%,var(--cyan),var(--pri),var(--coral),transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover::before,.panel.neon::before{opacity:1;animation:spin 4s linear infinite}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--ang:360deg}}
+.card:hover{transform:translateY(-5px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:var(--shadow)}
+.card::after{background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%),rgb(54 226 255/.14),transparent 60%)}
+.card .n{color:var(--cyan)}
+.meter i{background:linear-gradient(90deg,var(--cyan),var(--pri),var(--coral));box-shadow:0 0 10px rgb(54 226 255/.6)}
+.seg{background:rgb(125 140 255/.07)}
+.seg .ind{background:linear-gradient(120deg,#4d66ff,#22c7f0);box-shadow:0 0 18px -2px rgb(54 226 255/.7)}
+x-def,x-thm,x-met,.box{background:rgb(125 140 255/.06);border-color:rgb(125 140 255/.2);box-shadow:inset 3px 0 0 var(--pri)}
+x-thm,.box.thm{background:rgb(255 107 139/.06);border-color:rgb(255 107 139/.24);box-shadow:inset 3px 0 0 var(--coral)}
+x-met,.box.met{background:rgb(62 242 168/.05);border-color:rgb(62 242 168/.22);box-shadow:inset 3px 0 0 var(--mint)}
+.side a.on{color:var(--cyan);border-left-color:var(--cyan);background:rgb(54 226 255/.07);text-shadow:0 0 12px rgb(54 226 255/.5)}
+.ex.done{box-shadow:0 0 0 1px rgb(62 242 168/.35),0 0 30px -12px rgb(62 242 168/.6)}
+.chk input:checked{background:var(--mint);box-shadow:0 0 14px rgb(62 242 168/.7)}
+.palbox{background:rgb(10 14 32/.92);border-color:rgb(54 226 255/.3);box-shadow:0 0 0 1px rgb(54 226 255/.1),0 40px 90px -30px rgb(54 226 255/.4)}
+footer{background:rgb(4 6 15/.6)}
+.scan{position:relative}
+.scan::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.7;animation:scan 3.5s ease-in-out infinite}
+@keyframes scan{50%{transform:translateY(var(--sh,300px))}}
+
+/* Panneaux, formulaires, DS, contact */
+.panel{position:relative;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.4vw,28px)}
+.grid2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:22px;align-items:start}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-weight:600;font-size:14.5px;color:var(--soft)}
+.field input,.field select,.field textarea{width:100%;font:16px/1.5 Inter,sans-serif;color:var(--ink);background:rgb(4 6 15/.6);border:1px solid rgb(125 140 255/.3);border-radius:12px;padding:11px 13px;transition:border-color .2s,box-shadow .2s}
+.field textarea{min-height:130px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgb(54 226 255/.18)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.types{display:flex;flex-wrap:wrap;gap:8px}
+.types button{border:1px solid rgb(125 140 255/.3);background:transparent;color:var(--soft);border-radius:999px;padding:7px 14px;font:600 14.5px Inter,sans-serif;cursor:pointer;min-height:38px;transition:all .2s}
+.types button[aria-pressed=true]{color:#04101a;background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 16px rgb(54 226 255/.5)}
+.note{font-size:14.5px;color:var(--soft);margin:10px 0 0}
+.note.ok{color:var(--mint)}.note.err{color:var(--coral)}
+.mail{display:inline-flex;align-items:center;gap:10px;font:600 clamp(16px,2vw,19px) 'Space Grotesk',Sora,sans-serif;color:var(--cyan);text-decoration:none;overflow-wrap:anywhere;word-break:break-word}
+.mail:hover{text-shadow:0 0 14px rgb(54 226 255/.7)}
+.thread{border-top:1px solid var(--line);padding:16px 0}
+.thread:first-child{border-top:0}
+.thead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--soft)}
+.thead img{width:24px;height:24px;border-radius:50%}
+.thead b{color:var(--ink)}
+.tag{font:600 12.5px Inter,sans-serif;border-radius:999px;padding:2px 9px;border:1px solid currentColor}
+.tag.t-q{color:var(--cyan)}.tag.t-e{color:var(--coral)}.tag.t-a{color:var(--sun)}
+.thread p{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.reply{margin:10px 0 0 14px;padding:10px 14px;border-left:2px solid var(--mint);background:rgb(62 242 168/.05);border-radius:0 12px 12px 0}
+.reply small{color:var(--mint);font-weight:600}
+.tiny{border:1px solid var(--line);background:transparent;color:var(--soft);border-radius:999px;padding:4px 12px;font:600 13.5px Inter,sans-serif;cursor:pointer;min-height:32px}
+.tiny:hover{color:var(--ink);border-color:var(--pri)}
+.empty{color:var(--soft);padding:18px 0}
+.dslist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.dslist .card{padding:22px}
+.dslist .card b{font-size:19px}
+.q{position:relative;padding:18px 20px 14px 64px;margin:14px 0;border-radius:var(--r);background:var(--glass);border:1px solid var(--line)}
+.q>.qn{position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:700 15px 'Space Grotesk',Sora,sans-serif;color:var(--cyan);border:1px solid rgb(54 226 255/.4);background:rgb(54 226 255/.08)}
+.q>p:first-of-type{margin-top:4px}
+@media(max-width:560px){.q{padding:56px 16px 12px}.q>.qn{left:16px;top:14px}}
+.chrono{font:700 18px 'Space Grotesk',Sora,sans-serif;font-variant-numeric:tabular-nums;color:#fff}
+.chrono.warn{color:var(--coral);text-shadow:0 0 12px rgb(255 107 139/.7)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:440px){.top nav .oly{display:none}.top nav a,.top nav button{padding:8px 10px}}
+
+/* ===== Version finale : interface HUD, typographies futuristes, barre des rubriques ===== */
+:root{--hud:'Orbitron','Space Grotesk',sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+html{scroll-padding-top:calc(124px + env(safe-area-inset-top,0px))}
+html::before{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;background:repeating-linear-gradient(0deg,rgb(255 255 255/.018) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+h1{font-family:var(--hud);font-weight:800;letter-spacing:.005em;font-size:clamp(28px,4.1vw,50px);line-height:1.08}
+.logo{font-family:var(--hud);font-weight:800;font-size:17px;letter-spacing:.04em;text-transform:uppercase}
+.logo em{color:var(--cyan);text-shadow:0 0 12px rgb(54 226 255/.7)}
+.logo:hover{animation:glitch .35s steps(2) 2}
+@keyframes glitch{25%{text-shadow:2px 0 var(--coral),-2px 0 var(--cyan)}50%{transform:translateX(1px)}75%{text-shadow:-2px 0 var(--coral),2px 0 var(--cyan)}}
+.stats b{text-shadow:0 0 18px rgb(54 226 255/.45)}
+.stats span,.card .n,.chip,.kbd,.crumb,.side p,.pager small,.group>h3 small{font-family:var(--mono);letter-spacing:.02em}
+.card .n{text-transform:uppercase;font-size:12px}
+x-def::before,x-thm::before,x-met::before,.box b.k{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.sechead h2,article.doc>h2{position:relative;padding-bottom:8px}
+.sechead h2::after,article.doc>h2::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--cyan),var(--pri),transparent);box-shadow:0 0 10px rgb(54 226 255/.6)}
+.figbox::after,.panel::after,.palbox::after,.hubcard::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:.85;
+  background:linear-gradient(var(--cyan),var(--cyan)) 0 0/16px 2px,linear-gradient(var(--cyan),var(--cyan)) 0 0/2px 16px,
+  linear-gradient(var(--cyan),var(--cyan)) 100% 0/16px 2px,linear-gradient(var(--cyan),var(--cyan)) 100% 0/2px 16px,
+  linear-gradient(var(--coral),var(--coral)) 0 100%/16px 2px,linear-gradient(var(--coral),var(--coral)) 0 100%/2px 16px,
+  linear-gradient(var(--coral),var(--coral)) 100% 100%/16px 2px,linear-gradient(var(--coral),var(--coral)) 100% 100%/2px 16px;background-repeat:no-repeat}
+.palbox{position:relative}
+
+/* Barre des rubriques */
+.rub{border-top:1px solid rgb(125 140 255/.12);margin-top:8px}
+.rub .wrap{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:4px!important;overflow-x:auto;scrollbar-width:none;padding-top:6px}
+.rub .wrap::-webkit-scrollbar{display:none}
+.rub a{flex:none;position:relative;font:600 12.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#aeb8ea;text-decoration:none;padding:9px 12px;border-radius:8px;transition:color .2s,background .2s}
+.rub a:hover{color:#fff;background:rgb(54 226 255/.08)}
+.rub a.on{color:var(--cyan);background:rgb(54 226 255/.1);text-shadow:0 0 10px rgb(54 226 255/.6)}
+.rub a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:2px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+
+/* Rubriques de l'accueil */
+.hubgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.hubcard{position:relative;display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:20px;background:var(--glass);border:1px solid var(--line);text-decoration:none;color:var(--ink);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s;overflow:hidden}
+.hubcard:hover{transform:translateY(-5px);border-color:rgb(54 226 255/.5);box-shadow:0 0 0 1px rgb(54 226 255/.25),0 20px 50px -20px rgb(54 226 255/.55)}
+.hubcard .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgb(54 226 255/.1);border:1px solid rgb(54 226 255/.3);color:var(--cyan);font:800 18px var(--hud)}
+.hubcard b{font:700 18px/1.2 'Space Grotesk',Sora,sans-serif}
+.hubcard small{color:var(--soft);font-size:14.5px;line-height:1.45}
+.hubcard .k{margin-top:auto;padding-top:8px;font:600 12px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--cyan)}
+.hubcard.c2 .ico{color:var(--coral);background:rgb(255 107 139/.1);border-color:rgb(255 107 139/.3)}
+.hubcard.c3 .ico{color:var(--mint);background:rgb(62 242 168/.1);border-color:rgb(62 242 168/.3)}
+.hubcard.c4 .ico{color:var(--sun);background:rgb(255 201 74/.1);border-color:rgb(255 201 74/.3)}
+
+/* Formulaire */
+.ftab{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+.ftab th,.ftab td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.ftab th{font:600 12px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--cyan);white-space:nowrap}
+.ftab tr:hover td{background:rgb(54 226 255/.04)}
+.ffilter{width:100%;max-width:420px;font:16px Inter,sans-serif;color:var(--ink);background:rgb(4 6 15/.6);border:1px solid rgb(125 140 255/.3);border-radius:12px;padding:11px 14px;margin-top:18px}
+.ffilter:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgb(54 226 255/.18)}
+
+/* Progression */
+.dash{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.dial{--p:0;width:96px;height:96px;border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(closest-side,rgb(8 12 28) 78%,transparent 80% 100%),conic-gradient(var(--cyan) calc(var(--p)*1%),rgb(125 140 255/.15) 0);box-shadow:0 0 24px -6px rgb(54 226 255/.5)}
+.dial b{font:700 20px 'Space Grotesk',Sora,sans-serif;color:#fff}
+.dashhead{display:flex;gap:16px;align-items:center}
+.dashhead h3{margin:0 0 4px}
+.dashhead p{margin:0;color:var(--soft);font-size:14.5px}
+.chlist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;max-height:280px;overflow:auto}
+.chlist li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;text-decoration:none;color:var(--ink);font-size:14.5px;padding:6px 8px;border-radius:8px}
+.chlist li a:hover{background:rgb(54 226 255/.06)}
+.chlist .meter{grid-column:1/-1;margin:0}
+.chlist small{font:600 12px var(--mono);color:var(--soft)}
+.insta{color:#ff9ad1}
+.insta:hover{text-shadow:0 0 14px rgb(255 120 200/.7)}
+@media(max-width:560px){.rub a{padding:8px 10px;font-size:12px}.logo{font-size:15px}}
+/* Colles et oraux : badges de banque, barre de filtres */
+.bk{display:inline-flex;align-items:center;white-space:nowrap;font:600 12px/1 var(--mono);letter-spacing:.03em;padding:5px 10px;border-radius:999px;border:1px solid;flex-shrink:0}
+.bk-c{color:var(--mint);border-color:rgb(62 242 168/.35);background:rgb(62 242 168/.08)}
+.bk-m{color:var(--cyan);border-color:rgb(54 226 255/.35);background:rgb(54 226 255/.08)}
+.bk-x{color:var(--coral);border-color:rgb(255 107 139/.4);background:rgb(255 107 139/.09)}
+.card small .bk{margin:2px 4px 2px 0}
+.fbar{display:flex;flex-wrap:wrap;gap:10px}
+.ex[hidden]{display:none}
+
+/* Nouvelles rubriques (plus.js) : réviser, comprendre, semaine, concours, badges */
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.subnav a{font:600 14px Inter,sans-serif;color:var(--soft);text-decoration:none;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:rgb(255 255 255/.03)}
+.subnav a:hover{color:var(--ink);border-color:rgb(125 140 255/.5)}
+.subnav a.on{color:#04060f;background:var(--cyan);border-color:var(--cyan)}
+.gtypes{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.gtypes button{font:600 13.5px Inter,sans-serif;color:var(--soft);background:rgb(255 255 255/.04);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;min-height:36px}
+.gtypes button:hover{color:var(--ink)}
+.gtypes button[aria-pressed=true]{color:var(--ink);border-color:var(--pri);background:rgb(125 140 255/.18)}
+.ghead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.genq{font-size:17px;line-height:1.7;margin:6px 0 14px;overflow-x:auto}
+.gself{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.gself span{color:var(--soft);font-size:14.5px}
+.fsum{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.fsum p{margin:0;color:var(--soft)}
+button.card{font:inherit;text-align:left;cursor:pointer;width:100%}
+.fdeck .meter{margin-top:6px}
+.fhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;color:var(--soft);font-size:14px;margin-bottom:8px}
+.fprog{margin-bottom:16px}
+.fprog i{transition:width .3s}
+.fc{perspective:1600px;cursor:pointer;outline:none;max-width:820px;margin:0 auto}
+.fcin{display:grid;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.fc.on .fcin{transform:rotateY(180deg)}
+.fside{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;border:1px solid var(--line);background:var(--glass);padding:clamp(20px,3.5vw,40px);min-height:240px;display:flex;flex-direction:column;justify-content:center;gap:12px;font-size:18px;line-height:1.7;overflow-x:auto}
+.fside small{font:700 12px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+.fside em{font-size:13.5px;color:var(--soft);font-style:normal}
+.fb{transform:rotateY(180deg);border-color:rgb(62 242 168/.4)}
+.fb small{color:var(--mint)}
+.fc:focus-visible .fside{box-shadow:0 0 0 3px rgb(54 226 255/.4)}
+.fbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.fbtns .kbd{opacity:.7}
+.pweak{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:2px 14px;max-height:340px;overflow:auto;padding:4px 2px}
+.pweak .chk{margin-top:6px;font-weight:500;color:var(--ink)}
+.plan{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.plan>li{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:rgb(255 255 255/.02)}
+.plan>li.now{border-color:var(--cyan);box-shadow:0 0 0 1px rgb(54 226 255/.3)}
+.pw{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.pw small{color:var(--soft)}
+.plan ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.plan ul li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.plan ul .chk{margin:0}
+.pi{flex:0 0 28px;height:24px;border-radius:8px;display:grid;place-items:center;font:700 12px 'Space Grotesk',sans-serif;color:var(--cyan);background:rgb(54 226 255/.1)}
+.vgrid{display:grid;gap:18px}
+.viz h3{margin-bottom:4px}
+.vrow{display:flex;flex-wrap:wrap;gap:12px 22px;margin:10px 0 14px}
+.vctl{display:grid;gap:4px;font-size:14px;color:var(--soft);min-width:min(100%,180px)}
+.vctl b{color:var(--ink);font-family:'JetBrains Mono',monospace}
+.vctl input[type=range]{accent-color:var(--cyan);width:100%}
+.vctl select{font:15px Inter,sans-serif;color:var(--ink);background:rgb(4 6 15/.6);border:1px solid rgb(125 140 255/.3);border-radius:10px;padding:7px 10px}
+.vcv{display:block;width:100%;height:clamp(260px,46vw,440px);border-radius:16px;background:rgb(4 6 15/.55);border:1px solid var(--line);touch-action:manipulation}
+.vinfo{color:var(--soft);font-size:15px;margin:12px 0 0;line-height:1.6}
+.vinfo b{color:var(--ink)}
+.meth{margin:0 0 34px}
+.cxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.cx .cxt{margin:10px 0}
+.cx details>div p:first-child{margin-top:0}
+.tline{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.bhead{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.bhead h3{margin:0}
+.bhead small{color:var(--soft)}
+.bico{flex:0 0 46px;height:46px;border-radius:14px;display:grid;place-items:center;font:700 16px 'Space Grotesk',sans-serif;color:#04060f;background:linear-gradient(135deg,var(--cyan),var(--pri))}
+.thms{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.thms .chip{font-size:13px;padding:4px 10px}
+.grid2e{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.ecole{margin-bottom:30px}
+.cal{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.cal li{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:12px;padding:10px 12px;border-left:3px solid var(--cyan);background:rgb(255 255 255/.03);border-radius:0 12px 12px 0}
+.cal b{color:var(--cyan);font-family:'Space Grotesk',sans-serif}
+@media(max-width:560px){.cal li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.sprob.ok{border-color:rgb(62 242 168/.45)}
+.sprob h3{margin:4px 0 6px}
+.sans{display:flex;gap:10px;flex-wrap:wrap}
+.sans input{flex:1 1 180px;font:16px/1.5 Inter,sans-serif;color:var(--ink);background:rgb(4 6 15/.6);border:1px solid rgb(125 140 255/.3);border-radius:12px;padding:10px 13px}
+.sans input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgb(54 226 255/.18)}
+.sarc{margin-bottom:14px}
+.lb{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.lb li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;grid-template-areas:"r n s" "r m m";gap:0 10px;align-items:center;padding:8px 10px;border-radius:12px;background:rgb(255 255 255/.03)}
+.lb li.me{background:rgb(54 226 255/.1);box-shadow:inset 0 0 0 1px rgb(54 226 255/.4)}
+.lb .rk{grid-area:r;font:700 16px 'Space Grotesk',sans-serif;color:var(--cyan);text-align:center}
+.lb .nm{grid-area:n;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb .sc{grid-area:s;font:600 14px 'JetBrains Mono',monospace;color:var(--sun)}
+.lb small{grid-area:m;color:var(--soft);font-size:12.5px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+.badge{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:20px;border:1px solid var(--line);background:var(--glass);opacity:.62;filter:grayscale(.7)}
+.badge.ok{opacity:1;filter:none;border-color:rgb(255 201 74/.45);box-shadow:0 0 30px -12px rgb(255 201 74/.5)}
+.badge .bico{width:52px;height:52px}
+.badge.ok .bico{background:linear-gradient(135deg,var(--sun),var(--coral))}
+.badge small{color:var(--soft);font-size:13.5px}
+.badge .bv{font:600 12.5px 'JetBrains Mono',monospace}
+@media print{.top,.rub,footer,#space,.hero,.subnav,#pout .btn,.grid2>.panel:first-child{display:none!important}.grid2{display:block}body{background:#fff;color:#000}.panel{background:none!important;border:none}a{color:#000}}
+.field .chk input,.plan .chk input{width:42px;flex:none;padding:0;border:0;min-height:0}
+.pweak .chk{align-items:flex-start}
+/*THEME-END*/
+/* Propre à la section quant */
+.doc pre{background:var(--night);color:#e6e9ff;border-radius:12px;padding:14px 16px;overflow-x:auto;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:12px 0}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+.doc :not(pre)>code{background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+.filters{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:22px}
+.filters .chk.hide{margin:4px 0 0}
+.bank h2{margin-top:34px}.bank section:first-child h2{margin-top:6px}
+.bank .lvd{color:var(--soft);margin:-4px 0 10px}
+.bank .orig a{color:var(--soft)}
+.card .n .lvl{vertical-align:middle}
+@media(max-width:640px){.top nav a[target]{display:none}}
+</style>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#accueil"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#8c9eff" stroke-width="2"/><polyline points="5,19 9,15 12,17 16,10 19,13 23,8 27,11" fill="none" stroke="#ff7a8c" stroke-width="1.8" stroke-linejoin="round"/></svg>Maths<em>Prépa</em>&nbsp;· Quant</a>
+  <nav><a href="#accueil" data-nav="home">Cours</a><a href="#problemes" data-nav="bank">Problèmes</a><button type="button" id="rnd"><span class="lbl">Problème au hasard</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button><button type="button" data-pal aria-label="Rechercher"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="lbl">Rechercher</span><span class="kbd">⌘K</span></button></nav>
+</div><div class="readbar"></div></header>
+
+<main id="view"><noscript><p style="padding:40px 20px;text-align:center">Ce site a besoin de JavaScript : active-le dans ton navigateur.</p></noscript></main>
+
+<footer class="band"><div class="wrap"><span>Section Entretiens quant · cours et problèmes rédigés pour le site, sur les thèmes classiques des entretiens des sociétés de trading quantitatif. Les énoncés reprennent des idées très répandues dans ces entretiens, reformulées et corrigées ici.</span><span><a href="index.html#accueil">Cours et DS</a> · <a href="olympiades.html">Olympiades</a> · <a href="quant.html">Quant</a> · <a href="riemann.html">Riemann</a> · <a href="integrales.html">Défi des intégrales</a></span><span class="fcontact"><a href="mailto:adamelmekkaoui01@gmail.com">adamelmekkaoui01@gmail.com</a> · <a class="insta" href="https://www.instagram.com/adam_o_ne/" target="_blank" rel="noopener">Instagram @adam_o_ne</a></span></div></footer>
+
+<template id="c-entretien" data-part="meth" data-t="Réussir l'entretien quant" data-d="Déroulé type, penser à voix haute, vérifier, plan de préparation">
+<p>Les sociétés de trading quantitatif (market makers, fonds systématiques, banques) recrutent sur un petit nombre de compétences : raisonner juste en probabilités, calculer vite, prendre des décisions chiffrées sous incertitude, et expliquer sa pensée. Un élève de prépa a déjà l'essentiel du bagage ; il lui manque surtout l'entraînement au <em>format</em>.</p>
+
+<h2>1. Le déroulé type</h2>
+<div class="box met"><b class="k">Les étapes habituelles</b><ul>
+<li><b>Test en ligne</b> : calcul mental chronométré (80 opérations en 8 minutes est un format courant), suites logiques, petites probabilités.</li>
+<li><b>Entretiens techniques</b> (2 à 5) : un interlocuteur, un problème posé à l'oral, 20 à 45 minutes. On attend une démarche, pas seulement une réponse.</li>
+<li><b>Jeux de trading</b> : « fais-moi un marché sur… », paris, enchères. On juge la cohérence des prix et la gestion du risque.</li>
+<li><b>Code</b> (surtout pour les postes de chercheur ou développeur) : algorithmique classique, simulation, parfois en direct.</li>
+<li><b>Entretien de motivation</b> : pourquoi le trading, pourquoi cette société, comment vous travaillez en équipe.</li></ul></div>
+
+<h2>2. Penser à voix haute</h2>
+<p>Le recruteur ne voit pas votre brouillon mental. Une réponse juste donnée après trois minutes de silence vaut moins qu'une démarche claire qui hésite et se corrige. Concrètement :</p>
+<div class="box met"><b class="k">Le protocole</b><ol>
+<li><b>Reformuler</b> l'énoncé et poser les hypothèses (« je suppose les lancers indépendants »).</li>
+<li><b>Annoncer la méthode</b> avant de calculer (« je conditionne sur le premier lancer »).</li>
+<li><b>Donner un ordre de grandeur</b> d'abord, puis la valeur exacte.</li>
+<li><b>Vérifier</b> : cas limites, symétrie, une borne simple. Dire à voix haute que la réponse est plausible.</li>
+<li><b>Accepter les indices</b> : un indice du recruteur est une information, pas un échec. L'ignorer est pire.</li></ol></div>
+
+<h2>3. Les réflexes qui rapportent</h2>
+<div class="box thm"><b class="k">Les cinq outils qui résolvent la moitié des questions</b><ul>
+<li><b>Linéarité de l'espérance</b>, avec des variables indicatrices, même quand les événements sont dépendants.</li>
+<li><b>Conditionner sur le premier pas</b> : écrire l'équation que vérifie l'inconnue après une étape.</li>
+<li><b>Symétrie</b> : chercher deux issues qui jouent le même rôle.</li>
+<li><b>Le complémentaire</b> : « au moins un » se calcule par « aucun ».</li>
+<li><b>La récurrence sur les petits cas</b> : résoudre pour \(n=1,2,3\), deviner, prouver.</li></ul></div>
+
+<h2>4. Plan de préparation sur huit semaines</h2>
+<div class="box met"><b class="k">Rythme conseillé</b><ul>
+<li><b>Semaines 1 et 2</b> : probabilités, conditionnement, espérance (chapitres 2 à 4). Dix problèmes par jour, chronométrés.</li>
+<li><b>Semaines 3 et 4</b> : chaînes de Markov, martingales, combinatoire. Reprendre les problèmes ratés.</li>
+<li><b>Semaine 5</b> : casse-têtes et jeux, à faire à l'oral avec un camarade qui joue le recruteur.</li>
+<li><b>Semaine 6</b> : market making et jeux de trading, toujours à deux.</li>
+<li><b>Semaines 7 et 8</b> : calcul stochastique de base, code, et 15 minutes de calcul mental par jour pendant toute la période.</li></ul></div>
+
+<h2>Problèmes</h2>
+<div class="ex" data-s="1" data-t="Le réflexe des cas limites">
+<p>On choisit deux points \(X,Y\) uniformément et indépendamment sur \([0,1]\). Quelle est la probabilité que \(|X-Y|\lt \tfrac12\) ?</p>
+<details><summary>Indice</summary><div>Dessiner le carré unité et la bande autour de la diagonale.</div></details>
+<details class="cor"><summary>Solution</summary><div>Le complémentaire est formé de deux triangles rectangles isocèles de côté \(\tfrac12\), d'aire totale \(2\cdot\tfrac18=\tfrac14\). La probabilité vaut \(\tfrac34\). Vérification : pour un seuil \(d\), la formule \(1-(1-d)^2\) donne bien 0 en \(d=0\) et 1 en \(d=1\).</div></details></div>
+
+<div class="ex" data-s="1" data-t="Un ordre de grandeur, vite">
+<p>Combien de fois un cœur humain bat-il au cours d'une vie ? Donner la réponse en moins d'une minute, avec la démarche.</p>
+<details><summary>Indice</summary><div>70 battements par minute, environ \(5\cdot10^5\) minutes par an.</div></details>
+<details class="cor"><summary>Solution</summary><div>Une année compte \(60\times24\times365\approx5{,}3\cdot10^5\) minutes. Avec 70 battements par minute et 80 ans : \(70\times5{,}3\cdot10^5\times80\approx3\cdot10^9\). Le recruteur attend l'ordre de grandeur (quelques milliards) et des hypothèses annoncées, pas une précision illusoire.</div></details></div>
+
+<div class="ex" data-s="2" data-t="Le piège du conditionnement">
+<p>On lance un dé équilibré jusqu'à obtenir un 6. Sachant que tous les lancers ont donné des nombres pairs, quelle est l'espérance du nombre de lancers ?</p>
+<details><summary>Indice</summary><div>La réponse n'est pas 3. Regarder le premier lancer qui tombe dans \(\{1,3,5,6\}\).</div></details>
+<details class="cor"><summary>Solution</summary><div>L'événement conditionnant dit : le premier résultat dans \(\{1,3,5,6\}\) est un 6. Le rang \(T\) de ce premier résultat suit une loi géométrique de paramètre \(\tfrac46\), et la valeur obtenue à ce rang est uniforme sur \(\{1,3,5,6\}\), <em>indépendamment</em> de \(T\). Conditionner par « c'est un 6 » ne change donc pas la loi de \(T\) : \(E=\tfrac{1}{2/3}=\tfrac32\). L'intuition fausse (3) vient de l'idée qu'on lance « un dé à trois faces 2, 4, 6 » ; or le conditionnement élimine surtout les longues séquences.</div></details></div>
+
+<div class="ex" data-s="2" data-t="Vérifier par symétrie">
+<p>Une urne contient 5 boules rouges et 3 noires. On les tire toutes, une à une, sans remise. Quelle est la probabilité que la dernière boule soit noire ? Que la troisième soit noire ?</p>
+<details><summary>Indice</summary><div>Toutes les positions jouent le même rôle.</div></details>
+<details class="cor"><summary>Solution</summary><div>L'ordre de tirage est une permutation uniforme : chaque position a la même loi. La probabilité qu'une position donnée (la dernière, la troisième ou une autre) porte une boule noire vaut \(\tfrac38\). Aucun calcul de probabilités conditionnelles n'est nécessaire.</div></details></div>
+</template>
+
+<template id="c-proba-cond" data-part="proba" data-t="Probabilités et conditionnement" data-d="Probabilités totales, Bayes, indépendance, symétrie, paradoxes classiques">
+<p>Les questions de probabilités élémentaires sont la porte d'entrée de presque tous les entretiens. Elles sont courtes, mais chaque mot de l'énoncé compte : « au moins un », « sachant que », « le premier ». Le travail consiste à identifier l'univers et l'information disponible.</p>
+
+<h2>1. Les formules de base</h2>
+<div class="box thm"><b class="k">Probabilités totales et Bayes</b>Si \((B_i)\) est un système complet d'événements de probabilités non nulles,
+\[P(A)=\sum_i P(A\mid B_i)P(B_i),\qquad P(B_j\mid A)=\frac{P(A\mid B_j)P(B_j)}{\sum_i P(A\mid B_i)P(B_i)}.\]</div>
+<div class="box met"><b class="k">Bayes en pratique : raisonner en effectifs</b>Imaginer 10 000 individus et compter. Avec une prévalence de 1 %, 100 sont malades ; si le test détecte 99 % des malades et donne 5 % de faux positifs, il y a 99 vrais positifs et environ 495 faux positifs. La proportion de malades parmi les positifs est \(99/594\approx17\,\%\). Le calcul en effectifs évite les erreurs de dénominateur.</div>
+
+<h2>2. Le rapport de vraisemblance</h2>
+<p>Pour mettre à jour une croyance entre deux hypothèses \(H_1,H_2\), il est souvent plus rapide de travailler avec les <b>cotes</b> :</p>
+<div class="box thm"><b class="k">Bayes sous forme de cotes</b>\[\frac{P(H_1\mid D)}{P(H_2\mid D)}=\frac{P(H_1)}{P(H_2)}\cdot\frac{P(D\mid H_1)}{P(D\mid H_2)}.\]Chaque nouvelle observation indépendante multiplie la cote par son rapport de vraisemblance.</div>
+
+<h2>3. Symétrie et complémentaire</h2>
+<div class="box met"><b class="k">Trois réflexes</b><ul>
+<li><b>Complémentaire</b> : \(P(\text{au moins un})=1-P(\text{aucun})\).</li>
+<li><b>Symétrie</b> : si deux joueurs ont des rôles échangeables, chacun gagne avec probabilité \(\tfrac12\) une fois les égalités traitées.</li>
+<li><b>Permutation uniforme</b> : dans un ordre aléatoire, toute position, toute paire de positions, a la même loi.</li></ul></div>
+
+<h2>4. Les paradoxes à connaître</h2>
+<p>Le jeu des trois portes, le problème des deux enfants et le paradoxe des anniversaires reviennent sous des formes déguisées. Leur point commun : la manière dont l'information est obtenue modifie le conditionnement. Toujours se demander <em>quel protocole</em> a produit l'information.</p>
+
+<h2>Problèmes</h2>
+<div class="ex" data-s="1" data-t="Deux dés et un six">
+<p>On lance deux dés. Sachant qu'au moins un dé montre 6, quelle est la probabilité que la somme vaille 7 ?</p>
+<details><summary>Indice</summary><div>Compter les issues avec au moins un 6.</div></details>
+<details class="cor"><summary>Solution</summary><div>Il y a \(36-25=11\) issues avec au moins un 6, dont 2 de somme 7 : \((1,6)\) et \((6,1)\). Réponse \(\tfrac2{11}\).</div></details></div>
+
+<div class="ex" data-s="1" data-t="Cent portes">
+<p>Un jeu propose 100 portes, une seule cache un prix. Vous en choisissez une. L'animateur, qui sait où est le prix, ouvre 98 portes vides parmi les autres. Faut-il changer ?</p>
+<details><summary>Indice</summary><div>Quelle est la probabilité que votre premier choix soit le bon ?</div></details>
+<details class="cor"><summary>Solution</summary><div>Votre porte est la bonne avec probabilité \(\tfrac1{100}\), et l'animateur peut toujours ouvrir 98 portes vides : son geste n'apporte aucune information sur votre porte. Changer gagne avec probabilité \(\tfrac{99}{100}\). Avec trois portes, on retrouve \(\tfrac23\).</div></details></div>
+
+<div class="ex" data-s="2" data-t="Le test médical">
+<p>Une maladie touche 1 % de la population. Un test est positif chez 99 % des malades et chez 5 % des personnes saines. Un patient est positif. Quelle est la probabilité qu'il soit malade ? Et s'il fait un second test indépendant, lui aussi positif ?</p>
+<details><summary>Indice</summary><div>Utiliser les cotes : rapport de vraisemblance \(0{,}99/0{,}05\).</div></details>
+<details class="cor"><summary>Solution</summary><div>Cote initiale \(1:99\). Rapport de vraisemblance d'un test positif : \(19{,}8\). Après un test : cote \(19{,}8:99=1:5\), probabilité \(\tfrac16\approx17\,\%\). Après deux tests : cote \(19{,}8^2:99\approx3{,}96:1\), probabilité \(\approx80\,\%\).</div></details></div>
+
+<div class="ex" data-s="2" data-t="La pièce suspecte">
+<p>Un sac contient 10 pièces : 9 sont équilibrées, une a deux faces « pile ». On tire une pièce au hasard et on la lance 5 fois : 5 piles. Probabilité que ce soit la pièce truquée ?</p>
+<details><summary>Indice</summary><div>Rapport de vraisemblance \(1/(1/2)^5=32\).</div></details>
+<details class="cor"><summary>Solution</summary><div>Cote initiale \(1:9\), multipliée par 32 : \(32:9\). Probabilité \(\tfrac{32}{41}\approx78\,\%\).</div></details></div>
+
+<div class="ex" data-s="2" data-t="Deux enfants">
+<p>Une famille a deux enfants. (a) On sait qu'au moins un est un garçon : probabilité que les deux soient des garçons ? (b) On sait que l'aîné est un garçon : même question ?</p>
+<details><summary>Indice</summary><div>Univers \(\{GG,GF,FG,FF\}\) équiprobable.</div></details>
+<details class="cor"><summary>Solution</summary><div>(a) Trois issues restent \(GG,GF,FG\) : \(\tfrac13\). (b) Restent \(GG,GF\) : \(\tfrac12\). La différence vient de l'information : « l'aîné » désigne un enfant précis, « au moins un » non. En entretien, préciser le protocole est souvent la vraie réponse attendue.</div></details></div>
+
+<div class="ex" data-s="2" data-t="Plus de piles">
+<p>A lance \(n+1\) pièces équilibrées, B en lance \(n\). Quelle est la probabilité que A obtienne strictement plus de piles que B ?</p>
+<details><summary>Indice</summary><div>Comparer d'abord les \(n\) premières pièces de A à celles de B.</div></details>
+<details class="cor"><summary>Solution</summary><div>A a soit plus de piles, soit plus de faces que B (exactement l'un des deux, car \(\text{piles}_A+\text{faces}_A=\text{piles}_B+\text{faces}_B+1\)). Les deux événements sont symétriques, donc chacun a probabilité \(\tfrac12\).</div></details></div>
+
+<div class="ex" data-s="2" data-t="Le bâton cassé en trois">
+<p>On casse un bâton de longueur 1 en deux points choisis uniformément et indépendamment. Probabilité que les trois morceaux forment un triangle ?</p>
+<details><summary>Indice</summary><div>Condition : chaque morceau est de longueur \(\lt\tfrac12\).</div></details>
+<details class="cor"><summary>Solution</summary><div>Avec \(X\lt Y\) (moitié du carré), les morceaux sont \(X\), \(Y-X\), \(1-Y\), tous \(\lt\tfrac12\) : c'est un triangle d'aire \(\tfrac18\) dans le triangle \(\{x\lt y\}\) d'aire \(\tfrac12\). Probabilité \(\tfrac14\).</div></details></div>
+
+<div class="ex" data-s="3" data-t="Le dernier passager">
+<p>100 passagers montent un à un dans un avion de 100 places, chacun avec une place attribuée. Le premier a perdu sa carte et s'assoit au hasard. Ensuite, chacun prend sa place si elle est libre, sinon une place libre au hasard. Probabilité que le dernier passager ait sa place ?</p>
+<details><summary>Indice</summary><div>La place restante à la fin est forcément celle du premier ou celle du dernier.</div></details>
+<details class="cor"><summary>Solution</summary><div>À chaque fois qu'un passager choisit au hasard, les places du premier et du dernier ont la même probabilité d'être prises ; dès que l'une est prise, le sort est scellé (la place du premier libère tout le monde). Aucune autre place ne peut rester à la fin, car son propriétaire l'aurait prise. Par symétrie, la réponse est \(\tfrac12\).</div></details></div>
+
+<div class="ex" data-s="3" data-t="Tous dans un demi-cercle">
+<p>On place \(n\) points uniformément et indépendamment sur un cercle. Quelle est la probabilité qu'ils soient tous contenus dans un même demi-cercle ?</p>
+<details><summary>Indice</summary><div>Pour chaque point \(i\), considérer l'événement « tous les autres sont dans le demi-cercle qui commence en \(i\) dans le sens horaire ».</div></details>
+<details class="cor"><summary>Solution</summary><div>Notons \(A_i\) l'événement ci-dessus : \(P(A_i)=2^{-(n-1)}\). Si les points tiennent dans un demi-cercle, il existe exactement un point « le plus en arrière », donc les \(A_i\) sont disjoints et leur réunion est l'événement cherché. Réponse \(\dfrac{n}{2^{n-1}}\). Pour \(n=3\), \(\tfrac34\).</div></details></div>
+</template>
+
+<template id="c-esperance" data-part="proba" data-t="Espérance et linéarité" data-d="Indicatrices, formule des queues, premier pas, temps d'attente, arrêt optimal">
+<p>« Quelle est l'espérance de… » est la question la plus fréquente en entretien quant. Elle se résout rarement en calculant la loi : on décompose en indicatrices, ou on écrit une équation en conditionnant sur ce qui se passe au premier pas.</p>
+
+<h2>1. Linéarité et indicatrices</h2>
+<div class="box thm"><b class="k">Linéarité</b>Pour toutes variables intégrables, même dépendantes : \(E[X+Y]=E[X]+E[Y]\). Si \(N=\sum_i \mathbf 1_{A_i}\), alors \(E[N]=\sum_i P(A_i)\).</div>
+<div class="box met"><b class="k">Méthode</b>Pour compter en moyenne des « objets » (points fixes, records, paires, boucles), écrire le nombre comme une somme d'indicatrices, calculer la probabilité de chaque événement par symétrie, et sommer. La dépendance entre les événements n'a aucune importance.</div>
+
+<h2>2. La formule des queues</h2>
+<div class="box thm"><b class="k">Variables à valeurs entières positives</b>\[E[X]=\sum_{k\ge1}P(X\ge k),\qquad\text{et pour }X\ge0\text{ continue : }E[X]=\int_0^{+\infty}P(X\gt t)\,dt.\]Idéal pour un maximum, un minimum ou un temps d'attente.</div>
+
+<h2>3. Conditionner sur le premier pas</h2>
+<div class="box met"><b class="k">Équations de premier pas</b>Si l'expérience « recommence » après certaines issues, écrire \(E=\sum_i P(\text{issue }i)\,\big(1+E_i\big)\) où \(E_i\) est l'espérance restante. Exemple : nombre moyen de lancers pour obtenir pile avec une pièce de paramètre \(p\) : \(E=1+(1-p)E\), donc \(E=\tfrac1p\).</div>
+<div class="box thm"><b class="k">Espérance totale</b>\(E[X]=E\big[E[X\mid Y]\big]\) et \(\operatorname{Var}X=E[\operatorname{Var}(X\mid Y)]+\operatorname{Var}(E[X\mid Y])\).</div>
+
+<h2>4. Arrêt optimal et relances</h2>
+<p>Dans les jeux où l'on peut « relancer » ou « s'arrêter », on raisonne à rebours : la valeur du jeu à la dernière étape est l'espérance simple, et à chaque étape antérieure on garde le résultat s'il dépasse la valeur de continuation.</p>
+
+<h2>Problèmes</h2>
+<div class="ex" data-s="1" data-t="Points fixes">
+<p>On mélange un jeu de \(n\) cartes numérotées. Espérance du nombre de cartes restées à leur place ?</p>
+<details><summary>Indice</summary><div>Indicatrice « la carte \(i\) est en position \(i\) ».</div></details>
+<details class="cor"><summary>Solution</summary><div>Chaque carte est à sa place avec probabilité \(\tfrac1n\) ; la somme de \(n\) indicatrices donne \(E=1\), quel que soit \(n\).</div></details></div>
+
+<div class="ex" data-s="1" data-t="Le maximum de deux dés">
+<p>Espérance du maximum de deux dés ?</p>
+<details><summary>Indice</summary><div>\(P(\max\ge k)=1-\left(\tfrac{k-1}6\right)^2\).</div></details>
+<details class="cor"><summary>Solution</summary><div>\(E=\sum_{k=1}^6\Big(1-\tfrac{(k-1)^2}{36}\Big)=6-\tfrac{55}{36}=\tfrac{161}{36}\approx4{,}47\).</div></details></div>
+
+<div class="ex" data-s="1" data-t="Les records">
+<p>Dans une permutation aléatoire de \(1,\dots,n\), un « record » est un terme plus grand que tous les précédents. Nombre moyen de records ?</p>
+<details><summary>Indice</summary><div>Le terme en position \(k\) est un record si c'est le plus grand des \(k\) premiers.</div></details>
+<details class="cor"><summary>Solution</summary><div>Probabilité \(\tfrac1k\) par symétrie, donc \(E=H_n=1+\tfrac12+\dots+\tfrac1n\approx\ln n+0{,}577\).</div></details></div>
+
+<div class="ex" data-s="2" data-t="Pile-pile contre pile-face">
+<p>On lance une pièce équilibrée. Nombre moyen de lancers avant de voir deux piles consécutifs ? Avant de voir pile puis face ?</p>
+<details><summary>Indice</summary><div>États : « rien », « dernier lancer pile ».</div></details>
+<details class="cor"><summary>Solution</summary><div>PP : soit \(a\) depuis le début et \(b\) après un pile. \(a=1+\tfrac12b+\tfrac12a\), \(b=1+\tfrac12\cdot0+\tfrac12a\). D'où \(a=6\). PF : après un pile, on attend un face (2 lancers en moyenne) sans jamais reculer, donc \(2+2=4\). L'asymétrie vient de ce qu'un échec pour PP renvoie au début.</div></details></div>
+
+<div class="ex" data-s="2" data-t="Collectionner les faces">
+<p>Nombre moyen de lancers d'un dé pour voir les six faces au moins une fois ?</p>
+<details><summary>Indice</summary><div>Découper en phases : attendre une 1<sup>re</sup> face nouvelle, puis une 2<sup>e</sup>…</div></details>
+<details class="cor"><summary>Solution</summary><div>Quand \(k\) faces sont vues, la suivante arrive après un temps géométrique de paramètre \(\tfrac{6-k}6\), d'espérance \(\tfrac6{6-k}\). Total \(6\left(1+\tfrac12+\dots+\tfrac16\right)=14{,}7\). En général \(nH_n\approx n\ln n\).</div></details></div>
+
+<div class="ex" data-s="2" data-t="Une relance autorisée">
+<p>On lance un dé et vous recevez sa valeur en euros. Vous pouvez relancer une fois (on garde alors le second résultat), puis deux fois. Juste prix du jeu dans chaque cas ?</p>
+<details><summary>Indice</summary><div>Avec une relance, garder le premier lancer s'il dépasse 3,5.</div></details>
+<details class="cor"><summary>Solution</summary><div>Une relance : garder 4, 5, 6 ; sinon relancer. \(E=\tfrac{4+5+6}6+\tfrac36\cdot3{,}5=4{,}25\). Deux relances : la valeur de continuation est 4,25, on garde 5 ou 6. \(E=\tfrac{11}6+\tfrac46\cdot4{,}25=\tfrac{14}3\approx4{,}67\).</div></details></div>
+
+<div class="ex" data-s="2" data-t="Dépasser 1">
+<p>On additionne des variables uniformes indépendantes sur \([0,1]\) jusqu'à ce que la somme dépasse 1. Nombre moyen de termes ?</p>
+<details><summary>Indice</summary><div>\(P(U_1+\dots+U_n\lt1)=\tfrac1{n!}\) (volume d'un simplexe).</div></details>
+<details class="cor"><summary>Solution</summary><div>\(N\gt n\) équivaut à \(U_1+\dots+U_n\lt1\), de probabilité \(\tfrac1{n!}\). Formule des queues : \(E[N]=\sum_{n\ge0}P(N\gt n)=\sum_{n\ge0}\tfrac1{n!}=e\).</div></details></div>
+
+<div class="ex" data-s="3" data-t="Rapport des deux morceaux">
+<p>On casse un bâton de longueur 1 en un point uniforme. Espérance du plus petit morceau ? Espérance du rapport petit morceau sur grand morceau ?</p>
+<details><summary>Indice</summary><div>Le petit morceau \(S\) est uniforme sur \([0,\tfrac12]\).</div></details>
+<details class="cor"><summary>Solution</summary><div>\(E[S]=\tfrac14\). Le rapport vaut \(\tfrac{S}{1-S}\) : \(E=2\int_0^{1/2}\tfrac{s}{1-s}ds=2\big[-s-\ln(1-s)\big]_0^{1/2}=2\left(\ln2-\tfrac12\right)=2\ln2-1\approx0{,}386\). Piège classique : ce n'est pas \(\tfrac{1/4}{3/4}=\tfrac13\).</div></details></div>
+
+<div class="ex" data-s="3" data-t="Nouer des spaghettis">
+<p>Un bol contient \(n\) spaghettis. On prend deux extrémités au hasard et on les noue, et on recommence jusqu'à ce qu'il n'y ait plus d'extrémité libre. Nombre moyen de boucles ?</p>
+<details><summary>Indice</summary><div>Avec \(k\) brins, la première extrémité choisie a \(2k-1\) partenaires possibles, dont un seul ferme une boucle.</div></details>
+<details class="cor"><summary>Solution</summary><div>Avec \(k\) brins, une boucle se forme avec probabilité \(\tfrac1{2k-1}\), puis il reste \(k-1\) brins dans tous les cas. Par linéarité, \(E=\sum_{k=1}^n\tfrac1{2k-1}\approx\tfrac12\ln n+0{,}98\). Pour 100 spaghettis : environ 3,3 boucles.</div></details></div>
+</template>
+
+<template id="c-continues" data-part="proba" data-t="Lois continues et statistiques d'ordre" data-d="Uniformes, exponentielles sans mémoire, statistiques d'ordre, normale et TCL">
+<p>Les lois continues apparaissent dès qu'une question parle de « points au hasard », de « durées » ou d'« approximation ». Trois familles suffisent presque toujours : uniforme, exponentielle, normale.</p>
+
+<h2>1. Uniformes et géométrie</h2>
+<div class="box met"><b class="k">Probabilité = aire</b>Pour \(k\) uniformes indépendantes sur \([0,1]\), une probabilité est un volume dans le cube \([0,1]^k\). Dessiner le carré pour deux variables, et utiliser la symétrie entre les \(k!\) ordres possibles.</div>
+<div class="box thm"><b class="k">Statistiques d'ordre</b>Si \(U_{(1)}\le\dots\le U_{(n)}\) sont les uniformes rangées, alors \(E[U_{(k)}]=\dfrac{k}{n+1}\). Les \(n\) points découpent \([0,1]\) en \(n+1\) intervalles de même loi, d'espérance \(\tfrac1{n+1}\) chacun.</div>
+
+<h2>2. Exponentielle et absence de mémoire</h2>
+<div class="box thm"><b class="k">Loi exponentielle \(\mathcal E(\lambda)\)</b>\(P(X\gt t)=e^{-\lambda t}\), \(E[X]=\tfrac1\lambda\), et \(P(X\gt s+t\mid X\gt s)=P(X\gt t)\). Le minimum de \(\mathcal E(\lambda_1),\dots,\mathcal E(\lambda_n)\) indépendantes suit \(\mathcal E(\lambda_1+\dots+\lambda_n)\), et c'est la \(i\)-ème qui réalise le minimum avec probabilité \(\tfrac{\lambda_i}{\sum\lambda_j}\).</div>
+
+<h2>3. La loi normale et le TCL</h2>
+<div class="box thm"><b class="k">À savoir par cœur</b>\(P(|Z|\lt1)\approx68\,\%\), \(P(|Z|\lt2)\approx95\,\%\), \(P(|Z|\lt3)\approx99{,}7\,\%\). Une somme de \(n\) variables i.i.d. de moyenne \(\mu\), d'écart-type \(\sigma\), est approximativement \(\mathcal N(n\mu,n\sigma^2)\). Pour \(n\) pièces : moyenne \(\tfrac n2\), écart-type \(\tfrac{\sqrt n}2\).</div>
+<div class="box thm"><b class="k">Gaussiennes corrélées</b>Si \((X,Y)\) est gaussien centré réduit de corrélation \(\rho\) : \(P(X\gt0,Y\gt0)=\dfrac14+\dfrac{\arcsin\rho}{2\pi}\).</div>
+
+<h2>4. Variance et covariance</h2>
+<div class="box met"><b class="k">Calculs rapides</b>\(\operatorname{Var}(\sum X_i)=\sum\operatorname{Var}X_i+2\sum_{i\lt j}\operatorname{Cov}(X_i,X_j)\). Variance d'un dé : \(\tfrac{35}{12}\) ; d'une uniforme sur \([0,1]\) : \(\tfrac1{12}\) ; d'une Bernoulli : \(p(1-p)\).</div>
+
+<h2>Problèmes</h2>
+<div class="ex" data-s="1" data-t="Max et min de deux uniformes">
+<p>\(U,V\) uniformes indépendantes sur \([0,1]\). Calculer \(E[\max(U,V)]\), \(E[\min(U,V)]\) et \(E|U-V|\).</p>
+<details><summary>Indice</summary><div>Statistiques d'ordre avec \(n=2\).</div></details>
+<details class="cor"><summary>Solution</summary><div>\(E[\max]=\tfrac23\), \(E[\min]=\tfrac13\), et \(|U-V|=\max-\min\) donc \(E|U-V|=\tfrac13\).</div></details></div>
+
+<div class="ex" data-s="1" data-t="Mille lancers">
+<p>On lance 10 000 pièces équilibrées. Estimer la probabilité d'obtenir plus de 5 100 piles.</p>
+<details><summary>Indice</summary><div>Écart-type \(\tfrac{\sqrt{10^4}}2=50\).</div></details>
+<details class="cor"><summary>Solution</summary><div>5 100 est à deux écarts-types au-dessus de la moyenne : \(P\approx\tfrac{1-0{,}954}2\approx2{,}3\,\%\).</div></details></div>
+
+<div class="ex" data-s="2" data-t="Deux ampoules">
+<p>Deux ampoules ont des durées de vie indépendantes exponentielles de moyenne 1 an. Durée moyenne avant que les deux soient grillées ?</p>
+<details><summary>Indice</summary><div>Absence de mémoire après la première panne.</div></details>
+<details class="cor"><summary>Solution</summary><div>La première panne arrive après \(\mathcal E(2)\), en moyenne \(\tfrac12\) an ; ensuite la survivante repart « à neuf », 1 an en moyenne. Total \(1{,}5\) an. (Ou : \(E[\max]=E[X]+E[Y]-E[\min]=2-\tfrac12\).)</div></details></div>
+
+<div class="ex" data-s="2" data-t="Le triangle et le centre">
+<p>On choisit trois points au hasard sur un cercle. Probabilité que le triangle formé contienne le centre ?</p>
+<details><summary>Indice</summary><div>Le triangle contient le centre si et seulement si les trois points ne sont pas dans un même demi-cercle.</div></details>
+<details class="cor"><summary>Solution</summary><div>D'après le problème « tous dans un demi-cercle », cette probabilité vaut \(\tfrac34\) ; le triangle contient le centre avec probabilité \(\tfrac14\).</div></details></div>
+
+<div class="ex" data-s="2" data-t="Le deuxième plus grand">
+<p>On tire 5 uniformes sur \([0,1]\). Espérance de la deuxième plus grande ? Espérance de l'écart entre la plus grande et la plus petite ?</p>
+<details><summary>Indice</summary><div>\(E[U_{(k)}]=\tfrac k{n+1}\).</div></details>
+<details class="cor"><summary>Solution</summary><div>La deuxième plus grande est \(U_{(4)}\) : \(\tfrac46=\tfrac23\). L'étendue vaut \(E[U_{(5)}-U_{(1)}]=\tfrac56-\tfrac16=\tfrac23\).</div></details></div>
+
+<div class="ex" data-s="2" data-t="Qui tombe en panne d'abord">
+<p>Trois machines tombent en panne selon des lois exponentielles indépendantes de moyennes 1, 2 et 4 heures. Probabilité que la machine de moyenne 4 heures tombe en panne la première ?</p>
+<details><summary>Indice</summary><div>Les taux sont \(1,\tfrac12,\tfrac14\).</div></details>
+<details class="cor"><summary>Solution</summary><div>\(\dfrac{1/4}{1+1/2+1/4}=\dfrac17\).</div></details></div>
+
+<div class="ex" data-s="3" data-t="Deux gaussiennes positives">
+<p>\(X,Y\) gaussiennes centrées réduites de corrélation \(\rho=\tfrac12\). Calculer \(P(X\gt0,Y\gt0)\).</p>
+<details><summary>Indice</summary><div>Écrire \(Y=\rho X+\sqrt{1-\rho^2}\,Z\) et regarder l'angle dans le plan \((X,Z)\).</div></details>
+<details class="cor"><summary>Solution</summary><div>Le couple \((X,Z)\) est isotrope. \(X\gt0\) est un demi-plan ; \(Y\gt0\) est un autre demi-plan, de normale \((\rho,\sqrt{1-\rho^2})\), qui fait un angle \(\arccos\rho\) avec celle de \(X\gt0\). L'intersection est un secteur d'angle \(\pi-\arccos\rho=\tfrac\pi2+\arcsin\rho\), d'où \(P=\tfrac{\pi/2+\arcsin\rho}{2\pi}=\tfrac14+\tfrac{\arcsin\rho}{2\pi}\). Pour \(\rho=\tfrac12\) : \(\tfrac14+\tfrac1{12}=\tfrac13\).</div></details></div>
+
+<div class="ex" data-s="3" data-t="Le maximum de deux gaussiennes">
+<p>\(X,Y\) indépendantes de loi \(\mathcal N(0,1)\). Calculer \(E[\max(X,Y)]\).</p>
+<details><summary>Indice</summary><div>\(\max(X,Y)=\tfrac{X+Y}2+\tfrac{|X-Y|}2\).</div></details>
+<details class="cor"><summary>Solution</summary><div>\(X-Y\sim\mathcal N(0,2)\), et \(E|W|=\sigma\sqrt{2/\pi}\) pour \(W\sim\mathcal N(0,\sigma^2)\). Donc \(E[\max]=\tfrac12\sqrt2\sqrt{2/\pi}=\tfrac1{\sqrt\pi}\approx0{,}564\).</div></details></div>
+</template>
+
+<template id="c-markov" data-part="proc" data-t="Chaînes de Markov" data-d="Matrice de transition, absorption, temps moyens, loi stationnaire, motifs de pile ou face">
+<p>Dès qu'un problème décrit un système qui évolue par étapes et dont l'avenir ne dépend que de l'état présent, on a une chaîne de Markov. L'enjeu en entretien est de choisir les bons états : ni trop (le calcul explose), ni trop peu (on perd la propriété de Markov).</p>
+
+<h2>1. Définitions</h2>
+<div class="box def"><b class="k">Chaîne de Markov</b>Une suite \((X_n)\) à valeurs dans un ensemble fini \(E\) telle que \(P(X_{n+1}=j\mid X_n=i,\text{passé})=p_{ij}\). La matrice \(P=(p_{ij})\) est stochastique (lignes de somme 1), et la loi de \(X_n\) est \(\mu_0P^n\).</div>
+
+<h2>2. Absorption et temps moyens</h2>
+<div class="box met"><b class="k">Équations de premier pas</b>Pour \(h_i=P_i(\text{atteindre }A)\) : \(h_i=1\) si \(i\in A\), sinon \(h_i=\sum_j p_{ij}h_j\). Pour \(m_i=E_i[\text{temps pour atteindre }A]\) : \(m_i=0\) sur \(A\), sinon \(m_i=1+\sum_j p_{ij}m_j\). On résout un petit système linéaire.</div>
+
+<h2>3. Loi stationnaire</h2>
+<div class="box thm"><b class="k">Théorème ergodique (cas fini, irréductible)</b>Il existe une unique loi \(\pi\) telle que \(\pi P=\pi\). La fraction du temps passée en \(i\) tend vers \(\pi_i\), et le temps moyen de retour en \(i\) vaut \(\tfrac1{\pi_i}\). Pour une marche aléatoire sur un graphe, \(\pi_i=\dfrac{\deg i}{\sum_j\deg j}\).</div>
+
+<h2>4. Motifs dans une suite de lancers</h2>
+<div class="box met"><b class="k">Construire l'automate</b>Pour attendre un motif comme PFP, les états sont les préfixes du motif déjà lus : \(\varnothing\), P, PF, PFP. Après un échec, on revient au plus long préfixe qui est aussi un suffixe de ce qu'on vient de lire. Le chapitre sur les martingales donne une formule directe.</div>
+
+<h2>Problèmes</h2>
+<div class="ex" data-s="1" data-t="Soleil et pluie">
+<p>S'il fait beau, il fait beau le lendemain avec probabilité 0,8 ; s'il pleut, il pleut le lendemain avec probabilité 0,6. Proportion de jours de beau temps sur le long terme ?</p>
+<details><summary>Indice</summary><div>Équilibre des flux : \(\pi_B\cdot0{,}2=\pi_P\cdot0{,}4\).</div></details>
+<details class="cor"><summary>Solution</summary><div>\(\pi_B=2\pi_P\) et \(\pi_B+\pi_P=1\) : \(\pi_B=\tfrac23\).</div></details></div>
+
+<div class="ex" data-s="1" data-t="Deux six de suite">
+<p>Nombre moyen de lancers d'un dé pour obtenir deux 6 consécutifs ?</p>
+<details><summary>Indice</summary><div>États : « rien », « dernier lancer 6 ».</div></details>
+<details class="cor"><summary>Solution</summary><div>\(a=1+\tfrac16b+\tfrac56a\), \(b=1+\tfrac56a\). Donc \(a=6+b\) et \(b=1+\tfrac56a\), d'où \(\tfrac16a=7\), \(a=42\). En général, pour \(k\) six de suite : \(6+6^2+\dots+6^k\).</div></details></div>
+
+<div class="ex" data-s="2" data-t="Le joueur sur un segment">
+<p>Une marche aléatoire symétrique part de \(k\) sur \(\{0,1,\dots,N\}\) et s'arrête en 0 ou en \(N\). Probabilité de finir en \(N\) ? Durée moyenne ?</p>
+<details><summary>Indice</summary><div>\(h_k=\tfrac12(h_{k-1}+h_{k+1})\) : \(h\) est affine.</div></details>
+<details class="cor"><summary>Solution</summary><div>\(h_k\) affine avec \(h_0=0,h_N=1\) : \(h_k=\tfrac kN\). Pour la durée, \(m_k=1+\tfrac12(m_{k-1}+m_{k+1})\) : la différence seconde vaut \(-2\), donc \(m_k=k(N-k)\).</div></details></div>
+
+<div class="ex" data-s="2" data-t="Attendre PFP">
+<p>Nombre moyen de lancers d'une pièce équilibrée pour voir le motif pile, face, pile ? Comparer avec PPP.</p>
+<details><summary>Indice</summary><div>Automate : \(\varnothing\to\)P\(\to\)PF\(\to\)PFP. Depuis PF, un face renvoie à \(\varnothing\).</div></details>
+<details class="cor"><summary>Solution</summary><div>Notons \(a,b,c\) les temps restants depuis \(\varnothing\), P, PF. \(a=1+\tfrac12b+\tfrac12a\), \(b=1+\tfrac12b+\tfrac12c\) (un pile en P laisse en P), \(c=1+\tfrac12a\). On trouve \(a=b+2\), \(b=c+2\), \(c=1+\tfrac a2\), d'où \(a=10\). Pour PPP, on trouve \(14=2+4+8\).</div></details></div>
+
+<div class="ex" data-s="2" data-t="Le jeu de Penney">
+<p>A parie sur l'apparition de PPF, B sur FPP : le premier motif qui apparaît dans une suite de lancers gagne. Probabilité que B gagne ?</p>
+<details><summary>Indice</summary><div>Quand A peut-il gagner ? Regarder les deux premiers lancers.</div></details>
+<details class="cor"><summary>Solution</summary><div>Si les deux premiers lancers sont PP, A gagne forcément (la suite de piles se termine par un F qui forme PPF). Sinon, un F apparaît avant le premier PP, et le premier PP est alors précédé d'un F : FPP apparaît avant PPF. B gagne avec probabilité \(\tfrac34\). Les motifs ne sont pas transitifs : chaque motif de longueur 3 est battu par un autre.</div></details></div>
+
+<div class="ex" data-s="2" data-t="La puce sur un triangle">
+<p>Une puce saute à chaque seconde vers l'un des deux autres sommets d'un triangle, au hasard. Partant de A, temps moyen de retour en A ? Probabilité d'être en A après \(n\) sauts ?</p>
+<details><summary>Indice</summary><div>Loi stationnaire uniforme. Pour la deuxième question, \(p_{n+1}=\tfrac12(1-p_n)\).</div></details>
+<details class="cor"><summary>Solution</summary><div>Temps de retour \(\tfrac1{\pi_A}=3\). Ensuite \(p_{n+1}-\tfrac13=-\tfrac12\big(p_n-\tfrac13\big)\) et \(p_0=1\) : \(p_n=\tfrac13+\tfrac23\left(-\tfrac12\right)^n\).</div></details></div>
+
+<div class="ex" data-s="3" data-t="Le cavalier perdu">
+<p>Un cavalier part d'un coin d'un échiquier et fait des sauts aléatoires uniformes parmi ses coups légaux. Nombre moyen de sauts pour revenir au coin ?</p>
+<details><summary>Indice</summary><div>Marche aléatoire sur un graphe : \(\pi_i\propto\deg i\). Compter la somme des degrés.</div></details>
+<details class="cor"><summary>Solution</summary><div>La somme des degrés est le double du nombre d'arêtes : \(2\times168=336\) (les degrés valent 2, 3, 4, 6 ou 8 selon la case). Le coin a degré 2, donc \(\pi=\tfrac2{336}\) et le temps de retour moyen vaut \(168\).</div></details></div>
+
+<div class="ex" data-s="3" data-t="Le dernier sommet visité">
+<p>Une marche aléatoire symétrique part du sommet 0 d'un cycle à \(n\) sommets. Probabilité que le sommet \(k\neq0\) soit le dernier sommet visité ?</p>
+<details><summary>Indice</summary><div>\(k\) est le dernier si la marche atteint l'un de ses deux voisins, puis fait tout le tour par l'autre côté avant de toucher \(k\).</div></details>
+<details class="cor"><summary>Solution</summary><div>À un moment, la marche touche pour la première fois un voisin de \(k\), disons \(k-1\) ; \(k+1\) n'est pas encore visité. Le sommet \(k\) est le dernier si, depuis \(k-1\), la marche atteint \(k+1\) par le long chemin (\(n-2\) pas) avant \(k\) (1 pas). Par la ruine du joueur, la probabilité est \(\tfrac1{n-1}\), indépendante de \(k\) : tous les sommets ont la même chance d'être le dernier.</div></details></div>
+</template>
+
+<template id="c-martingales" data-part="proc" data-t="Martingales et temps d'arrêt" data-d="Jeu équitable, théorème d'arrêt, ruine du joueur, identité de Wald, motifs">
+<p>Une martingale est un « jeu équitable » : l'espérance de la fortune future, sachant le présent, est la fortune présente. L'outil central est le théorème d'arrêt : sous des hypothèses raisonnables, on ne peut pas battre un jeu équitable en choisissant quand s'arrêter. Cela donne des réponses en une ligne là où une chaîne de Markov demanderait un système.</p>
+
+<h2>1. Définitions</h2>
+<div class="box def"><b class="k">Martingale et temps d'arrêt</b>\((M_n)\) est une martingale si \(E[M_{n+1}\mid\mathcal F_n]=M_n\). Un temps d'arrêt \(T\) est une date aléatoire telle que \(\{T=n\}\) ne dépend que de l'information jusqu'à \(n\) (« s'arrêter quand on a gagné 10 € » oui, « s'arrêter la veille d'une perte » non).</div>
+<div class="box thm"><b class="k">Théorème d'arrêt</b>Si \(T\) est un temps d'arrêt borné, ou si \(E[T]\lt\infty\) et les accroissements de \(M\) sont bornés, alors \(E[M_T]=E[M_0]\).</div>
+
+<h2>2. Les martingales de la marche aléatoire</h2>
+<div class="box thm"><b class="k">Trois martingales à connaître</b>Pour \(S_n\) marche simple symétrique : \(S_n\) et \(S_n^2-n\). Pour une marche biaisée (pas \(+1\) avec probabilité \(p\), \(-1\) avec \(q=1-p\)) : \(\left(\tfrac qp\right)^{S_n}\) et \(S_n-n(p-q)\).</div>
+<div class="box met"><b class="k">Ruine du joueur en deux lignes</b>Partant de \(k\), arrêt en 0 ou \(N\). Symétrique : \(E[S_T]=k\) donne \(P(N)=\tfrac kN\) ; \(E[S_T^2-T]=k^2\) donne \(E[T]=k(N-k)\). Biaisé, avec \(r=\tfrac qp\) : \(P(N)=\dfrac{1-r^k}{1-r^N}\).</div>
+
+<h2>3. Identité de Wald</h2>
+<div class="box thm"><b class="k">Wald</b>Si les \(X_i\) sont i.i.d. intégrables et \(T\) un temps d'arrêt d'espérance finie, \(E\left[\sum_{i=1}^TX_i\right]=E[T]\,E[X_1]\).</div>
+
+<h2>4. Le casino des motifs</h2>
+<div class="box met"><b class="k">Temps d'attente d'un motif</b>Avant chaque lancer, un nouveau joueur arrive avec 1 € et parie tout, de façon équitable, sur la première lettre du motif, puis sur la suivante, etc. Le gain net du casino est une martingale ; à l'arrivée du motif, les joueurs encore en jeu sont ceux dont la séquence lue est un suffixe du motif qui en est aussi un préfixe. D'où :
+\[E[T]=\sum_{\substack{k:\ \text{préfixe de longueur }k\\=\text{suffixe}}}\frac1{P(\text{ces }k\text{ lettres})}.\]Pour ABRACADABRA avec 26 lettres équiprobables : \(26^{11}+26^4+26\).</div>
+
+<h2>Problèmes</h2>
+<div class="ex" data-s="1" data-t="La stratégie du doublement">
+<p>Un joueur mise 1 € sur pile ; s'il perd, il double sa mise, jusqu'au premier gain. Il gagne alors toujours 1 €. Pourquoi n'est-ce pas une stratégie gagnante ?</p>
+<details><summary>Indice</summary><div>Quelle hypothèse du théorème d'arrêt est violée ?</div></details>
+<details class="cor"><summary>Solution</summary><div>Le temps d'arrêt est fini presque sûrement, mais les pertes accumulées ne sont pas bornées : avec une richesse finie \(2^m-1\), le joueur gagne 1 € avec probabilité \(1-2^{-m}\) et perd \(2^m-1\) avec probabilité \(2^{-m}\), soit une espérance nulle. La stratégie transforme seulement la loi du gain (beaucoup de petits gains, une perte rare et énorme).</div></details></div>
+
+<div class="ex" data-s="1" data-t="Wald avec un dé">
+<p>On lance un dé, qui donne \(N\), puis on lance \(N\) dés et on additionne. Espérance de la somme ?</p>
+<details><summary>Indice</summary><div>Conditionner sur \(N\).</div></details>
+<details class="cor"><summary>Solution</summary><div>\(E[S\mid N]=3{,}5N\), donc \(E[S]=3{,}5\times3{,}5=12{,}25\).</div></details></div>
+
+<div class="ex" data-s="2" data-t="Ruine avec un avantage">
+<p>Vous gagnez chaque partie avec probabilité 0,6 (pas de \(\pm1\) €). Vous partez avec 2 € et vous arrêtez à 0 ou à 5 €. Probabilité d'atteindre 5 € ?</p>
+<details><summary>Indice</summary><div>\(r=\tfrac qp=\tfrac23\).</div></details>
+<details class="cor"><summary>Solution</summary><div>\(\dfrac{1-(2/3)^2}{1-(2/3)^5}=\dfrac{5/9}{211/243}=\dfrac{135}{211}\approx64\,\%\), contre 40 % dans un jeu équitable.</div></details></div>
+
+<div class="ex" data-s="2" data-t="Sortir d'une bande">
+<p>Une marche simple symétrique part de 0. Temps moyen pour atteindre \(+a\) ou \(-a\) ? Temps moyen pour atteindre \(+1\) (sans borne inférieure) ?</p>
+<details><summary>Indice</summary><div>\(S_n^2-n\) est une martingale.</div></details>
+<details class="cor"><summary>Solution</summary><div>\(E[S_T^2]=a^2=E[T]\), donc \(E[T]=a^2\). Pour atteindre \(+1\) seul : c'est la limite \(N\to\infty\) de la ruine entre \(-N\) et 1, de durée \(N\) : l'espérance est infinie, alors que \(+1\) est atteint presque sûrement.</div></details></div>
+
+<div class="ex" data-s="2" data-t="L'urne qui se renforce">
+<p>Une urne contient une boule rouge et une noire. On tire une boule, on la remet avec une boule de même couleur, et on recommence. Probabilité que la 10<sup>e</sup> boule tirée soit rouge ? Loi du nombre de rouges après \(n\) tirages ?</p>
+<details><summary>Indice</summary><div>La proportion de rouges est une martingale.</div></details>
+<details class="cor"><summary>Solution</summary><div>La proportion \(R_n/(n+2)\) est une martingale, d'espérance \(\tfrac12\), et la probabilité de tirer rouge au rang 10 est l'espérance de la proportion à ce moment : \(\tfrac12\). Plus fort : après \(n\) tirages, le nombre de rouges ajoutées est uniforme sur \(\{0,\dots,n\}\), et la proportion limite est uniforme sur \([0,1]\).</div></details></div>
+
+<div class="ex" data-s="2" data-t="Le motif PFPFP">
+<p>Nombre moyen de lancers d'une pièce équilibrée pour voir PFPFP ?</p>
+<details><summary>Indice</summary><div>Chercher les longueurs \(k\) où préfixe et suffixe coïncident.</div></details>
+<details class="cor"><summary>Solution</summary><div>Préfixes égaux aux suffixes : P (\(k=1\)), PFP (\(k=3\)), PFPFP (\(k=5\)). \(E[T]=2+2^3+2^5=42\), bien plus que les \(2^5=32\) d'un motif sans recouvrement comme PPPPF.</div></details></div>
+
+<div class="ex" data-s="3" data-t="Parier sur la carte rouge">
+<p>Un jeu de 52 cartes (26 rouges, 26 noires) est retourné carte par carte. À tout moment, avant de retourner une carte, vous pouvez dire « stop » : vous gagnez si la carte suivante est rouge. Vous devez dire stop au plus tard avant la dernière carte. Meilleure stratégie ?</p>
+<details><summary>Indice</summary><div>La proportion de rouges restantes est une martingale.</div></details>
+<details class="cor"><summary>Solution</summary><div>Si \(T\) est votre temps d'arrêt, votre probabilité de gain est l'espérance de la proportion de rouges parmi les cartes restantes au temps \(T\). Cette proportion est une martingale bornée partant de \(\tfrac12\) : toute stratégie gagne avec probabilité exactement \(\tfrac12\). Attendre que le jeu « devienne rouge » ne sert à rien.</div></details></div>
+
+<div class="ex" data-s="3" data-t="Atteindre 2 avant −1">
+<p>Une marche aléatoire fait \(+1\) avec probabilité \(\tfrac13\) et \(-1\) avec probabilité \(\tfrac23\). Partant de 0, probabilité d'atteindre \(+2\) avant \(-1\) ? Espérance du temps de sortie ?</p>
+<details><summary>Indice</summary><div>Utiliser \(2^{S_n}\) puis \(S_n+\tfrac n3\).</div></details>
+<details class="cor"><summary>Solution</summary><div>\(r=\tfrac qp=2\), \(M_n=2^{S_n}\) martingale. Avec \(h=P(+2)\) : \(4h+\tfrac12(1-h)=1\), donc \(h=\tfrac17\). Ensuite \(S_n-n(p-q)=S_n+\tfrac n3\) est une martingale : \(E[S_T]+\tfrac{E[T]}3=0\), et \(E[S_T]=2\cdot\tfrac17-\tfrac67=-\tfrac47\), d'où \(E[T]=\tfrac{12}7\).</div></details></div>
+</template>
+
+<template id="c-stochastique" data-part="proc" data-t="Calcul stochastique élémentaire" data-d="Mouvement brownien, formule d'Itô, modèle de Black-Scholes, parité call-put">
+<p>Pour un poste de trader ou de chercheur, on attend les bases : manipuler le mouvement brownien, appliquer la formule d'Itô, et connaître l'intuition du modèle de Black-Scholes. Pas de théorie de la mesure en entretien, mais des calculs propres.</p>
+
+<h2>1. Le mouvement brownien</h2>
+<div class="box def"><b class="k">Mouvement brownien standard</b>Processus \((W_t)\) continu, avec \(W_0=0\), des accroissements indépendants et \(W_t-W_s\sim\mathcal N(0,t-s)\). Conséquences : \(E[W_sW_t]=\min(s,t)\), et \(W\), \(W_t^2-t\), \(e^{\sigma W_t-\sigma^2t/2}\) sont des martingales.</div>
+<div class="box thm"><b class="k">Principe de réflexion</b>Pour \(a\gt0\) : \(P\left(\max_{s\le t}W_s\ge a\right)=2P(W_t\ge a)\).</div>
+
+<h2>2. La formule d'Itô</h2>
+<p>La variation quadratique du brownien n'est pas nulle : \((dW_t)^2=dt\). Le développement de Taylor garde donc un terme d'ordre deux.</p>
+<div class="box thm"><b class="k">Formule d'Itô</b>Si \(dX_t=\mu_t\,dt+\sigma_t\,dW_t\) et \(f\) est de classe \(C^2\) :
+\[df(t,X_t)=\partial_tf\,dt+\partial_xf\,dX_t+\tfrac12\partial_{xx}f\,\sigma_t^2\,dt.\]</div>
+<div class="box met"><b class="k">Exemple : le mouvement brownien géométrique</b>\(dS=\mu S\,dt+\sigma S\,dW\). Avec \(f=\ln S\) : \(d\ln S=\left(\mu-\tfrac{\sigma^2}2\right)dt+\sigma\,dW\), donc \(S_t=S_0\exp\left(\left(\mu-\tfrac{\sigma^2}2\right)t+\sigma W_t\right)\). La moyenne vaut \(S_0e^{\mu t}\), la médiane \(S_0e^{(\mu-\sigma^2/2)t}\), plus basse.</div>
+
+<h2>3. Pricing sans arbitrage</h2>
+<div class="box thm"><b class="k">Parité call-put</b>Pour des options européennes de même strike \(K\) et maturité \(T\) : \(C-P=S_0-Ke^{-rT}\). Elle ne dépend d'aucun modèle.</div>
+<div class="box thm"><b class="k">Black-Scholes</b>\(C=S_0N(d_1)-Ke^{-rT}N(d_2)\), avec \(d_{1,2}=\dfrac{\ln(S_0/K)+(r\pm\sigma^2/2)T}{\sigma\sqrt T}\). Le delta du call est \(N(d_1)\). Approximation à la monnaie : \(C\approx0{,}4\,S_0\sigma\sqrt T\).</div>
+<div class="box met"><b class="k">L'idée du modèle binomial</b>En une période, l'actif vaut \(S_u\) ou \(S_d\). On réplique l'option avec \(\Delta\) actions et du cash ; le prix ne dépend pas de la probabilité réelle de hausse, mais de la probabilité « risque neutre » \(q=\tfrac{S_0e^{rT}-S_d}{S_u-S_d}\).</div>
+
+<h2>Problèmes</h2>
+<div class="ex" data-s="1" data-t="Covariances browniennes">
+<p>Calculer \(E[W_2W_5]\), \(\operatorname{Var}(W_1+W_2)\) et \(E[W_3^2\mid W_1]\).</p>
+<details><summary>Indice</summary><div>\(E[W_sW_t]=\min(s,t)\).</div></details>
+<details class="cor"><summary>Solution</summary><div>\(E[W_2W_5]=2\). \(\operatorname{Var}(W_1+W_2)=1+2+2\cdot1=5\). \(W_3=W_1+(W_3-W_1)\) avec un accroissement indépendant de variance 2 : \(E[W_3^2\mid W_1]=W_1^2+2\).</div></details></div>
+
+<div class="ex" data-s="1" data-t="La parité call-put">
+<p>Une action vaut 100, taux nul. Le call de strike 100 à un an vaut 8. Combien vaut le put de même strike et maturité ? Et si le put cote 10 ?</p>
+<details><summary>Indice</summary><div>\(C-P=S-K\) quand \(r=0\).</div></details>
+<details class="cor"><summary>Solution</summary><div>\(P=C-S+K=8\). Si le put cote 10, il est trop cher : vendre le put, acheter le call, vendre l'action (position nette nulle à maturité) rapporte \(10-8+100-100=2\) sans risque.</div></details></div>
+
+<div class="ex" data-s="2" data-t="Une intégrale d'Itô">
+<p>Calculer \(d(W_t^2)\) et en déduire \(\int_0^tW_s\,dW_s\).</p>
+<details><summary>Indice</summary><div>Itô avec \(f(x)=x^2\).</div></details>
+<details class="cor"><summary>Solution</summary><div>\(d(W_t^2)=2W_t\,dW_t+dt\). Donc \(\int_0^tW_s\,dW_s=\tfrac12(W_t^2-t)\). Le terme \(-\tfrac t2\) est la signature du calcul d'Itô : en calcul ordinaire on aurait \(\tfrac12W_t^2\).</div></details></div>
+
+<div class="ex" data-s="2" data-t="Moyenne et médiane">
+<p>Une action suit un mouvement brownien géométrique de dérive \(\mu=0\) et de volatilité \(\sigma=40\,\%\) par an. Partant de 100, quelle est sa valeur moyenne dans 10 ans ? Sa valeur médiane ?</p>
+<details><summary>Indice</summary><div>\(E[e^{\sigma W_t}]=e^{\sigma^2t/2}\).</div></details>
+<details class="cor"><summary>Solution</summary><div>Moyenne \(100\,e^{0}=100\). Médiane \(100\,e^{-\sigma^2t/2}=100e^{-0{,}8}\approx45\). La plupart des trajectoires finissent bien en dessous de 100, compensées par quelques trajectoires très hautes.</div></details></div>
+
+<div class="ex" data-s="2" data-t="Le call en un coup d'œil">
+<p>Action à 100, volatilité 20 %, taux nul. Valeur approximative du call à la monnaie à un an ? À trois mois ?</p>
+<details><summary>Indice</summary><div>\(C\approx0{,}4\,S\sigma\sqrt T\), car \(\tfrac1{\sqrt{2\pi}}\approx0{,}4\).</div></details>
+<details class="cor"><summary>Solution</summary><div>Un an : \(0{,}4\times100\times0{,}2=8\). Trois mois : \(\sqrt T=\tfrac12\), donc environ 4. Le prix à la monnaie croît comme \(\sqrt T\).</div></details></div>
+
+<div class="ex" data-s="2" data-t="Arbre à une période">
+<p>Action à 100, qui vaudra 120 ou 80 dans un an ; taux nul. Prix du call de strike 100 ? Combien d'actions faut-il pour le couvrir ?</p>
+<details><summary>Indice</summary><div>Probabilité risque neutre \(q\) telle que \(120q+80(1-q)=100\).</div></details>
+<details class="cor"><summary>Solution</summary><div>\(q=\tfrac12\), prix \(\tfrac12\cdot20=10\). Delta \(\tfrac{20-0}{120-80}=\tfrac12\) action : un portefeuille de \(\tfrac12\) action et \(-40\) de cash vaut \(10\) aujourd'hui et réplique le call dans les deux états.</div></details></div>
+
+<div class="ex" data-s="2" data-t="Deux instants positifs">
+<p>Calculer \(P(W_1\gt0,W_2\gt0)\).</p>
+<details><summary>Indice</summary><div>Corrélation de \(W_1\) et \(W_2\) : \(\tfrac1{\sqrt2}\).</div></details>
+<details class="cor"><summary>Solution</summary><div>\(\rho=\tfrac{\min(1,2)}{\sqrt{1\cdot2}}=\tfrac1{\sqrt2}\), \(\arcsin\rho=\tfrac\pi4\). \(P=\tfrac14+\tfrac18=\tfrac38\).</div></details></div>
+
+<div class="ex" data-s="3" data-t="Toucher une barrière">
+<p>Probabilité que le mouvement brownien dépasse le niveau 1 avant l'instant 1 ? Et qu'un brownien de dérive \(\mu\gt0\) atteigne un jour \(-a\) ?</p>
+<details><summary>Indice</summary><div>Réflexion pour la première question ; pour la seconde, chercher \(\lambda\) tel que \(e^{\lambda X_t}\) soit une martingale, avec \(X_t=\mu t+W_t\).</div></details>
+<details class="cor"><summary>Solution</summary><div>\(P=2P(W_1\ge1)=2(1-N(1))\approx0{,}317\). Pour la dérive : \(e^{\lambda X_t}\) est une martingale si \(\lambda\mu+\tfrac{\lambda^2}2=0\), soit \(\lambda=-2\mu\). L'arrêt à \(-a\) ou \(b\), puis \(b\to\infty\), donne \(P(\text{atteindre }-a)=e^{-2\mu a}\).</div></details></div>
+
+<div class="ex" data-s="3" data-t="L'option digitale">
+<p>Une option paie 1 € si \(S_T\gt K\), rien sinon. Donner son prix dans le modèle de Black-Scholes, et l'interpréter comme une dérivée du call.</p>
+<details><summary>Indice</summary><div>Sous la probabilité risque neutre, \(P(S_T\gt K)=N(d_2)\).</div></details>
+<details class="cor"><summary>Solution</summary><div>Prix \(e^{-rT}N(d_2)\). Comme \(\max(S-K,0)\) a pour dérivée en \(K\) la fonction \(-\mathbf 1_{S\gt K}\), la digitale vaut \(-\partial_KC\) : on la réplique approximativement par un call spread \(\tfrac1h\big(C(K)-C(K+h)\big)\).</div></details></div>
+</template>
+
+<template id="c-combinatoire" data-part="comb" data-t="Combinatoire" data-d="Principes de comptage, étoiles et barres, inclusion-exclusion, dérangements, Catalan">
+<p>Beaucoup de probabilités d'entretien sont des quotients de deux dénombrements. Le savoir-faire attendu : reconnaître vite le bon modèle (ordonné ou non, avec ou sans répétition) et utiliser une bijection plutôt qu'un calcul.</p>
+
+<h2>1. Les quatre modèles</h2>
+<div class="box thm"><b class="k">Choisir \(k\) objets parmi \(n\)</b><ul>
+<li>Ordonné, sans répétition : \(\dfrac{n!}{(n-k)!}\).</li>
+<li>Non ordonné, sans répétition : \(\dbinom nk\).</li>
+<li>Ordonné, avec répétition : \(n^k\).</li>
+<li>Non ordonné, avec répétition (étoiles et barres) : \(\dbinom{n+k-1}{k}\). C'est aussi le nombre de solutions de \(x_1+\dots+x_n=k\) en entiers positifs ou nuls.</li></ul></div>
+
+<h2>2. Inclusion-exclusion et dérangements</h2>
+<div class="box thm"><b class="k">Crible</b>\(\left|\bigcup A_i\right|=\sum|A_i|-\sum_{i\lt j}|A_i\cap A_j|+\dots\). Le nombre de permutations sans point fixe de \(n\) éléments est \(D_n=n!\sum_{k=0}^n\frac{(-1)^k}{k!}\approx\frac{n!}e\) ; \(D_n=(n-1)(D_{n-1}+D_{n-2})\), avec \(D_1=0,D_2=1,D_3=2,D_4=9,D_5=44\).</div>
+
+<h2>3. Chemins et nombres de Catalan</h2>
+<div class="box thm"><b class="k">Catalan</b>Le nombre de chemins de \((0,0)\) à \((n,n)\) par pas droite/haut qui ne passent jamais au-dessus de la diagonale est \(C_n=\dfrac1{n+1}\dbinom{2n}n\) : 1, 1, 2, 5, 14, 42, 132. Même nombre pour les parenthésages corrects, les arbres binaires à \(n\) nœuds, les triangulations d'un polygone à \(n+2\) côtés.</div>
+<div class="box met"><b class="k">Le principe de réflexion</b>Les chemins « mauvais » qui touchent la droite \(y=x+1\) sont en bijection, en réfléchissant la partie après le premier contact, avec les chemins vers \((n-1,n+1)\). Donc \(C_n=\binom{2n}n-\binom{2n}{n+1}\).</div>
+
+<h2>4. Approximations utiles</h2>
+<div class="box met"><b class="k">Anniversaires et collisions</b>La probabilité d'aucune collision parmi \(k\) tirages dans \(N\) cases est \(\approx e^{-k^2/(2N)}\). La moitié est atteinte pour \(k\approx1{,}18\sqrt N\) : 23 personnes pour 365 jours.</div>
+
+<h2>Problèmes</h2>
+<div class="ex" data-s="1" data-t="Répartir des billes">
+<p>De combien de façons peut-on répartir 10 billes identiques dans 3 boîtes ? Si chaque boîte doit contenir au moins une bille ?</p>
+<details><summary>Indice</summary><div>Étoiles et barres : 10 étoiles, 2 barres.</div></details>
+<details class="cor"><summary>Solution</summary><div>\(\binom{12}2=66\). Avec au moins une bille par boîte, on en place d'abord une dans chaque : \(\binom{9}{2}=36\).</div></details></div>
+
+<div class="ex" data-s="1" data-t="Les zéros de 100!">
+<p>Par combien de zéros se termine \(100!\) ?</p>
+<details><summary>Indice</summary><div>Compter les facteurs 5.</div></details>
+<details class="cor"><summary>Solution</summary><div>\(\lfloor100/5\rfloor+\lfloor100/25\rfloor=20+4=24\).</div></details></div>
+
+<div class="ex" data-s="1" data-t="Paver avec des dominos">
+<p>De combien de façons peut-on paver un rectangle \(2\times10\) avec des dominos \(2\times1\) ?</p>
+<details><summary>Indice</summary><div>La colonne de gauche est couverte soit par un domino vertical, soit par deux horizontaux.</div></details>
+<details class="cor"><summary>Solution</summary><div>\(T_n=T_{n-1}+T_{n-2}\), \(T_1=1,T_2=2\) : suite de Fibonacci, \(T_{10}=89\).</div></details></div>
+
+<div class="ex" data-s="2" data-t="Lettres mal adressées">
+<p>Cinq lettres sont mises au hasard dans cinq enveloppes adressées. Probabilité qu'aucune ne soit dans la bonne enveloppe ? Limite quand le nombre de lettres tend vers l'infini ?</p>
+<details><summary>Indice</summary><div>Dérangements.</div></details>
+<details class="cor"><summary>Solution</summary><div>\(\tfrac{D_5}{5!}=\tfrac{44}{120}\approx0{,}367\). La limite est \(\tfrac1e\approx0{,}368\), atteinte très vite.</div></details></div>
+
+<div class="ex" data-s="2" data-t="Le paradoxe des anniversaires">
+<p>Dans un groupe de 40 personnes, estimer de tête la probabilité que deux aient le même anniversaire.</p>
+<details><summary>Indice</summary><div>\(P(\text{aucune collision})\approx e^{-k(k-1)/(2N)}\).</div></details>
+<details class="cor"><summary>Solution</summary><div>\(\tfrac{40\times39}{730}\approx2{,}14\), \(e^{-2{,}14}\approx0{,}12\). Il y a environ 88 % de chances (valeur exacte 89 %).</div></details></div>
+
+<div class="ex" data-s="2" data-t="Un full au poker">
+<p>Probabilité d'avoir un full (trois cartes d'une valeur, deux d'une autre) dans une main de 5 cartes ?</p>
+<details><summary>Indice</summary><div>Choisir la valeur du brelan, ses couleurs, puis la valeur de la paire et ses couleurs.</div></details>
+<details class="cor"><summary>Solution</summary><div>\(\dfrac{13\binom43\cdot12\binom42}{\binom{52}5}=\dfrac{3744}{2\,598\,960}\approx0{,}144\,\%\), soit environ une main sur 700.</div></details></div>
+
+<div class="ex" data-s="2" data-t="Rester sous la diagonale">
+<p>Une élection oppose A et B, qui reçoivent chacun 5 voix, dépouillées dans un ordre aléatoire. Probabilité que A ne soit jamais strictement derrière B pendant le dépouillement ?</p>
+<details><summary>Indice</summary><div>Chemins de Catalan parmi les \(\binom{10}5\) ordres.</div></details>
+<details class="cor"><summary>Solution</summary><div>\(\dfrac{C_5}{\binom{10}5}=\dfrac{42}{252}=\dfrac16\). En général \(\tfrac1{n+1}\).</div></details></div>
+
+<div class="ex" data-s="3" data-t="Premiers entre eux">
+<p>On choisit deux entiers « au hasard » (uniformément dans \(\{1,\dots,N\}\), \(N\to\infty\)). Probabilité qu'ils soient premiers entre eux ?</p>
+<details><summary>Indice</summary><div>Pour chaque premier \(p\), les deux sont divisibles par \(p\) avec probabilité \(\tfrac1{p^2}\).</div></details>
+<details class="cor"><summary>Solution</summary><div>Heuristiquement (et rigoureusement par inclusion-exclusion avec la fonction de Möbius) : \(\prod_p\left(1-\tfrac1{p^2}\right)=\tfrac1{\zeta(2)}=\tfrac6{\pi^2}\approx61\,\%\).</div></details></div>
+
+<div class="ex" data-s="3" data-t="Paires de chaussettes">
+<p>Un tiroir contient 10 paires de chaussettes distinctes. On en tire 4 au hasard. Probabilité d'obtenir au moins une paire complète ?</p>
+<details><summary>Indice</summary><div>Complémentaire : 4 chaussettes de paires toutes différentes.</div></details>
+<details class="cor"><summary>Solution</summary><div>Choisir 4 paires puis une chaussette dans chacune : \(\binom{10}4\cdot2^4=3360\) issues sans paire, sur \(\binom{20}4=4845\). Probabilité d'au moins une paire : \(1-\tfrac{3360}{4845}=\tfrac{1485}{4845}=\tfrac{99}{323}\approx30{,}7\,\%\).</div></details></div>
+</template>
+
+<template id="c-cassetetes" data-part="comb" data-t="Casse-têtes logiques" data-d="Pesées, induction à rebours, stratégies de groupe, invariants, idées astucieuses">
+<p>Les casse-têtes (« brain teasers ») testent la capacité à trouver l'idée simple derrière un énoncé déroutant. Ils sont moins fréquents qu'avant chez les grandes sociétés, mais restent un classique des premiers tours. Le recruteur regarde surtout comment vous cherchez.</p>
+
+<h2>1. Les familles de casse-têtes</h2>
+<div class="box met"><b class="k">Reconnaître le type</b><ul>
+<li><b>Information</b> (pesées, devinettes) : chaque mesure a \(k\) issues, donc \(m\) mesures distinguent au plus \(k^m\) cas.</li>
+<li><b>Induction à rebours</b> (pirates, jeux, yeux bleus) : résoudre pour 1, 2, 3 joueurs puis généraliser.</li>
+<li><b>Stratégie collective</b> (chapeaux, prisonniers) : chercher un code commun, souvent une parité ou une permutation.</li>
+<li><b>Changement de point de vue</b> (fourmis, trains) : une symétrie ou une bijection rend le problème trivial.</li>
+<li><b>Optimisation discrète</b> (œufs, pont) : borne inférieure puis construction qui l'atteint.</li></ul></div>
+
+<h2>2. Comment chercher</h2>
+<div class="box met"><b class="k">Démarche</b>Réduire la taille (2 pirates, 3 étages, 1 prisonnier), dire à voix haute ce qu'on observe, et chercher une <b>borne</b> : une fois que l'on sait qu'on ne peut pas faire mieux que \(k\), on cherche une construction en \(k\).</div>
+
+<h2>Problèmes</h2>
+<div class="ex" data-s="1" data-t="Les aiguilles de l'horloge">
+<p>Quel est l'angle entre les aiguilles d'une horloge à 3 h 15 ? Combien de fois par jour les aiguilles se superposent-elles ?</p>
+<details><summary>Indice</summary><div>L'aiguille des heures avance de \(0{,}5^\circ\) par minute.</div></details>
+<details class="cor"><summary>Solution</summary><div>Heures : \(90+7{,}5=97{,}5^\circ\) ; minutes : \(90^\circ\). Angle \(7{,}5^\circ\). L'aiguille des minutes fait 24 tours par jour, celle des heures 2 : elles se rejoignent \(24-2=22\) fois.</div></details></div>
+
+<div class="ex" data-s="1" data-t="Deux mèches">
+<p>Deux mèches brûlent chacune en exactement une heure, mais de façon irrégulière. Comment mesurer 45 minutes ?</p>
+<details><summary>Indice</summary><div>Allumer une mèche par les deux bouts.</div></details>
+<details class="cor"><summary>Solution</summary><div>Allumer la mèche A par les deux bouts et la mèche B par un bout. A se consume en 30 minutes ; à cet instant, allumer l'autre bout de B, qui finit en 15 minutes de plus.</div></details></div>
+
+<div class="ex" data-s="1" data-t="Le pont de nuit">
+<p>Quatre personnes doivent traverser un pont de nuit avec une seule lampe ; au plus deux à la fois, au rythme du plus lent. Elles mettent 1, 2, 5 et 10 minutes. Temps minimal ?</p>
+<details><summary>Indice</summary><div>Faire traverser ensemble les deux plus lents.</div></details>
+<details class="cor"><summary>Solution</summary><div>1 et 2 traversent (2), 1 revient (1), 5 et 10 traversent (10), 2 revient (2), 1 et 2 traversent (2) : 17 minutes. Faire accompagner chacun par 1 donne 19.</div></details></div>
+
+<div class="ex" data-s="2" data-t="La bille plus lourde">
+<p>Parmi 9 billes identiques d'apparence, une est plus lourde. Combien de pesées sur une balance à deux plateaux faut-il pour la trouver ? Et parmi 12 billes dont une est différente (plus lourde <em>ou</em> plus légère, on ne sait pas) ?</p>
+<details><summary>Indice</summary><div>Une pesée a 3 issues.</div></details>
+<details class="cor"><summary>Solution</summary><div>9 billes : 2 pesées (3 contre 3 désigne un groupe de 3, puis 1 contre 1). Borne : \(3^2=9\). Pour 12 billes, il y a 24 cas et \(3^3=27\ge24\) : 3 pesées suffisent, avec une première pesée 4 contre 4 et une deuxième qui permute des billes entre plateaux pour distinguer « lourde » et « légère ». Le recruteur attend souvent la borne d'information plus que le détail.</div></details></div>
+
+<div class="ex" data-s="2" data-t="Les fourmis sur la règle">
+<p>100 fourmis sont posées sur une règle d'un mètre, chacune tournée à gauche ou à droite, et avancent à 1 cm/s. Quand deux fourmis se rencontrent, elles font demi-tour. Une fourmi qui atteint un bout tombe. Temps maximal avant que toutes soient tombées ?</p>
+<details><summary>Indice</summary><div>Deux fourmis qui rebondissent, c'est comme deux fourmis qui se croisent.</div></details>
+<details class="cor"><summary>Solution</summary><div>En échangeant les étiquettes à chaque collision, le mouvement est celui de fourmis fantômes qui se traversent. Chacune tombe en au plus 100 s, et ce maximum est atteint si une fourmi part d'un bout vers l'autre. Réponse : 100 secondes.</div></details></div>
+
+<div class="ex" data-s="2" data-t="Le partage des pirates">
+<p>Cinq pirates hiérarchisés partagent 100 pièces. Le plus gradé propose un partage ; si au moins la moitié des pirates (lui compris) votent pour, il est adopté, sinon il est jeté par-dessus bord et le suivant propose. Chaque pirate veut d'abord survivre, puis maximiser son gain, puis voir les autres tomber à l'eau. Que propose le premier ?</p>
+<details><summary>Indice</summary><div>Partir de deux pirates.</div></details>
+<details class="cor"><summary>Solution</summary><div>Notons les pirates 1 (le plus gradé) à 5. Avec 4 et 5 seuls, 4 prend tout (sa voix fait la moitié). Avec 3, 4, 5 : 3 donne 1 pièce à 5, qui sinon n'aurait rien : \((99,0,1)\). Avec 2 à 5 : 2 achète la voix de 4 avec 1 pièce : \((99,0,1,0)\). Avec les cinq : 1 achète 3 et 5 avec une pièce chacun : \((98,0,1,0,1)\).</div></details></div>
+
+<div class="ex" data-s="2" data-t="Chapeaux en file">
+<p>100 prisonniers sont en file indienne, chacun avec un chapeau noir ou blanc. Chacun voit les chapeaux devant lui. En partant du dernier, chacun annonce une couleur, entendue de tous. Combien peuvent-ils sauver à coup sûr avec une stratégie convenue à l'avance ?</p>
+<details><summary>Indice</summary><div>Le premier à parler peut transmettre un bit.</div></details>
+<details class="cor"><summary>Solution</summary><div>Le dernier annonce « noir » si le nombre de chapeaux noirs qu'il voit est pair. Chacun des suivants connaît alors cette parité, entend les réponses (toutes justes) des précédents et voit ceux de devant : il en déduit sa couleur. 99 sont sauvés à coup sûr, le premier avec probabilité \(\tfrac12\).</div></details></div>
+
+<div class="ex" data-s="2" data-t="Deux œufs, cent étages">
+<p>Avec deux œufs identiques, on veut trouver le plus haut étage (sur 100) d'où un œuf lâché ne casse pas. Nombre minimal de lancers dans le pire cas ?</p>
+<details><summary>Indice</summary><div>Avec \(k\) lancers au total, le premier œuf doit être lâché de l'étage \(k\), puis \(k+(k-1)\)…</div></details>
+<details class="cor"><summary>Solution</summary><div>Avec \(k\) lancers, on couvre au plus \(k+(k-1)+\dots+1=\tfrac{k(k+1)}2\) étages. Il faut \(\tfrac{k(k+1)}2\ge100\), soit \(k=14\) : lâcher le premier œuf aux étages 14, 27, 39, 50… et finir étage par étage avec le second.</div></details></div>
+
+<div class="ex" data-s="3" data-t="Cent prisonniers et cent boîtes">
+<p>100 prisonniers numérotés ; 100 boîtes contiennent leurs numéros dans un ordre aléatoire. Chacun, seul, ouvre 50 boîtes. Tous sont libérés si chacun trouve son numéro. Sans communication pendant l'épreuve, quelle stratégie donne plus de 30 % de réussite ?</p>
+<details><summary>Indice</summary><div>Ouvrir d'abord la boîte de son propre numéro, puis la boîte du numéro trouvé.</div></details>
+<details class="cor"><summary>Solution</summary><div>Chaque prisonnier suit le cycle de la permutation qui contient son numéro. Tous réussissent si et seulement si la permutation n'a aucun cycle de longueur \(\gt50\). Un cycle de longueur \(k\gt50\) est unique s'il existe, et la probabilité d'en avoir un vaut \(\tfrac1k\). Réussite : \(1-\sum_{k=51}^{100}\tfrac1k\approx1-\ln2\approx31\,\%\), contre \(2^{-100}\) au hasard.</div></details></div>
+
+<div class="ex" data-s="3" data-t="L'île aux yeux bleus">
+<p>Sur une île, 100 habitants ont les yeux bleus ; personne ne connaît sa propre couleur, tous sont logiciens parfaits, et quiconque apprend qu'il a les yeux bleus quitte l'île le soir même. Un visiteur annonce publiquement : « au moins l'un d'entre vous a les yeux bleus ». Que se passe-t-il ?</p>
+<details><summary>Indice</summary><div>Récurrence sur le nombre \(n\) d'habitants aux yeux bleus.</div></details>
+<details class="cor"><summary>Solution</summary><div>Si \(n=1\), l'unique concerné ne voit personne aux yeux bleus et part le premier soir. Si \(n=2\), chacun voit l'autre ; voyant qu'il n'est pas parti le premier soir, il comprend qu'il y en a deux et part le deuxième soir. Par récurrence, les 100 partent ensemble le 100<sup>e</sup> soir. L'annonce apporte une information : elle la rend <em>connaissance commune</em>, alors que chacun savait déjà le fait.</div></details></div>
+</template>
+
+<template id="c-calcul-mental" data-part="vite" data-t="Calcul mental et estimation" data-d="Astuces de calcul, fractions, approximations, estimations de Fermi">
+<p>Les tests de calcul mental (souvent 80 questions en 8 minutes) éliminent beaucoup de candidats. Ils ne demandent pas de talent particulier : un répertoire d'astuces et 15 minutes d'entraînement par jour suffisent. Les estimations « de Fermi » complètent le format à l'oral.</p>
+
+<h2>1. Multiplier vite</h2>
+<div class="box met"><b class="k">Les astuces à automatiser</b><ul>
+<li><b>Produit symétrique</b> : \((a-b)(a+b)=a^2-b^2\), donc \(47\times53=2500-9\).</li>
+<li><b>Carrés près d'un rond</b> : \((100-k)^2=10^4-200k+k^2\), donc \(97^2=9409\). Pour un nombre finissant par 5 : \((10a+5)^2=100a(a+1)+25\), donc \(65^2=4225\).</li>
+<li><b>Multiplier par 25, 50, 125</b> : diviser par 4, 2, 8 puis multiplier par 100, 100, 1000.</li>
+<li><b>Décomposer</b> : \(17\times24=17\times25-17=408\).</li>
+<li><b>Par 11</b> : \(72\times11=7\,(7+2)\,2=792\).</li></ul></div>
+
+<h2>2. Fractions et pourcentages</h2>
+<div class="box thm"><b class="k">À connaître par cœur</b>\(\tfrac17=0{,}142857\), \(\tfrac18=0{,}125\), \(\tfrac19=0{,}111\), \(\tfrac1{11}=0{,}0909\), \(\tfrac1{12}=0{,}0833\), \(\tfrac1{16}=0{,}0625\). Les multiples de \(\tfrac17\) gardent les chiffres 142857 en rotation : \(\tfrac37=0{,}428571\).</div>
+<div class="box met"><b class="k">Pourcentages</b>Une hausse de \(a\,\%\) puis une baisse de \(a\,\%\) donnent une baisse de \(\tfrac{a^2}{100}\,\%\). \(x\,\%\) de \(y\) égale \(y\,\%\) de \(x\).</div>
+
+<h2>3. Approximations</h2>
+<div class="box thm"><b class="k">Constantes et développements</b>\(\ln2\approx0{,}693\), \(\ln3\approx1{,}099\), \(\ln10\approx2{,}303\), \(e\approx2{,}718\), \(\sqrt2\approx1{,}414\), \(\sqrt3\approx1{,}732\), \(\pi\approx3{,}1416\). Pour \(x\) petit : \((1+x)^n\approx e^{nx}\), \(\sqrt{a^2+h}\approx a+\tfrac h{2a}\).</div>
+<div class="box met"><b class="k">Règle de 72</b>Un placement à \(r\,\%\) par an double en \(\approx\tfrac{72}r\) ans (la vraie constante est \(100\ln2\approx69{,}3\), mais 72 est plus juste vers 8 % et a beaucoup de diviseurs).</div>
+
+<h2>4. Estimations de Fermi</h2>
+<div class="box met"><b class="k">Méthode</b>Décomposer la quantité en facteurs que l'on sait estimer, annoncer chaque hypothèse, arrondir à une puissance de 10 ou à un chiffre significatif, et donner un intervalle. Une estimation à un facteur 2 près est excellente.</div>
+
+<h2>Problèmes</h2>
+<div class="ex" data-s="1" data-t="Échauffement">
+<p>Calculer de tête : \(47\times53\), \(98^2\), \(65^2\), \(25\times48\), \(\tfrac7{16}\) en écriture décimale.</p>
+<details><summary>Indice</summary><div>Produit symétrique, carré près de 100, nombre en 5, diviser par 4.</div></details>
+<details class="cor"><summary>Solution</summary><div>\(2491\), \(9604\), \(4225\), \(1200\), \(0{,}4375\).</div></details></div>
+
+<div class="ex" data-s="1" data-t="Hausse et baisse">
+<p>Une action baisse de 20 %, puis monte de 20 %. Variation totale ? De combien doit-elle monter après une baisse de 20 % pour revenir à son niveau ?</p>
+<details><summary>Indice</summary><div>\(0{,}8\times1{,}2\).</div></details>
+<details class="cor"><summary>Solution</summary><div>\(0{,}96\) : baisse de 4 %. Pour revenir : \(\tfrac1{0{,}8}=1{,}25\), soit une hausse de 25 %.</div></details></div>
+
+<div class="ex" data-s="1" data-t="Les septièmes">
+<p>Écrire \(\tfrac57\) et \(\tfrac3{14}\) en décimal.</p>
+<details><summary>Indice</summary><div>Rotation de 142857.</div></details>
+<details class="cor"><summary>Solution</summary><div>\(\tfrac57=0{,}714285\ldots\) ; \(\tfrac3{14}=\tfrac12\cdot\tfrac37=\tfrac12\times0{,}428571=0{,}2142857\ldots\)</div></details></div>
+
+<div class="ex" data-s="2" data-t="Doubler sa mise">
+<p>À 6 % par an, combien de temps pour doubler un capital ? Pour le multiplier par 10 ?</p>
+<details><summary>Indice</summary><div>Règle de 72 ; et \(\ln10\approx2{,}3\).</div></details>
+<details class="cor"><summary>Solution</summary><div>Doubler : \(\tfrac{72}6=12\) ans (exact : 11,9). Décupler : \(\tfrac{\ln10}{\ln1{,}06}\approx\tfrac{2{,}303}{0{,}058}\approx39{,}5\) ans, ou « un peu plus de trois doublements ».</div></details></div>
+
+<div class="ex" data-s="2" data-t="Racines et puissances">
+<p>Estimer \(\sqrt{50}\) et \(1{,}01^{100}\) à trois chiffres.</p>
+<details><summary>Indice</summary><div>\(\sqrt{49+1}\) ; \(\ln(1{,}01)\approx0{,}01-0{,}00005\).</div></details>
+<details class="cor"><summary>Solution</summary><div>\(\sqrt{50}\approx7+\tfrac1{14}\approx7{,}071\). \(1{,}01^{100}=e^{100\ln1{,}01}\approx e^{0{,}995}\approx2{,}705\) (exact 2,7048).</div></details></div>
+
+<div class="ex" data-s="2" data-t="Stations-service">
+<p>Estimer le nombre de stations-service en France.</p>
+<details><summary>Indice</summary><div>Nombre de voitures, fréquence des pleins, pleins servis par station et par jour.</div></details>
+<details class="cor"><summary>Solution</summary><div>Environ 40 millions de voitures, un plein tous les 10 jours : 4 millions de pleins par jour. Une station sert un plein toutes les 3 minutes sur 12 heures, soit environ 250 pleins par jour, mais avec plusieurs pompes souvent inoccupées : disons 300 à 400. On obtient \(\tfrac{4\cdot10^6}{350}\approx11\,000\) stations, ce qui est le bon ordre de grandeur.</div></details></div>
+
+<div class="ex" data-s="2" data-t="Produits plus délicats">
+<p>Calculer de tête \(37\times43\), \(19\times21\times23\) et \(1{,}05^2\times1{,}05^2\) à \(10^{-3}\) près.</p>
+<details><summary>Indice</summary><div>Autour de 40, de 21, et \(1{,}05^4=1{,}1025^2\).</div></details>
+<details class="cor"><summary>Solution</summary><div>\(37\times43=1600-9=1591\). \(19\times23=437\), puis \(437\times21=9177\). \(1{,}1025^2=1{,}2155\ldots\) (\(1{,}1^2=1{,}21\), plus \(2\times1{,}1\times0{,}0025=0{,}0055\)) : \(1{,}216\).</div></details></div>
+
+<div class="ex" data-s="3" data-t="Balles de golf dans un bus">
+<p>Combien de balles de golf tiennent dans un autobus ? Donner un intervalle.</p>
+<details><summary>Indice</summary><div>Volume du bus, volume d'une balle, compacité d'un empilement aléatoire (environ 0,64).</div></details>
+<details class="cor"><summary>Solution</summary><div>Bus : \(12\times2{,}5\times2{,}5\approx75\ \mathrm{m^3}\), dont peut-être 60 utiles une fois retirés sièges et moteur. Une balle a un rayon de 2,1 cm, donc un volume d'environ \(40\ \mathrm{cm^3}\). Avec une compacité de 0,64 : \(\tfrac{60\cdot10^6\times0{,}64}{40}\approx10^6\). Réponse : entre 500 000 et 1,5 million.</div></details></div>
+</template>
+
+<template id="c-jeux" data-part="marche" data-t="Théorie des jeux et paris" data-d="Juste prix, induction à rebours, équilibres mixtes, critère de Kelly, malédiction du vainqueur">
+<p>Les sociétés de trading posent beaucoup de jeux : « combien paieriez-vous pour jouer ? », « voulez-vous parier ? », « quelle est votre stratégie ? ». La réponse attendue combine une espérance, une stratégie optimale et souvent une réflexion sur le risque.</p>
+
+<h2>1. Juste prix et espérance</h2>
+<div class="box met"><b class="k">La question « combien paieriez-vous ? »</b>Le juste prix d'un jeu, pour un agent neutre au risque, est l'espérance du gain sous la stratégie optimale. Toujours : (1) trouver la stratégie, (2) calculer l'espérance, (3) discuter le risque (variance, perte maximale, taille de la mise).</div>
+
+<h2>2. Jeux séquentiels et induction à rebours</h2>
+<div class="box met"><b class="k">Positions gagnantes</b>Dans un jeu fini à deux joueurs sans hasard, une position est gagnante si un coup mène à une position perdante, perdante si tous les coups mènent à des positions gagnantes. On calcule de la fin vers le début, et on cherche une régularité (souvent une congruence).</div>
+
+<h2>3. Jeux simultanés et équilibres mixtes</h2>
+<div class="box thm"><b class="k">Principe d'indifférence</b>Dans un jeu à somme nulle sans équilibre pur, chaque joueur randomise de sorte que l'adversaire soit indifférent entre ses options. Pour une matrice \(2\times2\) de gains \(\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}\) du joueur ligne, celui-ci joue la première ligne avec probabilité \(p=\dfrac{d-c}{a-b-c+d}\).</div>
+
+<h2>4. Combien miser : le critère de Kelly</h2>
+<div class="box thm"><b class="k">Critère de Kelly</b>Pour un pari gagné avec probabilité \(p\), qui rapporte \(b\) fois la mise en cas de gain et coûte la mise sinon, la fraction de capital qui maximise la croissance \(E[\ln(\text{richesse})]\) est
+\[f^\ast=\frac{bp-(1-p)}{b}=p-\frac{1-p}{b}.\]Miser plus que \(2f^\ast\) donne une croissance négative, même avec un avantage. En pratique, on mise souvent \(\tfrac12f^\ast\).</div>
+
+<h2>Problèmes</h2>
+<div class="ex" data-s="1" data-t="Le carré du dé">
+<p>On lance un dé et vous recevez le carré du résultat. Combien paieriez-vous pour jouer ? Comparer au carré du juste prix du jeu « valeur du dé ».</p>
+<details><summary>Indice</summary><div>\(E[X^2]\ge(E[X])^2\).</div></details>
+<details class="cor"><summary>Solution</summary><div>\(E[X^2]=\tfrac{91}6\approx15{,}17\), alors que \(3{,}5^2=12{,}25\). La différence est la variance \(\tfrac{35}{12}\approx2{,}92\) : c'est l'inégalité de Jensen, qui explique la valeur positive de la convexité (options).</div></details></div>
+
+<div class="ex" data-s="1" data-t="Atteindre 100">
+<p>Deux joueurs ajoutent tour à tour un entier entre 1 et 10 à un total qui part de 0. Celui qui atteint exactement 100 gagne. Faut-il commencer, et comment jouer ?</p>
+<details><summary>Indice</summary><div>Si vous dites 89, vous gagnez.</div></details>
+<details class="cor"><summary>Solution</summary><div>Les positions à atteindre sont \(100,89,78,\dots,12,1\), c'est-à-dire les totaux congrus à 1 modulo 11. Il faut commencer et dire 1, puis compléter chaque coup adverse à 11.</div></details></div>
+
+<div class="ex" data-s="2" data-t="Relancer pour 1 €">
+<p>On lance un dé ; vous recevez sa valeur en euros. Vous pouvez payer 1 € pour relancer, autant de fois que vous voulez (le dernier lancer compte). Stratégie et valeur du jeu ?</p>
+<details><summary>Indice</summary><div>Si \(V\) est la valeur du jeu, relancer vaut \(V-1\). Chercher un seuil.</div></details>
+<details class="cor"><summary>Solution</summary><div>Avec le seuil « garder si \(\ge k\) », \(V=\tfrac{\sum_{j\ge k}j}6+\tfrac{k-1}6(V-1)\). Pour \(k=4\) : \(V=\tfrac{15}6+\tfrac12(V-1)\), \(V=4\). Pour \(k=3\) : \(V=3+\tfrac13(V-1)\), \(V=4\) aussi. Pour \(k=5\) : \(V=\tfrac{11}6+\tfrac46(V-1)\), \(V=3{,}5\). Valeur \(4\) €, en relançant sur 1 et 2 (relancer aussi sur 3 est indifférent, puisque \(V-1=3\)).</div></details></div>
+
+<div class="ex" data-s="2" data-t="Le pari de Kelly">
+<p>On vous propose autant de fois que vous voulez un pari à cote 1 contre 1, gagné avec probabilité 60 %. Quelle fraction de votre capital miser à chaque fois ? Taux de croissance correspondant ?</p>
+<details><summary>Indice</summary><div>\(f^\ast=p-\tfrac{1-p}b\) avec \(b=1\).</div></details>
+<details class="cor"><summary>Solution</summary><div>\(f^\ast=0{,}6-0{,}4=0{,}2\). Croissance par pari : \(0{,}6\ln1{,}2+0{,}4\ln0{,}8\approx0{,}109-0{,}089=0{,}020\), soit environ 2 % par pari. En misant tout à chaque fois, la ruine est quasi certaine malgré une espérance positive.</div></details></div>
+
+<div class="ex" data-s="2" data-t="Pile ou face asymétrique">
+<p>A et B choisissent simultanément Pile ou Face. Deux piles : B paie 3 € à A. Deux faces : B paie 1 € à A. Choix différents : A paie 2 € à B. Le jeu est-il favorable à A ? Stratégies optimales ?</p>
+<details><summary>Indice</summary><div>Rendre l'adversaire indifférent.</div></details>
+<details class="cor"><summary>Solution</summary><div>Si A joue Pile avec probabilité \(p\), le gain de A vaut \(5p-2\) si B joue Pile, \(1-3p\) si B joue Face. Indifférence : \(p=\tfrac38\), valeur \(-\tfrac18\). Par symétrie, B joue aussi Pile avec probabilité \(\tfrac38\). Le jeu est défavorable à A, de 12,5 centimes par partie, malgré des gains « 3 + 1 contre 2 + 2 » apparemment équilibrés.</div></details></div>
+
+<div class="ex" data-s="2" data-t="Le paradoxe de Saint-Pétersbourg">
+<p>On lance une pièce jusqu'au premier pile ; si cela prend \(n\) lancers, vous recevez \(2^n\) €. Espérance du gain ? Et si la banque ne peut pas payer plus d'un million d'euros ?</p>
+<details><summary>Indice</summary><div>Chaque \(n\) contribue \(2^n\cdot2^{-n}=1\). Un million vaut environ \(2^{20}\).</div></details>
+<details class="cor"><summary>Solution</summary><div>L'espérance est infinie, et pourtant personne ne paierait 100 € pour jouer. Avec un plafond de \(2^{20}\) : \(\sum_{n=1}^{20}1+\sum_{n\gt20}2^{20}2^{-n}=20+1=21\) €. L'espérance infinie repose sur des issues que personne ne peut payer : c'est le genre de remarque attendue.</div></details></div>
+
+<div class="ex" data-s="3" data-t="La malédiction du vainqueur">
+<p>Une société vaut \(V\) pour son dirigeant, avec \(V\) uniforme sur \([0,100]\) (lui seul connaît \(V\)). Entre vos mains, elle vaudrait \(1{,}5V\). Vous faites une offre unique \(b\) ; il accepte si \(b\ge V\). Quelle offre faire ?</p>
+<details><summary>Indice</summary><div>Si votre offre est acceptée, que savez-vous de \(V\) ?</div></details>
+<details class="cor"><summary>Solution</summary><div>Si \(b\) est acceptée, \(V\) est uniforme sur \([0,b]\), donc \(E[1{,}5V\mid\text{accepté}]=0{,}75b\lt b\). Le gain espéré \(\tfrac b{100}(0{,}75b-b)\) est négatif pour tout \(b\gt0\) : il ne faut rien offrir. Accepter votre offre est en soi une mauvaise nouvelle (sélection adverse).</div></details></div>
+
+<div class="ex" data-s="3" data-t="Garder ou retirer">
+<p>Deux joueurs tirent chacun une uniforme sur \([0,1]\), sans voir celle de l'autre. Chacun peut garder son nombre ou le remplacer une fois par un nouveau tirage. Le plus grand nombre final gagne. Quel seuil chacun doit-il utiliser à l'équilibre ?</p>
+<details><summary>Indice</summary><div>Au seuil \(t\), garder et retirer doivent donner la même probabilité de gain contre un adversaire qui utilise \(t\).</div></details>
+<details class="cor"><summary>Solution</summary><div>Avec le seuil \(t\), la fonction de répartition du nombre final est \(F(x)=tx\) si \(x\lt t\), \((1+t)x-t\) sinon. Garder \(t\) gagne avec probabilité \(F(t)=t^2\) ; retirer gagne avec \(\int_0^1F=\tfrac12-\tfrac t2+\tfrac{t^2}2\). L'égalité donne \(t^2+t-1=0\), soit \(t=\tfrac{\sqrt5-1}2\approx0{,}618\).</div></details></div>
+
+<div class="ex" data-s="3" data-t="Les deux enveloppes">
+<p>Deux enveloppes contiennent \(x\) et \(2x\) euros. Vous en ouvrez une : elle contient 100 €. Raisonnement : « l'autre contient 50 ou 200 avec probabilité \(\tfrac12\), soit 125 en moyenne, donc je change ». Où est l'erreur ?</p>
+<details><summary>Indice</summary><div>Quelle loi a priori sur \(x\) rendrait « 50 ou 200 avec probabilité \(\tfrac12\) » vrai pour tout montant observé ?</div></details>
+<details class="cor"><summary>Solution</summary><div>Le raisonnement suppose que, quel que soit le montant vu, les deux cas sont équiprobables. Cela exigerait une loi uniforme sur toutes les puissances de 2, qui n'existe pas. Avec une vraie loi a priori sur \(x\), la probabilité d'avoir la petite enveloppe dépend du montant observé. Sans observer, par symétrie, changer n'apporte rien.</div></details></div>
+</template>
+
+<template id="c-market-making" data-part="marche" data-t="Market making et jeux de trading" data-d="Fourchette achat-vente, juste valeur, sélection adverse, inventaire, arbitrage">
+<p>Un teneur de marché affiche en permanence un prix d'achat (bid) et un prix de vente (ask). Il gagne la fourchette quand les clients achètent et vendent en proportions égales, et perd quand ceux qui traitent en savent plus que lui. Les entretiens simulent cela avec des quantités aléatoires simples : dés, cartes, questions de culture générale.</p>
+
+<h2>1. Faire un marché</h2>
+<div class="box def"><b class="k">Vocabulaire</b>« Je fais 6 à 8 » : j'achète à 6 (bid), je vends à 8 (ask), la fourchette est 2. Si l'interlocuteur « prend » votre ask, vous êtes vendeur à 8 ; s'il « tape » votre bid, vous êtes acheteur à 6. Au règlement, le gain du vendeur est \(8-X\) par unité.</div>
+<div class="box met"><b class="k">Démarche en entretien</b><ol>
+<li>Estimer la <b>juste valeur</b> (espérance) et l'<b>incertitude</b> (écart-type).</li>
+<li>Annoncer une fourchette autour de la juste valeur, plus large si l'incertitude est grande ou l'information asymétrique.</li>
+<li>Après chaque transaction, <b>mettre à jour</b> : si l'on vous achète, l'autre pense que c'est trop bas ; décaler les prix vers le haut.</li>
+<li>Surveiller son <b>inventaire</b> et la <b>perte maximale</b>.</li></ol></div>
+
+<h2>2. Sélection adverse</h2>
+<div class="box thm"><b class="k">Le compromis de la fourchette</b>Face à une proportion \(\alpha\) de clients informés, chaque client non informé rapporte la demi-fourchette \(s\), et chaque client informé coûte en moyenne ce qu'il gagne. On élargit la fourchette jusqu'à l'équilibre. Plus \(\alpha\) est grand, plus la fourchette est large.</div>
+
+<h2>3. Inventaire et biais des prix</h2>
+<div class="box met"><b class="k">Gérer sa position</b>Un teneur de marché très acheteur abaisse ses deux prix : il vend plus volontiers, achète moins. On ne « parie » pas sur la direction ; on ramène la position vers zéro en touchant la fourchette.</div>
+
+<h2>4. Arbitrage</h2>
+<div class="box thm"><b class="k">Prix cohérents</b>Si un ensemble d'actifs paie exactement 1 dans tous les états, la somme de leurs prix d'achat doit être \(\ge1\) et la somme des prix de vente \(\le1\). Sinon, il y a un gain sans risque.</div>
+
+<h2>Problèmes</h2>
+<div class="ex" data-s="1" data-t="La somme de deux dés">
+<p>Faites un marché sur la somme de deux dés. L'interlocuteur prend votre ask à 7,5 ; les dés donnent 9. Quel est votre gain ?</p>
+<details><summary>Indice</summary><div>Juste valeur 7, écart-type \(\sqrt{2\times35/12}\approx2{,}4\).</div></details>
+<details class="cor"><summary>Solution</summary><div>Un marché raisonnable : 6,5 à 7,5, ou plus serré si l'on veut traiter. Vous avez vendu à 7,5 un actif qui vaut 9 : perte de 1,5 par unité. En espérance, vendre à 7,5 rapporte 0,5.</div></details></div>
+
+<div class="ex" data-s="1" data-t="Un arbitrage entre deux cotes">
+<p>Un marché cote « l'équipe X gagne » à 40 à 45 (paie 100 si X gagne), un autre cote « X ne gagne pas » à 50 à 53. Y a-t-il un arbitrage ?</p>
+<details><summary>Indice</summary><div>Acheter les deux paie 100 à coup sûr.</div></details>
+<details class="cor"><summary>Solution</summary><div>Acheter « X gagne » à 45 et « X ne gagne pas » à 53 coûte 98 et rapporte 100 dans tous les cas : 2 sans risque. (Vendre les deux rapporterait 90 pour une dette de 100 : pas d'arbitrage de ce côté.)</div></details></div>
+
+<div class="ex" data-s="1" data-t="Une option sur un dé">
+<p>Un actif vaut le résultat d'un dé. Prix équitable d'un call de strike 4, qui paie \(\max(D-4,0)\) ? D'un put de strike 4 ? Vérifier la parité call-put.</p>
+<details><summary>Indice</summary><div>Lister les issues.</div></details>
+<details class="cor"><summary>Solution</summary><div>Call : \(\tfrac{1+2}6=0{,}5\). Put \(\max(4-D,0)\) : \(\tfrac{3+2+1}6=1\). Parité : \(C-P=E[D]-4=-0{,}5\). Vérifié.</div></details></div>
+
+<div class="ex" data-s="2" data-t="Le maximum de trois dés">
+<p>Faites un marché sur le maximum de trois dés.</p>
+<details><summary>Indice</summary><div>\(P(\max\le k)=\left(\tfrac k6\right)^3\).</div></details>
+<details class="cor"><summary>Solution</summary><div>\(E=\sum_{k=1}^6\left(1-\tfrac{(k-1)^3}{216}\right)=6-\tfrac{225}{216}\approx4{,}96\). Le maximum vaut 5 ou 6 avec probabilité \(1-\tfrac{64}{216}\approx70\,\%\) : un marché comme 4,7 à 5,2 est raisonnable.</div></details></div>
+
+<div class="ex" data-s="2" data-t="Cartes révélées">
+<p>On tire trois cartes sans remise parmi dix cartes numérotées de 1 à 10. Marché sur la somme ? Puis on vous montre une des cartes : c'est un 8. Nouveau marché ?</p>
+<details><summary>Indice</summary><div>Chaque carte restante vaut en moyenne la moyenne des 9 cartes non montrées.</div></details>
+<details class="cor"><summary>Solution</summary><div>Avant : \(3\times5{,}5=16{,}5\). Après : \(8+2\times\tfrac{55-8}9=8+\tfrac{94}9\approx18{,}4\). Le centre du marché monte d'environ 2.</div></details></div>
+
+<div class="ex" data-s="2" data-t="Cent lancers">
+<p>Marché sur le nombre de piles en 100 lancers d'une pièce équilibrée. Votre interlocuteur achète 10 unités à votre ask, puis revient en acheter encore. Comment réagir ?</p>
+<details><summary>Indice</summary><div>Ici, personne ne peut savoir mieux que vous : la juste valeur ne bouge pas.</div></details>
+<details class="cor"><summary>Solution</summary><div>Juste valeur 50, écart-type 5 : un marché 49 à 51 est raisonnable. Comme la valeur est connue de tous, une demande insistante ne contient pas d'information ; en revanche votre position vendeuse grandit. On peut monter légèrement les prix pour gérer le risque (ou limiter la taille), et non parce qu'on croit que la valeur a changé. La réaction serait différente si l'interlocuteur avait pu observer les lancers.</div></details></div>
+
+<div class="ex" data-s="2" data-t="Une question de culture générale">
+<p>« Faites-moi un marché sur la hauteur de la tour Eiffel en mètres. » Comment procéder si vous n'en êtes pas sûr ? Que faire si l'on vous achète deux fois de suite ?</p>
+<details><summary>Indice</summary><div>La fourchette reflète l'incertitude ; les transactions renseignent.</div></details>
+<details class="cor"><summary>Solution</summary><div>On annonce une valeur centrale (par exemple 300 m) et une fourchette large (280 à 340) si l'on est incertain. Si l'on vous achète, l'autre pense probablement que la valeur est plus haute : on remonte (par exemple 310 à 345). La valeur réelle est d'environ 330 m avec les antennes. Le recruteur évalue la cohérence de la mise à jour, pas la culture générale.</div></details></div>
+
+<div class="ex" data-s="3" data-t="Fourchette face aux initiés">
+<p>Une valeur \(V\) est uniforme sur \([0,100]\). Vous affichez \(50-s\) à \(50+s\). La moitié des clients connaissent \(V\) et ne traitent que si c'est profitable ; l'autre moitié achète ou vend au hasard. Quelle demi-fourchette \(s\) vous met à l'équilibre ?</p>
+<details><summary>Indice</summary><div>Un initié gagne en moyenne \(E[(|V-50|-s)^+]\).</div></details>
+<details class="cor"><summary>Solution</summary><div>Un client non informé vous rapporte \(s\). Un initié vous coûte \(E[(|V-50|-s)^+]=2\int_s^{50}\tfrac{u-s}{100}du=\tfrac{(50-s)^2}{100}\). Équilibre : \(s=\tfrac{(50-s)^2}{100}\), soit \(s^2-200s+2500=0\), \(s=100-\sqrt{7500}\approx13{,}4\). Vous affichez environ 36,6 à 63,4.</div></details></div>
+</template>
+
+<template id="c-code" data-part="vite" data-t="Puzzles de programmation" data-d="Complexité, tables de hachage, programmation dynamique, simulation, échantillonnage aléatoire">
+<p>Les postes de développeur quant et de chercheur incluent du code en direct, le plus souvent en Python. On attend un algorithme correct, sa complexité, et une écriture propre. Les sujets mêlent algorithmique classique et aléatoire.</p>
+
+<h2>1. Complexité et structures de données</h2>
+<div class="box thm"><b class="k">Les coûts à connaître</b>Tri : \(O(n\log n)\). Table de hachage (dict, set) : insertion et recherche en \(O(1)\) en moyenne. Tas : insertion et extraction du minimum en \(O(\log n)\). Recherche dichotomique : \(O(\log n)\). Pour \(n=10^6\), viser \(O(n)\) ou \(O(n\log n)\).</div>
+
+<h2>2. Techniques classiques</h2>
+<div class="box met"><b class="k">Le répertoire</b><ul>
+<li><b>Hachage</b> pour transformer une double boucle en simple boucle.</li>
+<li><b>Sommes préfixes</b> pour les sommes de sous-tableaux.</li>
+<li><b>Deux pointeurs, fenêtre glissante</b> pour les sous-tableaux contigus.</li>
+<li><b>Programmation dynamique</b> quand un problème se décompose en sous-problèmes qui se répètent.</li>
+<li><b>Dichotomie sur la réponse</b> quand on peut tester si une valeur convient.</li></ul></div>
+
+<h2>3. Aléatoire et simulation</h2>
+<div class="box thm"><b class="k">Monte-Carlo</b>Une estimation par moyenne de \(n\) tirages a une erreur standard \(\tfrac\sigma{\sqrt n}\) : diviser l'erreur par 10 coûte 100 fois plus de tirages.</div>
+<div class="box met"><b class="k">Mélange de Fisher-Yates</b>
+<pre><code>import random
+def melange(t):
+    for i in range(len(t) - 1, 0, -1):
+        j = random.randint(0, i)   # j dans [0, i]
+        t[i], t[j] = t[j], t[i]</code></pre>
+Chacune des \(n!\) permutations est obtenue avec probabilité \(\tfrac1{n!}\).</div>
+
+<h2>Problèmes</h2>
+<div class="ex" data-s="1" data-t="Deux nombres de somme donnée">
+<p>Étant donné une liste d'entiers et une cible \(c\), trouver deux indices dont les valeurs ont pour somme \(c\), en temps linéaire.</p>
+<details><summary>Indice</summary><div>Mémoriser les valeurs déjà vues dans un dictionnaire.</div></details>
+<details class="cor"><summary>Solution</summary><div><pre><code>def deux_somme(t, c):
+    vus = {}
+    for i, x in enumerate(t):
+        if c - x in vus:
+            return vus[c - x], i
+        vus[x] = i
+    return None</code></pre>Temps \(O(n)\), mémoire \(O(n)\). Une double boucle serait en \(O(n^2)\).</div></details></div>
+
+<div class="ex" data-s="1" data-t="Le mauvais mélange">
+<p>Un candidat mélange un tableau en échangeant chaque case \(i\) avec une case \(j\) tirée uniformément dans tout le tableau. Pourquoi ce mélange n'est-il pas uniforme pour \(n=3\) ?</p>
+<details><summary>Indice</summary><div>Compter les exécutions possibles.</div></details>
+<details class="cor"><summary>Solution</summary><div>Il y a \(3^3=27\) exécutions équiprobables pour \(3!=6\) permutations. Comme 6 ne divise pas 27, les permutations ne peuvent pas être équiprobables. Fisher-Yates produit exactement \(n!\) exécutions.</div></details></div>
+
+<div class="ex" data-s="2" data-t="Sous-tableau de somme maximale">
+<p>Trouver la somme maximale d'un sous-tableau contigu non vide en \(O(n)\).</p>
+<details><summary>Indice</summary><div>Garder la meilleure somme qui se termine à la position courante.</div></details>
+<details class="cor"><summary>Solution</summary><div><pre><code>def somme_max(t):
+    courant = meilleur = t[0]
+    for x in t[1:]:
+        courant = max(x, courant + x)
+        meilleur = max(meilleur, courant)
+    return meilleur</code></pre>C'est l'algorithme de Kadane : une somme courante négative ne sert à rien, on repart de zéro.</div></details></div>
+
+<div class="ex" data-s="2" data-t="Un élément au hasard dans un flux">
+<p>Des éléments arrivent un par un, en nombre inconnu, trop nombreux pour être stockés. Comment en choisir un uniformément au hasard ?</p>
+<details><summary>Indice</summary><div>Remplacer l'élément gardé par le \(k\)-ième avec probabilité \(\tfrac1k\).</div></details>
+<details class="cor"><summary>Solution</summary><div>Échantillonnage par réservoir : au \(k\)-ième élément, le garder avec probabilité \(\tfrac1k\). Après \(n\) éléments, le \(k\)-ième est gardé avec probabilité \(\tfrac1k\cdot\tfrac k{k+1}\cdots\tfrac{n-1}n=\tfrac1n\). Pour \(m\) éléments : garder le \(k\)-ième avec probabilité \(\tfrac mk\) et remplacer un élément du réservoir au hasard.</div></details></div>
+
+<div class="ex" data-s="2" data-t="Un dé à 7 faces">
+<p>Simuler un dé équilibré à 7 faces avec un dé à 6 faces. Nombre moyen de lancers ?</p>
+<details><summary>Indice</summary><div>Deux lancers donnent 36 issues équiprobables.</div></details>
+<details class="cor"><summary>Solution</summary><div>Coder deux lancers par \(6(a-1)+(b-1)\in\{0,\dots,35\}\). Si le résultat est 35, recommencer ; sinon renvoyer \(1+(\text{résultat}\bmod7)\). Chaque tentative réussit avec probabilité \(\tfrac{35}{36}\), d'où \(2\cdot\tfrac{36}{35}\approx2{,}06\) lancers en moyenne.</div></details></div>
+
+<div class="ex" data-s="2" data-t="Rendre une pièce biaisée équitable">
+<p>Une pièce donne pile avec une probabilité \(p\) inconnue. Comment produire un tirage équitable ? Coût moyen ?</p>
+<details><summary>Indice</summary><div>PF et FP ont la même probabilité.</div></details>
+<details class="cor"><summary>Solution</summary><div>Lancer deux fois : PF donne « pile », FP donne « face », PP et FF font recommencer (méthode de von Neumann). Une paire réussit avec probabilité \(2p(1-p)\), d'où \(\tfrac1{p(1-p)}\) lancers en moyenne, soit 4 si \(p=\tfrac12\).</div></details></div>
+
+<div class="ex" data-s="2" data-t="Estimer π">
+<p>On estime \(\pi\) en tirant des points uniformes dans \([0,1]^2\) et en comptant la proportion dans le quart de disque. Combien de points pour obtenir 3 décimales justes avec 95 % de confiance ?</p>
+<details><summary>Indice</summary><div>L'estimateur \(4\bar X\) a pour écart-type \(\tfrac{4\sqrt{p(1-p)}}{\sqrt n}\) avec \(p=\tfrac\pi4\).</div></details>
+<details class="cor"><summary>Solution</summary><div>\(4\sqrt{p(1-p)}\approx1{,}64\). On veut \(2\times\tfrac{1{,}64}{\sqrt n}\le5\cdot10^{-4}\), soit \(n\approx4\cdot10^7\). La méthode est simple mais lente : c'est l'occasion de parler de réduction de variance.</div></details></div>
+
+<div class="ex" data-s="3" data-t="Rendre la monnaie">
+<p>De combien de façons peut-on former 1 € avec des pièces de 1, 2, 5, 10, 20, 50 centimes et 1 € ? Écrire l'algorithme.</p>
+<details><summary>Indice</summary><div>Programmation dynamique, en traitant les pièces une par une pour ne pas compter les ordres.</div></details>
+<details class="cor"><summary>Solution</summary><div><pre><code>def facons(total, pieces):
+    w = [1] + [0] * total
+    for p in pieces:
+        for v in range(p, total + 1):
+            w[v] += w[v - p]
+    return w[total]
+
+facons(100, [1, 2, 5, 10, 20, 50, 100])   # 4563</code></pre>La boucle extérieure sur les pièces garantit que chaque combinaison est comptée une seule fois. Temps \(O(\text{total}\times\text{nombre de pièces})\).</div></details></div>
+
+<div class="ex" data-s="3" data-t="Médiane d'un flux">
+<p>Des nombres arrivent un par un. Après chaque arrivée, donner la médiane de ceux reçus, en \(O(\log n)\) par élément.</p>
+<details><summary>Indice</summary><div>Deux tas : la moitié basse et la moitié haute.</div></details>
+<details class="cor"><summary>Solution</summary><div>Un tas max contient la moitié basse, un tas min la moitié haute ; on maintient des tailles égales à un près. La médiane est au sommet du plus gros tas (ou la moyenne des deux sommets). En Python, <code>heapq</code> fournit un tas min ; on stocke les opposés pour le tas max.
+<pre><code>import heapq
+bas, haut = [], []          # bas : opposés (tas max)
+def ajoute(x):
+    heapq.heappush(bas, -x)
+    heapq.heappush(haut, -heapq.heappop(bas))
+    if len(haut) &gt; len(bas):
+        heapq.heappush(bas, -heapq.heappop(haut))
+    if len(bas) &gt; len(haut):
+        return -bas[0]
+    return (-bas[0] + haut[0]) / 2</code></pre></div></details></div>
+</template>
+
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],macros:{N:'\\mathbb N',Z:'\\mathbb Z',Q:'\\mathbb Q',R:'\\mathbb R',C:'\\mathbb C'}},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<script>
+{
+/*UI-START*/
+/* Interactions partagées (site principal et olympiades). build.py le recopie entre les marqueurs UI. */
+const UI={};
+UI.reduce=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
+UI.norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+UI.esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+UI.lvl=s=>`<span class="lvl" data-s="${s}" role="img" aria-label="difficulté ${s} sur 3">${[1,2,3].map(k=>`<i class="${k<=s?'f':''}"></i>`).join('')}</span>`;
+UI.seg=el=>{if(!el)return;let ind=el.querySelector('.ind');if(!ind){ind=document.createElement('span');ind.className='ind';el.prepend(ind)}
+  const b=el.querySelector('[aria-pressed=true]');if(!b)return;
+  Object.assign(ind.style,{left:b.offsetLeft+'px',top:b.offsetTop+'px',width:b.offsetWidth+'px',height:b.offsetHeight+'px'})};
+UI.count=root=>root.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count;
+  if(UI.reduce||!to){el.textContent=to;return}const t0=performance.now(),d=900;
+  const step=t=>{const k=Math.min(1,(t-t0)/d);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+UI.meters=root=>requestAnimationFrame(()=>requestAnimationFrame(()=>root.querySelectorAll('.meter i[data-w]').forEach(i=>i.style.width=i.dataset.w+'%')));
+UI.glow=root=>root.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+UI.enter=root=>root.querySelectorAll('[data-rise]').forEach((el,i)=>{el.classList.add('rise');el.style.setProperty('--i',Math.min(i,14))});
+UI.swap=view=>{view.classList.remove('swap');void view.offsetWidth;view.classList.add('swap')};
+UI.bar=document.querySelector('.readbar');
+UI.spyObs=null;UI.spyL=[];UI.spyT=[];
+UI.spy=(links,targets)=>{UI.spyL=links;UI.spyT=targets.filter(Boolean);UI.spyNow()};
+UI.spyNow=()=>{if(!UI.spyT.length||!UI.spyT[0].isConnected)return;let cur=UI.spyT[0];
+  for(const t of UI.spyT){if(t.getBoundingClientRect().top<140)cur=t;else break}
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=UI.spyT[UI.spyT.length-1];
+  UI.spyL.forEach(a=>a.classList.toggle('on',a.getAttribute('data-to')===cur.id))};
+UI.onScroll=()=>{UI.spyNow();if(!UI.bar)return;const a=document.querySelector('article.doc');if(!a){UI.bar.style.transform='scaleX(0)';return}
+  const r=a.getBoundingClientRect(),h=r.height-innerHeight*.6;UI.bar.style.transform=`scaleX(${Math.max(0,Math.min(1,-r.top/(h>0?h:1)))})`};
+addEventListener('scroll',UI.onScroll,{passive:true});
+UI.palette=(getItems)=>{
+  let box=null,sel=0,list=[];
+  const close=()=>{if(box){box.remove();box=null}};
+  const draw=q=>{const n=UI.norm(q.trim());const all=getItems();
+    list=(n?all.filter(it=>UI.norm(it.t+' '+(it.sub||'')+' '+(it.k||'')).includes(n)):all).slice(0,40);sel=0;
+    box.querySelector('ul').innerHTML=list.length?list.map((it,i)=>`<li><a href="${it.href}" data-i="${i}" class="${i?'':'on'}"><span>${UI.esc(it.t)}</span><small>${UI.esc(it.sub||'')}</small></a></li>`).join(''):`<li class="empty">Aucun résultat</li>`};
+  const mark=()=>box.querySelectorAll('li a').forEach((a,i)=>{a.classList.toggle('on',i===sel);if(i===sel)a.scrollIntoView({block:'nearest'})});
+  const open=()=>{if(box)return;box=document.createElement('div');box.className='pal';
+    box.innerHTML=`<div class="palbox" role="dialog" aria-label="Recherche"><input id="palq" type="search" placeholder="Chercher un chapitre, un théorème, une notion…" autocomplete="off"><ul></ul></div>`;
+    document.body.appendChild(box);const inp=box.querySelector('input');draw('');inp.focus();
+    inp.oninput=()=>draw(inp.value);
+    box.onclick=e=>{if(e.target===box)close();if(e.target.closest('a'))setTimeout(close,0)};
+    inp.onkeydown=e=>{if(e.key==='ArrowDown'){sel=Math.min(sel+1,list.length-1);mark();e.preventDefault()}
+      else if(e.key==='ArrowUp'){sel=Math.max(sel-1,0);mark();e.preventDefault()}
+      else if(e.key==='Enter'&&list[sel]){const h=list[sel].href;if(h[0]==='#')location.hash=h.slice(1);else if(/^https:/.test(h))window.open(h,'_blank','noopener');else location.href=h;close()}
+      else if(e.key==='Escape')close()}};
+  addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();box?close():open()}else if(e.key==='Escape')close()});
+  document.querySelectorAll('[data-pal]').forEach(b=>b.onclick=open);
+  return{open,close}};
+UI.loop=(canvas,drawFn)=>{let W=0,H=0,raf=0,t0=performance.now(),alive=true;
+  const size=()=>{const r=canvas.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;canvas.width=W*d;canvas.height=H*d;canvas.getContext('2d').setTransform(d,0,0,d,0,0)};
+  const ro=new ResizeObserver(()=>{size();if(UI.reduce)drawFn(canvas.getContext('2d'),W,H,0)});ro.observe(canvas);size();
+  let vis=true;const io=window.IntersectionObserver?new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting}):null;if(io)io.observe(canvas);
+  const tick=t=>{if(!alive)return;if(!canvas.isConnected){alive=false;ro.disconnect();if(io)io.disconnect();return}
+    if(!document.hidden&&vis)drawFn(canvas.getContext('2d'),W,H,(t-t0)/1000);raf=requestAnimationFrame(tick)};
+  if(UI.reduce)drawFn(canvas.getContext('2d'),W,H,0);else raf=requestAnimationFrame(tick);
+  return{redraw:()=>drawFn(canvas.getContext('2d'),W,H,UI.reduce?0:(performance.now()-t0)/1000),stop:()=>{alive=false;ro.disconnect();if(io)io.disconnect();cancelAnimationFrame(raf)}}};
+/* Couche futuriste : constellation en fond, halo qui suit le pointeur, cartes inclinées, titres décodés */
+UI.space=()=>{let cv=document.getElementById('space');if(!cv){cv=document.createElement('canvas');cv.id='space';cv.setAttribute('aria-hidden','true');document.body.prepend(cv)}
+  const g=cv.getContext('2d');let W=0,H=0,P=[],mx=-1e4,my=-1e4,seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+    const n=Math.round(Math.min(90,W*H/16000));P=[];for(let i=0;i<n;i++)P.push({x:rnd()*W,y:rnd()*H,vx:(rnd()-.5)*.25,vy:(rnd()-.5)*.25,r:.6+rnd()*1.4,h:rnd()})};
+  const draw=()=>{g.clearRect(0,0,W,H);
+    for(const p of P){if(!UI.reduce){p.x+=2*p.vx;p.y+=2*p.vy;if(p.x<0)p.x+=W;if(p.x>W)p.x-=W;if(p.y<0)p.y+=H;if(p.y>H)p.y-=H}}
+    for(let i=0;i<P.length;i++){const a=P[i];for(let j=i+1;j<P.length;j++){const b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120){g.strokeStyle=`rgba(125,150,255,${(1-d/120)*.18})`;g.lineWidth=1;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}
+      const dm=Math.hypot(a.x-mx,a.y-my);if(dm<170){g.strokeStyle=`rgba(54,226,255,${(1-dm/170)*.45})`;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(mx,my);g.stroke()}
+      g.fillStyle=a.h>.8?'rgba(255,140,170,.8)':a.h>.45?'rgba(54,226,255,.75)':'rgba(200,210,255,.7)';g.beginPath();g.arc(a.x,a.y,a.r,0,7);g.fill()}};
+  addEventListener('resize',()=>{size();draw()});size();draw();
+  let pq=0;const de=document.documentElement.style;
+  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(!pq)pq=requestAnimationFrame(()=>{pq=0;de.setProperty('--cx',mx+'px');de.setProperty('--cy',my+'px');if(UI.reduce)draw()})},{passive:true});
+  if(!UI.reduce){let last=0;const tick=t=>{if(!document.hidden&&t-last>=32){last=t;draw()}requestAnimationFrame(tick)};requestAnimationFrame(tick)}};
+UI.tilt=root=>{if(UI.reduce||!matchMedia('(hover:hover)').matches)return;root.querySelectorAll('.card').forEach(c=>{
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--ry',(x*8).toFixed(2)+'deg');c.style.setProperty('--rx',(-y*8).toFixed(2)+'deg')});
+  c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')})})};
+UI.decode=el=>{if(!el||UI.reduce)return;const txt=el.textContent,G='∑∫∂∇πλΩ∞≈√αβγ01';let f=0;const N=22;
+  const step=()=>{f++;el.textContent=txt.split('').map((ch,i)=>ch===' '||i<txt.length*f/N?ch:G[(i*7+f)%G.length]).join('');if(f<N)requestAnimationFrame(step);else el.textContent=txt};
+  el.setAttribute('aria-label',txt);requestAnimationFrame(step)};
+/* Barre des rubriques commune à tout le site, et liens de contact */
+UI.MAIN='index.html';UI.INTEG='integrales.html';
+UI.MAIL='adamelmekkaoui01@gmail.com';UI.INSTA='https://www.instagram.com/adam_o_ne/';
+UI.igIcon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
+UI.hub=cur=>{const top=document.querySelector('.top');if(!top||top.querySelector('.rub'))return;
+  const m=cur==='main'?'':'index.html';
+  const L=cur==='integrales'?[['integrales','Défi des intégrales','#parcours'],['site','Site complet : cours, DS, olympiades, quant, Riemann',UI.MAIN]]:
+    [['accueil','Cours',m+'#accueil'],['ds','DS',m+'#ds'],['colles','Colles',m+'#colles'],['oraux','Oraux',m+'#oraux'],['formulaire','Formulaire',m+'#formulaire'],['reviser','Réviser',m+'#reviser'],['comprendre','Comprendre',m+'#comprendre'],['semaine','Problème de la semaine',m+'#semaine'],['concours','Concours',m+'#concours'],['olympiades','Olympiades','olympiades.html'],['quant','Quant','quant.html'],['riemann','Riemann','riemann.html'],['integrales','Intégrales',UI.INTEG],['progression','Progression',m+'#progression'],['contact','Contact',m+'#contact']];
+  const nav=document.createElement('nav');nav.className='rub';nav.setAttribute('aria-label','Rubriques du site');
+  nav.innerHTML='<div class="wrap">'+L.map(([k,t,h])=>{const out=/^https:/.test(h);
+    return `<a href="${h}"${out?' target="_blank" rel="noopener"':''}${cur==='main'&&!out?` data-nav="${k}"`:''}${k===cur?' class="on" aria-current="page"':''}>${t}</a>`}).join('')+'</div>';
+  top.querySelector('.wrap').after(nav);
+  const on=nav.querySelector('.on');if(on)nav.firstChild.scrollLeft=on.offsetLeft-70};
+UI.hubStat=(key,CH,nDone)=>{try{localStorage.setItem('hub-'+key,JSON.stringify({d:CH.reduce((a,c)=>a+nDone(c.id),0),t:CH.reduce((a,c)=>a+c.n,0),c:CH.map(c=>[c.id,c.t,nDone(c.id),c.n])}))}catch(e){}};
+/*UI-END*/
+const MAIN='index.html#accueil',OLY='olympiades.html';
+const PARTS=[
+ ['meth','Méthode','Comment se passe un entretien et comment s\'y préparer'],
+ ['proba','Probabilités','Conditionnement, espérance, lois continues'],
+ ['proc','Processus aléatoires','Markov, martingales, calcul stochastique'],
+ ['comb','Combinatoire et casse-têtes','Compter juste, trouver l\'idée simple'],
+ ['marche','Jeux et marchés','Paris, stratégies, market making'],
+ ['vite','Vitesse et code','Calcul mental, estimation, programmation']
+];
+const LV=[[1,'Échauffement','Questions de premier tour, à résoudre en 2 à 5 minutes.'],[2,'Niveau entretien','Le cœur des entretiens techniques : 10 à 20 minutes.'],[3,'Difficile','Questions de tour final ou de chercheur : une idée clé à trouver.']];
+const view=document.getElementById('view');
+const order=tpl=>[...tpl.content.querySelectorAll('.ex')].map((x,i)=>[x,i]).sort((u,v)=>(+u[0].dataset.s||1)-(+v[0].dataset.s||1)||u[1]-v[1]).map(p=>p[0]);
+const CH=[...document.querySelectorAll('template[data-part]')].map(t=>({id:t.id.slice(2),part:t.dataset.part,t:t.dataset.t,d:t.dataset.d,n:t.content.querySelectorAll('.ex').length,tpl:t}));
+let done={},filt='all',bLv='all',bPart='all',drift=0;
+try{done=JSON.parse(localStorage.getItem('quant-done')||'{}')}catch(e){}
+try{filt=localStorage.getItem('quant-filt')||'all'}catch(e){}
+const save=()=>{try{localStorage.setItem('quant-done',JSON.stringify(done))}catch(e){}UI.hubStat('quant',CH,nDone)};
+const nDone=id=>Object.values(done[id]||{}).filter(Boolean).length;
+const plural=(n,w)=>n+' '+w+(n>1?'s':'');
+const fit=()=>{view.querySelectorAll('mjx-container:not([display=true])').forEach(m=>{m.classList.remove('wide');const par=m.closest('p,li,div');if(par&&m.getBoundingClientRect().width>par.clientWidth-4)m.classList.add('wide')})};
+const typeset=()=>{const p=window.MathJax&&MathJax.startup&&MathJax.startup.promise;return p?p.then(()=>MathJax.typesetPromise([view])).then(fit).catch(()=>{}):Promise.resolve()};
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{fit();view.querySelectorAll('.seg').forEach(UI.seg)},200)});
+view.addEventListener('toggle',()=>fit(),true);
+const lvCount=s=>CH.reduce((a,c)=>a+[...c.tpl.content.querySelectorAll('.ex')].filter(x=>(+x.dataset.s||1)===s).length,0);
+
+function renderHome(){
+  const tot=CH.reduce((a,c)=>a+c.n,0),fait=CH.reduce((a,c)=>a+nDone(c.id),0);
+  view.innerHTML=`<section class="hero band"><div class="wrap hgrid">
+  <div><h1 data-rise>Préparer les entretiens quant</h1>
+  <p class="lead" data-rise>Les entretiens des sociétés de trading quantitatif, du type Jane Street, testent surtout les probabilités, le calcul rapide et les décisions chiffrées. Ici : des mini-cours sur chaque thème classique, puis des problèmes classés par difficulté, chacun avec un indice et une solution détaillée.</p>
+  <div class="stats" data-rise><div><b data-count="${CH.length}">0</b><span>mini-cours</span></div><div><b data-count="${tot}">0</b><span>problèmes corrigés</span></div><div><b data-count="${fait}">0</b><span>problèmes faits</span></div></div>
+  <div class="cta" data-rise><a class="btn pri" href="#problemes">Banque de problèmes</a><a class="btn ghost" href="#themes">Les mini-cours</a><button type="button" class="btn ghost" id="rnd2">Problème au hasard</button></div></div>
+  <div class="figbox" data-rise><div class="fig"><canvas id="cv" role="img" aria-label="Marches aléatoires et histogramme de leurs positions finales"></canvas></div>
+  <div class="figctl"><span class="mini" id="drifts">${[[0,'Pièce équilibrée'],[1,'Pièce à 55 %']].map(([v,l])=>`<button type="button" aria-pressed="${v===drift}" data-d="${v}">${l}</button>`).join('')}</span><span>Des marches aléatoires de 200 pas. Leurs positions finales s'étalent comme \\(\\sqrt n\\) et dessinent une gaussienne : le théorème central limite en direct.</span></div></div>
+  </div></section>
+  <section class="band" id="niveaux"><div class="wrap">
+  <div class="sechead"><div><h2>Par niveau</h2><p>Tous les problèmes, rangés du plus simple au plus dur.</p></div></div>
+  <div class="cards">${LV.map(([s,l,d])=>`<a class="card" href="#problemes--n${s}" data-rise><span class="n">${UI.lvl(s)}</span><b>${l}</b><small>${d}</small><div class="foot"><span>${plural(lvCount(s),'problème')}</span><span class="go">→</span></div></a>`).join('')}</div></div></section>
+  <section class="band" id="themes"><div class="wrap">
+  <div class="sechead"><div><h2>Les mini-cours</h2><p>Chaque chapitre : l'essentiel du cours, les méthodes qui reviennent, puis des problèmes classés par difficulté.</p></div>
+  <div class="seg" id="seg">${[['all','Tout']].concat(PARTS.map(p=>[p[0],p[1]])).map(([k,l])=>`<button type="button" aria-pressed="${k===filt}" data-k="${k}">${l}</button>`).join('')}</div></div>
+  <div id="map"></div></div></section>`;
+  renderMap();UI.count(view);UI.enter(view);walks();UI.glow(view);
+  const seg=document.getElementById('seg');UI.seg(seg);
+  seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{filt=b.dataset.k;try{localStorage.setItem('quant-filt',filt)}catch(e){}
+    seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));UI.seg(seg);renderMap()});
+  document.getElementById('rnd2').onclick=randomPb;
+}
+function renderMap(){
+  const map=document.getElementById('map');
+  map.innerHTML=PARTS.filter(p=>filt==='all'||p[0]===filt).map(([k,l,s])=>{const cs=CH.filter(c=>c.part===k);
+    return `<div class="group"><h3>${l}<small>${plural(cs.length,'chapitre')}</small></h3><p>${s}</p><div class="cards">${cs.map(c=>{const f=nDone(c.id),i=CH.indexOf(c)+1;
+      return `<a class="card" href="#c-${c.id}" data-rise><span class="n">Chapitre ${i}</span><b>${c.t}</b><small>${c.d}</small><div class="meter"><i data-w="${c.n?100*f/c.n:0}"></i></div><div class="foot"><span>${plural(c.n,'problème')}${f?' · '+f+' fait'+(f>1?'s':''):''}</span><span class="go">→</span></div></a>`}).join('')}</div></div>`}).join('');
+  UI.enter(map);UI.meters(map);UI.glow(map);
+}
+function walks(){
+  const cv=document.getElementById('cv'),N=200,M=120;let paths=[],t0=null;
+  const build=()=>{const p=drift?0.55:0.5;paths=[];for(let m=0;m<M;m++){const a=[0];let s=0;for(let k=0;k<N;k++){s+=Math.random()<p?1:-1;a.push(s)}paths.push(a)}};build();
+  document.getElementById('drifts').querySelectorAll('button').forEach(b=>b.onclick=()=>{drift=+b.dataset.d;
+    document.querySelectorAll('#drifts button').forEach(x=>x.setAttribute('aria-pressed',x===b));build();t0=null;if(UI.reduce)loop.redraw()});
+  const loop=UI.loop(cv,(g,W,H,t)=>{
+    if(t0===null)t0=t;const el=t-t0,shown=UI.reduce?N:Math.min(N,el*70),reveal=UI.reduce?M:Math.min(M,1+el*16);
+    const hw=Math.min(110,W*.24),PW=W-hw-28,x0=14,ym=H/2,R=3.2*Math.sqrt(N),sy=(H/2-14)/R,mu=drift?0.1:0;
+    g.clearRect(0,0,W,H);
+    g.strokeStyle='rgba(255,255,255,.08)';g.lineWidth=1;g.beginPath();g.moveTo(x0,ym);g.lineTo(x0+PW,ym);g.stroke();
+    g.setLineDash([4,5]);g.strokeStyle='rgba(79,224,168,.55)';[2,-2].forEach(z=>{g.beginPath();for(let k=0;k<=N;k++){const x=x0+PW*k/N,y=ym-(mu*k+z*Math.sqrt(k*(drift?0.99:1)))*sy;k?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()});g.setLineDash([]);
+    const n=Math.floor(shown);
+    for(let m=0;m<reveal;m++){const a=paths[m],last=m===Math.floor(reveal)-1;g.strokeStyle=last?'rgba(255,122,140,.95)':'rgba(140,158,255,.2)';g.lineWidth=last?2:1.1;g.beginPath();
+      for(let k=0;k<=n;k++){const x=x0+PW*k/N,y=ym-a[k]*sy;k?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+    const bins={},bw=6;let mx=1;
+    for(let m=0;m<reveal;m++){const v=paths[m][n],b=Math.floor((v+1000)/bw);bins[b]=(bins[b]||0)+1;mx=Math.max(mx,bins[b])}
+    const hx=x0+PW+12,scale=(hw-6)/Math.max(mx,M*0.16);
+    for(const b in bins){const v=b*bw-1000,y=ym-(v+bw/2)*sy;g.fillStyle='rgba(255,122,140,.75)';g.fillRect(hx,y-bw*sy/2+1,bins[b]*scale,Math.max(1,bw*sy-2))}
+    if(n>0){const sd=Math.sqrt(n*(drift?0.99:1)),c=mu*n;g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=1.5;g.beginPath();
+      for(let k=0;k<=60;k++){const v=c-3.2*Math.sqrt(N)+k*6.4*Math.sqrt(N)/60,dens=M*bw/(sd*Math.sqrt(2*Math.PI))*Math.exp(-((v-c)**2)/(2*sd*sd)),x=hx+dens*scale,y=ym-v*sy;k?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+    if(!UI.reduce&&el>N/70+M/16+2.5){build();t0=t}
+  });
+}
+function decorate(x,cid,k,pref,extra){
+  const s=+x.dataset.s||1;x.id=pref+cid+'-'+k;
+  if(done[cid]&&done[cid][k])x.classList.add('done');
+  x.insertAdjacentHTML('afterbegin',`<div class="exhead"><h3>${extra?'':'Problème '+(k+1)+' · '}${x.dataset.t||''}</h3>${UI.lvl(s)}</div>${extra||''}`);
+  x.insertAdjacentHTML('beforeend',`<label class="chk"><input type="checkbox" data-c="${cid}" data-k="${k}" ${done[cid]&&done[cid][k]?'checked':''}> Problème fait</label>`);
+}
+function bindChecks(root,after){root.querySelectorAll('.chk input').forEach(inp=>inp.onchange=()=>{const cid=inp.dataset.c,k=inp.dataset.k;done[cid]=done[cid]||{};done[cid][k]=inp.checked;save();
+  const ex=inp.closest('.ex');ex.classList.toggle('done',inp.checked);if(inp.checked){ex.classList.remove('pop');void ex.offsetWidth;ex.classList.add('pop')}if(after)after(cid)})}
+function renderChap(c){
+  const i=CH.indexOf(c),prev=CH[i-1],next=CH[i+1],part=PARTS.find(p=>p[0]===c.part)[1];
+  const art=document.createElement('div');art.innerHTML=c.tpl.innerHTML;
+  const hs=[...art.querySelectorAll('h2')];hs.forEach((h,k)=>h.id='s-'+c.id+'-'+k);
+  const exs=[...art.querySelectorAll('.ex')];exs.map((x,i)=>[x,i]).sort((u,v)=>(+u[0].dataset.s||1)-(+v[0].dataset.s||1)||u[1]-v[1]).forEach(([x])=>x.parentNode.appendChild(x));
+  art.querySelectorAll('.ex').forEach((x,k)=>decorate(x,c.id,k,'p-'));
+  const f=nDone(c.id);
+  view.innerHTML=`<section class="hero band"><div class="wrap" style="max-width:1120px">
+  <div class="crumb" data-rise><a href="#accueil">Entretiens quant</a> · ${part} · Chapitre ${i+1} sur ${CH.length}</div>
+  <h1 style="margin-top:10px;max-width:22ch" data-rise>${c.t}</h1>
+  <div class="chips" data-rise><span class="chip">${plural(hs.length,'partie')}</span><span class="chip">${plural(c.n,'problème')} corrigé${c.n>1?'s':''}</span><span class="chip"><i class="ring" id="ring" style="--p:${c.n?100*f/c.n:0}"></i><span id="ringl">${f} sur ${c.n} faits</span></span></div>
+  <div class="src" data-rise>${c.d}</div>
+  <div class="mtoc">${hs.map(h=>`<a href="#c-${c.id}--s${h.id.split('-').pop()}">${h.textContent}</a>`).join('')}</div></div></section>
+  <div class="band"><div class="layout"><aside class="side"><p>Sommaire</p>${hs.map(h=>`<a href="#c-${c.id}--s${h.id.split('-').pop()}" data-to="${h.id}">${h.textContent}</a>`).join('')}</aside><article class="doc" id="art"></article></div></div>`;
+  const a=document.getElementById('art');a.appendChild(art);
+  a.insertAdjacentHTML('beforeend',`<nav class="pager" aria-label="Chapitres voisins">${prev?`<a href="#c-${prev.id}"><small>← Chapitre précédent</small><b>${prev.t}</b></a>`:''}${next?`<a class="nx" href="#c-${next.id}"><small>Chapitre suivant →</small><b>${next.t}</b></a>`:''}</nav>`);
+  bindChecks(a,()=>{const dd=nDone(c.id);document.getElementById('ring').style.setProperty('--p',c.n?100*dd/c.n:0);document.getElementById('ringl').textContent=dd+' sur '+c.n+' faits'});
+  UI.enter(view);
+  UI.spy([...view.querySelectorAll('.side a')],hs);
+}
+function renderBank(){
+  const tot=CH.reduce((a,c)=>a+c.n,0);
+  view.innerHTML=`<section class="hero band"><div class="wrap" style="max-width:1120px">
+  <div class="crumb" data-rise><a href="#accueil">Entretiens quant</a> · Banque de problèmes</div>
+  <h1 style="margin-top:10px" data-rise>Tous les problèmes, du plus simple au plus dur</h1>
+  <p class="lead" data-rise>${tot} problèmes rangés par niveau puis par thème. Cherche d'abord, ouvre l'indice ensuite, et ne lis la solution qu'après avoir écrit une réponse.</p>
+  <div class="chips" data-rise><span class="chip"><i class="ring" id="ring"></i><span id="ringl"></span></span></div></div></section>
+  <div class="band"><div class="wrap" style="max-width:1120px">
+  <div class="filters"><div class="seg" id="segl">${[['all','Tous les niveaux']].concat(LV.map(l=>[String(l[0]),l[1]])).map(([k,l])=>`<button type="button" aria-pressed="${k===bLv}" data-k="${k}">${l}</button>`).join('')}</div>
+  <div class="seg" id="segp">${[['all','Tous les thèmes']].concat(PARTS.map(p=>[p[0],p[1]])).map(([k,l])=>`<button type="button" aria-pressed="${k===bPart}" data-k="${k}">${l}</button>`).join('')}</div>
+  <label class="chk hide"><input type="checkbox" id="hide"> Masquer les problèmes faits</label></div>
+  <div id="bank" class="doc bank"></div></div></div>`;
+  const ring=()=>{const all=CH.reduce((a,c)=>a+nDone(c.id),0);document.getElementById('ring').style.setProperty('--p',tot?100*all/tot:0);document.getElementById('ringl').textContent=all+' sur '+tot+' faits'};ring();
+  const draw=(ts=true)=>{const hide=document.getElementById('hide').checked,box=document.getElementById('bank');
+    box.innerHTML='';
+    LV.filter(l=>bLv==='all'||String(l[0])===bLv).forEach(([s,l,d])=>{const sec=document.createElement('section');sec.id='n'+s;sec.innerHTML=`<h2>${l}</h2><p class="lvd">${d}</p>`;let cnt=0;
+      CH.filter(c=>bPart==='all'||c.part===bPart).forEach(c=>order(c.tpl).forEach((x,k)=>{if((+x.dataset.s||1)!==s)return;if(hide&&done[c.id]&&done[c.id][k])return;
+        const y=x.cloneNode(true);decorate(y,c.id,k,'b-',`<div class="orig"><a href="#c-${c.id}--p${k}">${c.t}</a></div>`);sec.appendChild(y);cnt++}));
+      if(!cnt)sec.insertAdjacentHTML('beforeend','<p class="lvd">Aucun problème avec ces filtres.</p>');
+      box.appendChild(sec)});
+    bindChecks(box,()=>{ring();if(document.getElementById('hide').checked)setTimeout(()=>{draw()},700)});
+    UI.enter(box);if(ts)return typeset()};
+  [['segl',v=>bLv=v],['segp',v=>bPart=v]].forEach(([id,set])=>{const seg=document.getElementById(id);UI.seg(seg);
+    seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{set(b.dataset.k);seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));UI.seg(seg);draw()})});
+  document.getElementById('hide').onchange=draw;
+  UI.enter(view);
+  draw(false);
+}
+function randomPb(){const all=[];CH.forEach(c=>{for(let k=0;k<c.n;k++)if(!(done[c.id]&&done[c.id][k]))all.push([c.id,k])});
+  if(!all.length)return;const [id,k]=all[Math.floor(Math.random()*all.length)];location.hash='c-'+id+'--p'+k}
+document.getElementById('rnd').onclick=randomPb;
+UI.palette(()=>{const it=[{t:'Banque de problèmes',sub:'Tous les problèmes par niveau',href:'#problemes'}];CH.forEach(c=>{const part=PARTS.find(p=>p[0]===c.part)[1];it.push({t:c.t,sub:part,k:c.d,href:'#c-'+c.id});
+  let sec=-1;[...c.tpl.content.children].forEach(el=>{if(el.tagName==='H2'){sec++;it.push({t:el.textContent,sub:c.t,href:'#c-'+c.id+'--s'+sec})}
+    else if(el.classList&&el.classList.contains('box')){const b=el.querySelector('b.k');if(b&&sec>=0)it.push({t:b.textContent,sub:c.t,href:'#c-'+c.id+'--s'+sec})}});
+  order(c.tpl).forEach((x,k)=>it.push({t:'Problème · '+(x.dataset.t||''),sub:c.t+' · niveau '+(x.dataset.s||1),k:x.textContent.slice(0,200),href:'#c-'+c.id+'--p'+k}))});return it});
+let cur='';
+function route(){
+  const h=location.hash.slice(1)||'accueil';
+  const m=h.match(/^c-(.+?)(?:--([ps])(\d+))?$/);
+  const c=m&&CH.find(x=>x.id===m[1]);
+  const bank=/^problemes(--n\d)?$/.test(h),bm=h.match(/--n(\d)$/);
+  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',bank?a.dataset.nav==='bank':(!c&&a.dataset.nav==='home')));
+  const target=()=>{if(c&&m[2])return document.getElementById((m[2]==='p'?'p-':'s-')+c.id+'-'+m[3]);if(bank)return bm?document.getElementById('n'+bm[1]):null;if(!c&&h!=='accueil')return document.getElementById(h);return null};
+  const page=c?c.id:bank?'bank':'accueil';
+  if(cur!==page){
+    UI.spyT=[];
+    if(c)renderChap(c);else if(bank){bLv='all';renderBank()}else renderHome();
+    cur=page;UI.swap(view);window.scrollTo(0,0);UI.onScroll();
+    typeset().then(()=>{const t=target();if(t)setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'start'}),60)});
+  }else{const t=target();if(t)t.scrollIntoView({behavior:UI.reduce?'auto':'smooth',block:'start'});else window.scrollTo({top:0,behavior:'smooth'})}
+}
+UI.hub('quant');UI.hubStat('quant',CH,nDone);UI.space();
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</html>
