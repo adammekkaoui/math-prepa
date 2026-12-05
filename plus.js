@@ -485,7 +485,7 @@ function bindProb(el,k,live){const box=el.querySelector('.sprob');if(!box)return
   const S=myLocal();S[k]=S[k]||{};
   if(hash(v)===answers()[k]){S[k].at=Date.now();S[k].late=curWeek()>k?1:0;LS.set('semaine-v1',S);pushSem();
    el.innerHTML=probCard(k,live);bindProb(el,k,live);tset(el);drawLB()}
-  else{S[k].t=(S[k].t||0)+1;LS.set('semaine-v1',S);pushSem();msg.textContent='Ce n\'est pas la bonne réponse. Vérifie ton calcul et réessaie.';msg.className='note smsg err'}};
+  else{S[k].t=(S[k].t||0)+1;LS.set('semaine-v1',S);pushSem();const it=/int[ée]gr/i.test((window.SEMAINE[k]||{}).th||'');msg.innerHTML=(it?'<b class="large">T\'es l<span class="aa">aaa</span>rge</b> ':'')+'Ce n\'est pas la bonne réponse. Vérifie ton calcul et réessaie.';msg.className='note smsg err';if(it){msg.classList.remove('nope');void msg.offsetWidth;msg.classList.add('nope')}}};
  go.onclick=check;inp.onkeydown=e=>{if(e.key==='Enter')check()}}
 function drawProblem(k,live){const el=$('spb');el.innerHTML=probCard(k,live);bindProb(el,k,live);tset(el)}
 function drawArchive(n){const el=$('sarch');const ks=[];for(let k=n-1;k>=0;k--)if(k!==Math.min(curWeek(),(window.SEMAINE||[]).length-1)||curWeek()>=(window.SEMAINE||[]).length)ks.push(k);
@@ -505,11 +505,11 @@ let pushT;function pushSem(){if(!SM.db||!SM.write||!SM.uid)return;clearTimeout(p
  try{await SM.db.doc('semaine/'+SM.uid).set({s:JSON.stringify(myLocal()),at:Date.now()})}catch(e){if(e&&/grant|perm|denied|invalid/i.test(String(e.code||e.message||''))){SM.write=false;SM.err='ro';drawLB()}}SM.busy=false},600)}
 async function drawLB(){const el=$('slb');if(!el)return;const note=$('snote');
  if(SM.err==='nodb'){const me=myLocal(),N=(window.SEMAINE||[]).length;let p=0,n=0;for(let k=0;k<N;k++)if(me[k]&&me[k].at){p+=ptsOf(me,k,9);n++}
-  el.innerHTML=`<ol class="lb"><li class="me"><span class="rk">★</span><span class="nm">Toi</span><span class="sc">${p} pts</span><small>${n} résolu${n>1?'s':''}</small></li></ol>`;
+  el.innerHTML=`<ol class="plb"><li class="me"><span class="rk">★</span><span class="nm">Toi</span><span class="sc">${p} pts</span><small>${n} résolu${n>1?'s':''}</small></li></ol>`;
   note.textContent='Le classement entre joueurs n\'existe que sur la version en ligne liée à un compte. Ici, tes réponses et tes points sont enregistrés dans ce navigateur (sans les bonus de rapidité).';return}
  if(!SM.loaded){el.innerHTML=`<p class="empty">${SM.err==='slow'||SM.err==='err'?'Le classement ne répond pas pour l\'instant. Tes réponses sont gardées dans ce navigateur.':'Chargement du classement…'}</p>`;return}
  const R=ranking();if(SM.uid&&SM.user&&SM.user.profiles){const miss=R.map(r=>r.id).filter(id=>!(id in SM.names));if(miss.length){try{const ps=await SM.user.profiles(miss);miss.forEach(id=>SM.names[id]=(ps[id]&&ps[id].name)||'')}catch(e){miss.forEach(id=>SM.names[id]='')}}}
- el.innerHTML=R.length?`<ol class="lb">${R.slice(0,20).map((r,i)=>`<li class="${r.id===SM.uid?'me':''}"><span class="rk">${i+1}</span><span class="nm"></span><span class="sc">${r.p} pts</span><small>${r.n} résolu${r.n>1?'s':''}</small></li>`).join('')}</ol>`:'<p class="empty">Personne n\'a encore résolu de problème. À toi de jouer !</p>';
+ el.innerHTML=R.length?`<ol class="plb">${R.slice(0,20).map((r,i)=>`<li class="${r.id===SM.uid?'me':''}"><span class="rk">${i+1}</span><span class="nm"></span><span class="sc">${r.p} pts</span><small>${r.n} résolu${r.n>1?'s':''}</small></li>`).join('')}</ol>`:'<p class="empty">Personne n\'a encore résolu de problème. À toi de jouer !</p>';
  el.querySelectorAll('.nm').forEach((n,i)=>n.textContent=(R[i].id===SM.uid?'Toi':SM.names[R[i].id])||'Joueur '+(i+1));
  const myR=R.findIndex(r=>r.id===SM.uid);
  note.textContent=SM.err==='ro'?'Ton accès actuel permet de voir le classement, pas d\'y figurer : tes réponses restent dans ce navigateur.':!SM.uid?'Connecte-toi à claude.ai pour apparaître dans le classement.':myR>=0?`Tu es ${myR+1}${myR?'e':'er'} sur ${R.length}.`:'Résous un problème pour entrer dans le classement.'}
@@ -539,7 +539,7 @@ function badges(){const B=P.badgeList(),ok=B.filter(b=>b.ok).length;
  X.view.innerHTML=`<section class="hero band"><div class="wrap"><div class="crumb" data-rise><a href="#accueil">Accueil</a> · <a href="#progression">Progression</a> · Badges</div>
  <h1 class="holo" id="h1" style="margin-top:10px" data-rise>Badges</h1><p class="lead" data-rise>Des récompenses pour ton travail sur tout le site : cours, colles, flashcards, exercices générés, problème de la semaine, lectures. Elles sont calculées à partir de ta progression, enregistrée dans ce navigateur.</p>
  <div class="stats" data-rise><div><b data-count="${ok}">0</b><span>badges obtenus</span></div><div><b data-count="${B.length}">0</b><span>badges en tout</span></div></div></div></section>
- <section class="band"><div class="wrap"><div class="bgrid">${B.map(b=>`<div class="badge${b.ok?' ok':''}" data-rise><span class="bico">${b.ico}</span><b>${b.t}</b><small>${b.d}</small><div class="meter"><i data-w="${Math.min(100,Math.round(100*b.v/b.n))}"></i></div><small class="bv">${b.ok?'Obtenu':Math.min(b.v,b.n)+' / '+b.n}</small></div>`).join('')}</div>
+ <section class="band"><div class="wrap"><div class="bgrid">${B.map(b=>`<div class="pbadge${b.ok?' ok':''}" data-rise><span class="bico">${b.ico}</span><b>${b.t}</b><small>${b.d}</small><div class="meter"><i data-w="${Math.min(100,Math.round(100*b.v/b.n))}"></i></div><small class="bv">${b.ok?'Obtenu':Math.min(b.v,b.n)+' / '+b.n}</small></div>`).join('')}</div>
  <p class="note"><a href="#progression">← Retour à la progression</a></p></div></section>`;
  X.UI.meters(X.view)}
 P.badgePanel=()=>{const B=P.badgeList(),ok=B.filter(b=>b.ok);return `<div class="panel" data-rise><div class="dashhead"><div class="dial" style="--p:${Math.round(100*ok.length/B.length)}"><b>${ok.length}</b></div><div><h3>Badges</h3><p>${ok.length} sur ${B.length} obtenus</p><p><a href="#badges">Voir tous les badges →</a></p></div></div>${ok.length?`<p class="thms">${ok.slice(-8).map(b=>`<span class="chip">${b.ico} ${b.t}</span>`).join(' ')}</p>`:''}</div>

@@ -20,6 +20,15 @@ Le site est entièrement statique (HTML, CSS et JavaScript, sans serveur ni base
 3. Dans le dépôt : **Settings → Pages**, « Source : Deploy from a branch », branche `main`, dossier `/ (root)`, puis « Save ».
 4. Après une ou deux minutes, le site est en ligne à l'adresse `https://TON-PSEUDO.github.io/maths-prepa/`.
 
+## Mettre à jour un site déjà en ligne
+
+1. Décompresse le zip reçu.
+2. Sur la page du dépôt : « Add file » puis « Upload files ».
+3. Glisse **tous** les fichiers du dossier (les anciens sont remplacés, les nouveaux ajoutés), puis « Commit changes ».
+4. Attends une ou deux minutes et recharge le site (Ctrl+Maj+R, ou Cmd+Maj+R sur Mac, pour éviter l'ancienne version en cache).
+
+Il n'y a rien à supprimer : aucun ancien fichier n'est devenu inutile. La progression des visiteurs est conservée.
+
 Astuce : si le dépôt s'appelle exactement `TON-PSEUDO.github.io`, le site est servi directement à `https://TON-PSEUDO.github.io/`.
 
 Le fichier `.nojekyll` est caché sur macOS et Linux : vérifie qu'il est bien envoyé (en ligne de commande, `git add .` le prend). Sans lui le site marche quand même ; il évite seulement un traitement inutile par GitHub.
@@ -30,9 +39,9 @@ Le fichier `.nojekyll` est caché sur macOS et Linux : vérifie qu'il est bien e
 |---|---|
 | `index.html` | Site principal : cours, DS, colles, oraux, formulaire, réviser, comprendre, problème de la semaine, concours, progression, contact |
 | `olympiades.html`, `quant.html`, `riemann.html` | Rubriques Olympiades, Entretiens quant, Hypothèse de Riemann |
-| `integrales.html` | Défi des intégrales |
-| `chapitres*.js`, `cours-mp.js` | Chapitres de cours |
-| `ds.js`, `ds-1a.js` | DS corrigés |
+| `integrales.html` | Défi des intégrales (180 intégrales et 24 exclusives) |
+| `chapitres*.js`, `cours-mp.js`, `exos-plus.js` | Chapitres de cours et exercices supplémentaires |
+| `ds.js`, `ds-1a.js`, `ds-plus.js` | DS corrigés |
 | `colles*.js`, `oraux.js` | Exercices de colle et d'oral |
 | `formulaire.js`, `flash.js`, `methodes.js`, `contrex.js`, `histoire.js`, `annales.js`, `ecoles.js`, `semaine.js` | Formulaire, flashcards, méthodes, contre-exemples, histoire, annales, écoles, problème de la semaine |
 | `plus.js` | Code des rubriques Réviser, Comprendre, Semaine, Concours et Badges |
@@ -41,6 +50,8 @@ Le fichier `.nojekyll` est caché sur macOS et Linux : vérifie qu'il est bien e
 ## Modifier le site
 
 Le contenu est dans les fichiers `.js` (un objet JavaScript par chapitre, DS, colle…). Les formules s'écrivent en LaTeX entre `\(` et `\)` ; à l'intérieur, écrire `\lt` et `\gt` au lieu de `<` et `>`.
+
+Outils pour les visiteurs : la recherche (touche `/` ou Ctrl+K) fouille aussi le texte des cours, exercices, colles et DS ; le bouton « Imprimer ou PDF » d'un chapitre ou d'un DS donne une version papier propre ; la page Progression permet de sauvegarder sa progression dans un code ou un fichier et de la restaurer sur un autre appareil.
 
 Pour voir le site sur ton ordinateur avant de publier, ouvre un terminal dans ce dossier et lance `python3 -m http.server`, puis va sur `http://localhost:8000`.
 

@@ -391,8 +391,8 @@ button.card{font:inherit;text-align:left;cursor:pointer;width:100%}
 .fside{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;border:1px solid var(--line);background:var(--glass);padding:clamp(20px,3.5vw,40px);min-height:240px;display:flex;flex-direction:column;justify-content:center;gap:12px;font-size:18px;line-height:1.7;overflow-x:auto}
 .fside small{font:700 12px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
 .fside em{font-size:13.5px;color:var(--soft);font-style:normal}
-.fb{transform:rotateY(180deg);border-color:rgb(62 242 168/.4)}
-.fb small{color:var(--mint)}
+.fside.fb{transform:rotateY(180deg);border-color:rgb(62 242 168/.4)}
+.fside.fb small{color:var(--mint)}
 .fc:focus-visible .fside{box-shadow:0 0 0 3px rgb(54 226 255/.4)}
 .fbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
 .fbtns .kbd{opacity:.7}
@@ -440,23 +440,54 @@ button.card{font:inherit;text-align:left;cursor:pointer;width:100%}
 .sans input{flex:1 1 180px;font:16px/1.5 Inter,sans-serif;color:var(--ink);background:rgb(4 6 15/.6);border:1px solid rgb(125 140 255/.3);border-radius:12px;padding:10px 13px}
 .sans input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgb(54 226 255/.18)}
 .sarc{margin-bottom:14px}
-.lb{list-style:none;padding:0;margin:0;display:grid;gap:6px}
-.lb li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;grid-template-areas:"r n s" "r m m";gap:0 10px;align-items:center;padding:8px 10px;border-radius:12px;background:rgb(255 255 255/.03)}
-.lb li.me{background:rgb(54 226 255/.1);box-shadow:inset 0 0 0 1px rgb(54 226 255/.4)}
-.lb .rk{grid-area:r;font:700 16px 'Space Grotesk',sans-serif;color:var(--cyan);text-align:center}
-.lb .nm{grid-area:n;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lb .sc{grid-area:s;font:600 14px 'JetBrains Mono',monospace;color:var(--sun)}
-.lb small{grid-area:m;color:var(--soft);font-size:12.5px}
+.plb{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.plb li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;grid-template-areas:"r n s" "r m m";gap:0 10px;align-items:center;padding:8px 10px;border-radius:12px;background:rgb(255 255 255/.03)}
+.plb li.me{background:rgb(54 226 255/.1);box-shadow:inset 0 0 0 1px rgb(54 226 255/.4)}
+.plb .rk{grid-area:r;font:700 16px 'Space Grotesk',sans-serif;color:var(--cyan);text-align:center}
+.plb .nm{grid-area:n;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plb .sc{grid-area:s;font:600 14px 'JetBrains Mono',monospace;color:var(--sun)}
+.plb small{grid-area:m;color:var(--soft);font-size:12.5px}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
-.badge{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:20px;border:1px solid var(--line);background:var(--glass);opacity:.62;filter:grayscale(.7)}
-.badge.ok{opacity:1;filter:none;border-color:rgb(255 201 74/.45);box-shadow:0 0 30px -12px rgb(255 201 74/.5)}
-.badge .bico{width:52px;height:52px}
-.badge.ok .bico{background:linear-gradient(135deg,var(--sun),var(--coral))}
-.badge small{color:var(--soft);font-size:13.5px}
-.badge .bv{font:600 12.5px 'JetBrains Mono',monospace}
-@media print{.top,.rub,footer,#space,.hero,.subnav,#pout .btn,.grid2>.panel:first-child{display:none!important}.grid2{display:block}body{background:#fff;color:#000}.panel{background:none!important;border:none}a{color:#000}}
+.pbadge{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:20px;border:1px solid var(--line);background:var(--glass);opacity:.62;filter:grayscale(.7)}
+.pbadge.ok{opacity:1;filter:none;border-color:rgb(255 201 74/.45);box-shadow:0 0 30px -12px rgb(255 201 74/.5)}
+.pbadge .bico{width:52px;height:52px}
+.pbadge.ok .bico{background:linear-gradient(135deg,var(--sun),var(--coral))}
+.pbadge small{color:var(--soft);font-size:13.5px}
+.pbadge .bv{font:600 12.5px 'JetBrains Mono',monospace}
+/* Recherche plein texte, boutons-puces, sauvegarde */
+.palbox li a{flex-wrap:wrap}
+.palbox li a .snip{flex:1 0 100%;color:var(--soft);font-size:12.5px;font-style:normal;white-space:normal;line-height:1.45}
+.palbox mark{background:color-mix(in srgb,var(--cyan) 26%,transparent);color:var(--ink);border-radius:3px;padding:0 2px}
+button.chip{font:inherit;font-size:14px;cursor:pointer;transition:background .2s,border-color .2s}
+button.chip:hover{background:rgb(255 255 255/.13);border-color:rgb(255 255 255/.28)}
+.backup textarea{width:100%;font:13px/1.5 ui-monospace,Menlo,monospace;color:var(--ink);background:rgb(4 6 15/.6);border:1px solid rgb(125 140 255/.3);border-radius:12px;padding:10px 12px;resize:vertical;word-break:break-all;margin:6px 0 2px}
+.backup .cta{margin-top:8px}
+/* Impression : encre sombre sur papier blanc, sans navigation ni décor */
+@media print{
+:root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#111;--soft:#444;--pri:#1d2b9a;--cyan:#0a6a80;--coral:#a3203a;--mint:#0b7a4b;--sun:#8a5a00;--surf:#f4f5f8;--card:#fff;--line:#ccc;--glass:#fff;--shadow:none;--night:#fff;--nink:#111;--nsoft:#444}
+html,body{background:#fff!important;color:#111!important;font-size:12pt}
+body::before,.hero::before,.hero::after,.panel::after,.figbox::after,.hubcard::after{display:none!important}
+.top,.rub,footer,#space,.subnav,.side,.mtoc,.cta,.pager,.btn,.chips,.crumb,canvas,.readbar,.chk,#pout .btn,.grid2>.panel:first-child{display:none!important}
+.band{padding:0!important}.hero{padding:0 0 8pt!important;background:none!important;overflow:visible!important}
+.hero h1,h1,h2,h3{color:#000!important}
+.holo{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#000!important;animation:none!important}
+.layout{display:block!important}.grid2{display:block}
+[data-rise]{opacity:1!important;transform:none!important}
+*{animation:none!important;transition:none!important;box-shadow:none!important;text-shadow:none!important}
+.panel,.ex,.q,.thm,.figbox{background:none!important;border:1px solid #ccc!important;break-inside:avoid}
+.ex{border-width:0 0 1px!important;padding:6pt 0!important}.q{border-width:0 0 1px!important;border-radius:0!important;padding:6pt 0 6pt 40pt!important}.q>.qn{left:0!important;top:6pt!important}
+a{color:#000;text-decoration:none}
+details>summary{color:#000;font-weight:600}
+mjx-container{color:#000!important}
+}
 .field .chk input,.plan .chk input{width:42px;flex:none;padding:0;border:0;min-height:0}
 .pweak .chk{align-items:flex-start}
+.smsg .large{display:inline-block;margin-right:4px;font:800 1.25em/1.2 'Space Grotesk',sans-serif;color:#fff;text-shadow:0 0 18px rgb(255 107 139/.75)}
+.smsg .large .aa{display:inline-block;transform-origin:0 50%;animation:aaa .9s cubic-bezier(.2,1.6,.4,1) both}
+.smsg.nope{animation:shake .45s ease}
+@keyframes aaa{from{transform:scaleX(.7);margin-right:-.45em}to{transform:scaleX(1.55);margin-right:.9em}}
+@keyframes shake{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.smsg .large .aa{animation:none;transform:scaleX(1.4);margin-right:.6em}.smsg.nope{animation:none}}
 /*THEME-END*/
 /* Propre à la section quant */
 .doc pre{background:var(--night);color:#e6e9ff;border-radius:12px;padding:14px 16px;overflow-x:auto;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:12px 0}
@@ -1365,15 +1396,23 @@ UI.spyNow=()=>{if(!UI.spyT.length||!UI.spyT[0].isConnected)return;let cur=UI.spy
 UI.onScroll=()=>{UI.spyNow();if(!UI.bar)return;const a=document.querySelector('article.doc');if(!a){UI.bar.style.transform='scaleX(0)';return}
   const r=a.getBoundingClientRect(),h=r.height-innerHeight*.6;UI.bar.style.transform=`scaleX(${Math.max(0,Math.min(1,-r.top/(h>0?h:1)))})`};
 addEventListener('scroll',UI.onScroll,{passive:true});
+/* Recherche plein texte : chaque page fournit UI.fullText(), liste construite une fois avec UI.ftMake([[titre,sous-titre,lien,html],...]). */
+UI.plain=h=>String(h).replace(/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/g,' … ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(/(\s*…\s*)+/g,' … ').replace(/\s+/g,' ').trim();
+UI.ftMake=L=>L.map(([t,sub,href,html])=>{const o=UI.plain(html);let n='';const map=[];for(let i=0;i<o.length;i++){const c=UI.norm(o[i]);for(let j=0;j<c.length;j++){n+=c[j];map.push(i)}}return{t,sub,href,o,n,map}});
+UI.snip=(e,i,len)=>{const a=e.map[i],b=e.map[Math.min(i+len,e.map.length)-1]+1,s=Math.max(0,a-70),z=Math.min(e.o.length,b+90);
+  return(s?'…':'')+UI.esc(e.o.slice(s,a))+'<mark>'+UI.esc(e.o.slice(a,b))+'</mark>'+UI.esc(e.o.slice(b,z))+(z<e.o.length?'…':'')};
 UI.palette=(getItems)=>{
   let box=null,sel=0,list=[];
   const close=()=>{if(box){box.remove();box=null}};
   const draw=q=>{const n=UI.norm(q.trim());const all=getItems();
     list=(n?all.filter(it=>UI.norm(it.t+' '+(it.sub||'')+' '+(it.k||'')).includes(n)):all).slice(0,40);sel=0;
-    box.querySelector('ul').innerHTML=list.length?list.map((it,i)=>`<li><a href="${it.href}" data-i="${i}" class="${i?'':'on'}"><span>${UI.esc(it.t)}</span><small>${UI.esc(it.sub||'')}</small></a></li>`).join(''):`<li class="empty">Aucun résultat</li>`};
+    /* recherche dans le texte des cours, exercices et sujets : extrait autour du mot trouvé */
+    if(n.length>=3&&UI.fullText){const seen=new Set(list.map(it=>it.href));let m=0;
+      for(const e of UI.fullText()){if(m>=30)break;if(seen.has(e.href))continue;const i=e.n.indexOf(n);if(i<0)continue;seen.add(e.href);m++;list.push({t:e.t,sub:e.sub,href:e.href,snip:UI.snip(e,i,n.length)})}}
+    box.querySelector('ul').innerHTML=list.length?list.map((it,i)=>`<li><a href="${it.href}" data-i="${i}" class="${i?'':'on'}"><span>${UI.esc(it.t)}</span><small>${UI.esc(it.sub||'')}</small>${it.snip?`<em class="snip">${it.snip}</em>`:''}</a></li>`).join(''):`<li class="empty">Aucun résultat</li>`};
   const mark=()=>box.querySelectorAll('li a').forEach((a,i)=>{a.classList.toggle('on',i===sel);if(i===sel)a.scrollIntoView({block:'nearest'})});
   const open=()=>{if(box)return;box=document.createElement('div');box.className='pal';
-    box.innerHTML=`<div class="palbox" role="dialog" aria-label="Recherche"><input id="palq" type="search" placeholder="Chercher un chapitre, un théorème, une notion…" autocomplete="off"><ul></ul></div>`;
+    box.innerHTML=`<div class="palbox" role="dialog" aria-label="Recherche"><input id="palq" type="search" placeholder="Chercher un chapitre, un théorème, un mot du cours…" autocomplete="off"><ul></ul></div>`;
     document.body.appendChild(box);const inp=box.querySelector('input');draw('');inp.focus();
     inp.oninput=()=>draw(inp.value);
     box.onclick=e=>{if(e.target===box)close();if(e.target.closest('a'))setTimeout(close,0)};
