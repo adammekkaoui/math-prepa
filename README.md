@@ -33,6 +33,23 @@ Astuce : si le dépôt s'appelle exactement `TON-PSEUDO.github.io`, le site est 
 
 Le fichier `.nojekyll` est caché sur macOS et Linux : vérifie qu'il est bien envoyé (en ligne de commande, `git add .` le prend). Sans lui le site marche quand même ; il évite seulement un traitement inutile par GitHub.
 
+## Référencement Google (à faire une fois)
+
+Le dossier contient de quoi apparaître dans Google : une page texte par chapitre dans `cours/` (par exemple `cours/series-entieres.html`), des titres et descriptions travaillés, une image de partage `og.png`, `sitemap.xml` et `robots.txt`.
+
+1. Une fois le site en ligne, ouvre `sitemap.xml` et `robots.txt` sur GitHub (icône crayon) et remplace `https://TON-PSEUDO.github.io/maths-prepa/` par la vraie adresse du site, puis « Commit changes ». (Ou donne l'adresse à Claude : il la met partout, y compris dans les balises « canonical » et l'image de partage.)
+2. Va sur [Google Search Console](https://search.google.com/search-console), ajoute la propriété « Préfixe de l'URL » avec l'adresse du site, valide avec la méthode « Balise HTML » (colle la balise dans `index.html`, juste après `<head>`), puis dans « Sitemaps » envoie `sitemap.xml`.
+3. Google met en général quelques jours à quelques semaines pour indexer les pages. Partager le lien (Instagram, Discord de prépa…) accélère les choses.
+
+## Nouveautés du 10 décembre 2026
+
+- **Cartes à partager** : boutons « Partager sur Instagram » (intégrale résolue, défi du jour, profil, duel, badges, progression, flamme) qui fabriquent une image au format post ou story, avec le lien du site.
+- **Duel d'intégrales** (`integrales.html#duel`) : on résout une intégrale tirée au sort, on envoie le lien ou le code, l'ami doit battre le temps. Marche sans serveur.
+- **Saison mensuelle et classement par prépa** : visibles avec tous les joueurs sur la version en ligne de Claude ; ici, seuls tes propres points s'affichent (pas de base de données sur GitHub).
+- **Flamme** : série de jours actifs sur l'accueil, avec rappel quotidien (fichier agenda `.ics` ou notification du navigateur).
+- **Mode révision avant DS** (`#avant-ds`) et **correcteur de copie par IA** (`#correcteur`) : la correction par IA a besoin d'un serveur et ne marche que sur la version Claude ; ici, la page propose une auto-correction guidée.
+- **Mode néon, sons et nouveaux secrets** dans le défi des intégrales (boutons ✦ et ♪ en haut, ou dans le profil sur téléphone).
+
 ## Contenu du dossier
 
 | Fichier | Rôle |
@@ -45,6 +62,9 @@ Le fichier `.nojekyll` est caché sur macOS et Linux : vérifie qu'il est bien e
 | `colles*.js`, `oraux.js` | Exercices de colle et d'oral |
 | `formulaire.js`, `flash.js`, `methodes.js`, `contrex.js`, `histoire.js`, `annales.js`, `ecoles.js`, `semaine.js` | Formulaire, flashcards, méthodes, contre-exemples, histoire, annales, écoles, problème de la semaine |
 | `plus.js` | Code des rubriques Réviser, Comprendre, Semaine, Concours et Badges |
+| `boost.js` | Flamme, plan avant DS, correcteur, cartes à partager |
+| `cours/` | Une page texte par chapitre, pour Google |
+| `sitemap.xml`, `robots.txt`, `og.png` | Référencement et image de partage |
 | `favicon.svg`, `404.html`, `.nojekyll` | Icône, page d'erreur, réglage GitHub Pages |
 
 ## Modifier le site
