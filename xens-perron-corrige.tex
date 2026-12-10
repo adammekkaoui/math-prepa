@@ -1,0 +1,82 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.3cm,headheight=14pt]{geometry}
+\usepackage{fancyhdr,lastpage,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{bleu}{RGB}{30,60,140}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsc{Adam Mekkaoui}}
+\rhead{\small DS type X-ENS \textperiodcentered MP \textperiodcentered MPI}
+\cfoot{\small Page \thepage\ sur \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\providecommand{\lt}{<}\providecommand{\gt}{>}
+\newcounter{qq}
+\newcommand{\Q}{\par\medskip\refstepcounter{qq}\noindent\textbf{\textcolor{bleu}{Q\theqq.}}\ }
+\newcommand{\partie}[1]{\par\bigskip{\large\bfseries\textcolor{bleu}{#1}}\par\smallskip}
+\begin{document}
+\begin{center}
+{\large\textsc{Concours blanc de mathématiques}}\\[2pt]
+{\small Épreuve de type X-ENS \;·\; MP · MPI \;·\; 2e année · niveau X-ENS}\\[10pt]
+{\LARGE\bfseries Théorème de Perron et convergence des chaînes de Markov}\\[6pt]
+{\large Corrigé}\\[6pt]
+{\normalsize Sujet rédigé par \textbf{Adam Mekkaoui}}\\[4pt]
+{\small Durée : 4 heures}
+\end{center}
+\hrule\medskip
+Dans tout le problème, \(n\ge2\). Pour \(x\in\mathbb R^n\), on écrit \(x\ge0\) (resp. \(x\gt0\)) si toutes ses coordonnées sont positives (resp. strictement positives), et \(x\ge y\) si \(x-y\ge0\) ; mêmes notations pour les matrices. On note \(\mathbf 1=(1,\dots,1)^T\), \(\|x\|_\infty=\max_i|x_i|\), \(\|x\|_1=\sum_i|x_i|\) et, pour \(f\in\mathbb R^n\), \(\operatorname{osc}(f)=\max_if_i-\min_if_i\). Une matrice \(P\in\mathcal M_n(\mathbb R)\) est dite stochastique si \(P\ge0\) et si la somme des coefficients de chaque ligne vaut 1. Pour \(v\in\mathbb C^n\), on note \(|v|\) le vecteur \((|v_1|,\dots,|v_n|)^T\).
+\partie{Partie I. Matrices stochastiques}
+\Q Montrer que \(P\ge0\) est stochastique si et seulement si \(P\mathbf 1=\mathbf 1\). Montrer que le produit de deux matrices stochastiques est stochastique, et que l'ensemble des matrices stochastiques est un convexe compact de \(\mathcal M_n(\mathbb R)\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \((P\mathbf 1)_i=\sum_jp_{ij}\), d'où l'équivalence. Si \(P,Q\) sont stochastiques, \(PQ\ge0\) et \(PQ\mathbf 1=P\mathbf 1=\mathbf 1\). L'ensemble est défini par des égalités et inégalités larges portant sur des fonctions linéaires des coefficients : il est fermé et convexe. Il est borné (coefficients dans \([0,1]\)) ; en dimension finie, il est compact.
+\Q Soit \(P\) stochastique. Montrer que toute valeur propre complexe \(\lambda\) de \(P\) vérifie \(|\lambda|\le1\), et que \(1\) est valeur propre. Montrer aussi que pour tout \(f\in\mathbb R^n\), \(\min f\le\min Pf\) et \(\max Pf\le\max f\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(P\mathbf 1=\mathbf 1\). Si \(Pv=\lambda v\), \(v\in\mathbb C^n\setminus\{0\}\), choisissons \(i\) avec \(|v_i|=\|v\|_\infty\gt0\) : \(|\lambda||v_i|=\left|\sum_jp_{ij}v_j\right|\le\sum_jp_{ij}|v_j|\le|v_i|\). Pour \(f\) réel, \((Pf)_i=\sum_jp_{ij}f_j\) est une moyenne pondérée (poids positifs de somme 1) des \(f_j\), donc comprise entre \(\min f\) et \(\max f\).
+\partie{Partie II. Contraction et convergence}
+Dans cette partie, \(P\) est stochastique et \(P\gt0\). On pose \(\delta=\min_{i,j}p_{ij}\gt0\).
+\Q Montrer que \(n\delta\le1\). Pour \(i,j\) fixés, on pose \(m_k=\min(p_{ik},p_{jk})\) et \(\theta=1-\sum_km_k\). Montrer que pour tout \(f\in\mathbb R^n\), \((Pf)_i-(Pf)_j\le\theta\operatorname{osc}(f)\), puis que \(\operatorname{osc}(Pf)\le(1-n\delta)\operatorname{osc}(f)\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(1=\sum_kp_{1k}\ge n\delta\). On écrit \((Pf)_i-(Pf)_j=\sum_k(p_{ik}-m_k)f_k-\sum_k(p_{jk}-m_k)f_k\). Les poids \(p_{ik}-m_k\) et \(p_{jk}-m_k\) sont positifs, de sommes toutes deux égales à \(\theta\ge0\). Donc le premier terme est \(\le\theta\max f\) et le second \(\ge\theta\min f\), d'où \((Pf)_i-(Pf)_j\le\theta\operatorname{osc}(f)\). Comme \(m_k\ge\delta\), \(\theta\le1-n\delta\). En prenant \(i\) et \(j\) réalisant le max et le min de \(Pf\), on obtient \(\operatorname{osc}(Pf)\le(1-n\delta)\operatorname{osc}(f)\).
+\Q Soit \(f\in\mathbb R^n\). Montrer que les suites \((\max P^mf)_m\) et \((\min P^mf)_m\) sont adjacentes, et en déduire qu'il existe un réel \(c(f)\) tel que \(\|P^mf-c(f)\mathbf 1\|_\infty\le(1-n\delta)^m\operatorname{osc}(f)\) pour tout \(m\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Par la question 2 appliquée à \(P^mf\), \((\max P^mf)\) décroît et \((\min P^mf)\) croît ; par la question 3, \(\operatorname{osc}(P^mf)\le(1-n\delta)^m\operatorname{osc}(f)\to0\) car \(0\le1-n\delta\lt1\). Les suites sont adjacentes et convergent vers une limite commune \(c(f)\). Pour tout \(i\), \(\min P^mf\le c(f)\le\max P^mf\) et \(\min P^mf\le(P^mf)_i\le\max P^mf\), d'où \(|(P^mf)_i-c(f)|\le\operatorname{osc}(P^mf)\le(1-n\delta)^m\operatorname{osc}(f)\).
+\Q En déduire qu'il existe un vecteur \(\pi\in\mathbb R^n\), avec \(\pi\gt0\) et \(\sum_k\pi_k=1\), tel que \(P^m\to\mathbf 1\pi^T\) quand \(m\to+\infty\), et que \(\pi^TP=\pi^T\). Montrer que \(|(P^m)_{ik}-\pi_k|\le(1-n\delta)^m\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Avec \(f=\varepsilon_k\) (vecteur de base), \(P^m\varepsilon_k\) est la colonne \(k\) de \(P^m\) et converge vers \(c(\varepsilon_k)\mathbf 1\). Posons \(\pi_k=c(\varepsilon_k)\) : \((P^m)_{ik}\to\pi_k\), avec la vitesse annoncée car \(\operatorname{osc}(\varepsilon_k)=1\). Les lignes de \(P^m\) sont de somme 1 (question 1), donc \(\sum_k\pi_k=1\). Pour \(m\ge1\), \((P^m)_{ik}=\sum_l(P^{m-1})_{il}p_{lk}\ge\delta\sum_l(P^{m-1})_{il}=\delta\), donc \(\pi_k\ge\delta\gt0\). Enfin \(P^{m+1}=P^mP\) donne à la limite \(\mathbf 1\pi^T=\mathbf 1\pi^TP\), donc \(\pi^T=\pi^TP\) (en lisant une ligne).
+\Q Montrer que le sous-espace propre de \(P\) associé à 1 est \(\mathbb C\mathbf 1\), que toute autre valeur propre complexe \(\lambda\) vérifie \(|\lambda|\lt1\), et que tout vecteur ligne \(\mu^T\) tel que \(\mu^TP=\mu^T\) est colinéaire à \(\pi^T\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Notons \(\Pi=\mathbf 1\pi^T\) ; \(P^m\to\Pi\) aussi sur \(\mathbb C^n\) par linéarité. Si \(Pv=\lambda v\) avec \(|\lambda|=1\) et \(v\neq0\) : \(\lambda^mv=P^mv\to\Pi v=(\pi^Tv)\mathbf 1\). Comme \(\|\lambda^mv\|_\infty=\|v\|_\infty\), la limite \(w\) est non nulle ; pour \(i\) tel que \(v_i\neq0\), \(\lambda^m\to w_i/v_i=:\ell\neq0\), et \(\lambda^{m+1}\to\lambda\ell=\ell\), donc \(\lambda=1\) et \(v=w\in\mathbb C\mathbf 1\). Avec la question 2, les autres valeurs propres vérifient \(|\lambda|\lt1\). Si \(\mu^TP=\mu^T\), alors \(\mu^T=\mu^TP^m\to\mu^T\Pi=(\mu^T\mathbf 1)\pi^T\).
+\partie{Partie III. Le théorème de Perron}
+Dans cette partie, \(A\in\mathcal M_n(\mathbb R)\) vérifie \(A\gt0\). On note \(\Delta=\{y\in\mathbb R^n\ ;\ y\ge0,\ \|y\|_1=1\}\) et, pour \(x\gt0\), \(r(x)=\min_i\dfrac{(Ax)_i}{x_i}\).
+\Q Montrer que \(Ay\gt0\) pour tout \(y\in\Delta\), que \(K=\left\{\frac{Ay}{\|Ay\|_1}\ ;\ y\in\Delta\right\}\) est une partie compacte de \(\Delta\) formée de vecteurs \(\gt0\), et que \(r\) atteint sur \(K\) un maximum \(r^*\) en un point \(z\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Si \(\alpha=\min a_{ij}\gt0\), \((Ay)_i=\sum_ja_{ij}y_j\ge\alpha\|y\|_1=\alpha\gt0\). L'application \(y\mapsto\frac{Ay}{\|Ay\|_1}\) est continue sur \(\Delta\), compact (fermé borné de \(\mathbb R^n\)), donc \(K\) est compact ; ses éléments sont \(\gt0\) et de norme 1. Sur l'ouvert \(\{x\gt0\}\), \(r\) est continue (minimum fini de fonctions continues), donc elle atteint son maximum sur le compact \(K\).
+\Q Soit \(x\ge0\), \(x\neq0\), et \(t\ge0\) tels que \(Ax\ge tx\). Montrer que \(t\le r^*\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Quitte à diviser par \(\|x\|_1\), \(x\in\Delta\). Comme \(A\ge0\), \(A(Ax-tx)\ge0\), soit \(A(Ax)\ge tAx\). Posons \(w=\frac{Ax}{\|Ax\|_1}\in K\) : \(Aw\ge tw\) et \(w\gt0\), donc \(r(w)\ge t\), et \(t\le r(w)\le r^*\).
+\Q Montrer que \(Az=r^*z\), que \(z\gt0\) et que \(r^*\gt0\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Par définition, \(Az\ge r^*z\). Supposons \(w=Az-r^*z\neq0\). Comme \(w\ge0\) et \(A\gt0\), \(Aw\gt0\) (question 7), c'est-à-dire \(A(Az)\gt r^*Az\) coordonnée par coordonnée. Soit \(s=\frac{Az}{\|Az\|_1}\in K\) (car \(z\in K\subset\Delta\)) : \(\frac{(As)_i}{s_i}\gt r^*\) pour tout \(i\), et le minimum d'un nombre fini de tels réels reste \(\gt r^*\) : \(r(s)\gt r^*\), contradiction. Donc \(Az=r^*z\) ; \(z\in K\) est \(\gt0\), et \(r^*=\frac{(Az)_1}{z_1}\gt0\).
+\Q Montrer que toute valeur propre complexe \(\lambda\) de \(A\) vérifie \(|\lambda|\le r^*\). Ainsi \(r^*\) est le rayon spectral \(\rho(A)\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Si \(Av=\lambda v\), \(v\in\mathbb C^n\setminus\{0\}\), alors \((A|v|)_i=\sum_ja_{ij}|v_j|\ge\left|\sum_ja_{ij}v_j\right|=|\lambda||v_i|\). La question 8 avec \(x=|v|\) et \(t=|\lambda|\) donne \(|\lambda|\le r^*\). Et \(r^*\) est valeur propre (question 9).
+\Q On pose \(\rho=r^*\), \(D=\operatorname{diag}(z_1,\dots,z_n)\) et \(P=\frac1\rho D^{-1}AD\). Montrer que \(P\) est stochastique et \(P\gt0\). En déduire : le sous-espace propre de \(A\) pour \(\rho\) est la droite \(\mathbb Rz\) ; toute autre valeur propre vérifie \(|\lambda|\lt\rho\) ; il existe \(\ell\gt0\) tel que \(\ell^TA=\rho\ell^T\), \(\ell^Tz=1\), et \(\left(\frac A\rho\right)^m\to z\ell^T\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(p_{ij}=\frac{a_{ij}z_j}{\rho z_i}\gt0\) et \(\sum_jp_{ij}=\frac{(Az)_i}{\rho z_i}=1\). \(A\) est semblable à \(\rho P\) : ses valeurs propres sont les \(\rho\lambda\), \(\lambda\) valeur propre de \(P\), et \(Av=\rho\lambda v\iff P(D^{-1}v)=\lambda D^{-1}v\). Par la question 6, le sous-espace propre de \(P\) pour 1 est \(\mathbb C\mathbf 1\), donc celui de \(A\) pour \(\rho\) est \(\mathbb CD\mathbf 1=\mathbb Cz\) (et \(\mathbb Rz\) sur \(\mathbb R\)), et les autres valeurs propres sont de module \(\lt\rho\). Enfin \(\left(\frac A\rho\right)^m=DP^mD^{-1}\to D\mathbf 1\pi^TD^{-1}=z\ell^T\) avec \(\ell=D^{-1}\pi\gt0\). De \(\pi^TP=\pi^T\) on tire \(\pi^TD^{-1}A=\rho\pi^TD^{-1}\), soit \(\ell^TA=\rho\ell^T\), et \(\ell^Tz=\sum_i\pi_i=1\).
+\Q Montrer que \(\rho\) est racine simple de \(\chi_A\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Il suffit de le montrer pour la valeur propre 1 de \(P\) (similitude, \(\chi_A(X)=\rho^n\chi_P(X/\rho)\)). Soit \(k\) sa multiplicité et \(F=\ker(P-I_n)^n\) le sous-espace caractéristique (sur \(\mathbb C\)), stable, de dimension \(k\). Sur \(F\), \(P=I+N\) avec \(N\) nilpotent. Si \(N=0\), \(F\) est inclus dans le sous-espace propre, de dimension 1 : \(k=1\). Si \(N\neq0\), soit \(y\in F\) et \(j_0\ge1\) maximal avec \(N^{j_0}y\neq0\) : \(P^my=\sum_{j\le j_0}\binom mjN^jy\), et \(\binom m{j_0}\) domine les autres coefficients, donc \(\|P^my\|\to+\infty\), ce qui contredit la convergence de \((P^m)\) (question 5). Donc \(N=0\) et \(k=1\).
+\partie{Partie IV. Matrices primitives}
+\Q Soit \(P\) stochastique telle que \(P^s\gt0\) pour un certain \(s\ge1\) (on dit que \(P\) est primitive). Montrer que \(P^m\) converge vers une matrice \(\mathbf 1\pi^T\) avec \(\pi\gt0\), \(\sum\pi_k=1\) et \(\pi^TP=\pi^T\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Notons \(\delta_s\) le plus petit coefficient de \(P^s\), stochastique (question 1) et \(\gt0\). Par la question 2, \(\operatorname{osc}(Pg)\le\operatorname{osc}(g)\) pour tout \(g\). Pour \(m=qs+t\), \(0\le t\lt s\) : \(\operatorname{osc}(P^mf)=\operatorname{osc}((P^s)^qP^tf)\le(1-n\delta_s)^q\operatorname{osc}(f)\to0\). Comme à la question 4 (monotonie du max et du min de \(P^mf\) par la question 2), \(P^mf\to c(f)\mathbf 1\), et l'on conclut comme à la question 5 ; pour \(m\ge s\), \((P^m)_{ik}=\sum_l(P^{m-s})_{il}(P^s)_{lk}\ge\delta_s\), d'où \(\pi\gt0\).
+\Q Soit \(P=\begin{pmatrix}0&1\\\frac12&\frac12\end{pmatrix}\) et \(Q=\begin{pmatrix}0&1\\1&0\end{pmatrix}\). Montrer que \(P\) est primitive, calculer \(\pi\) et les valeurs propres de \(P\). Montrer que \((Q^m)\) ne converge pas, et expliquer ce qui fait défaut.
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(P^2=\begin{pmatrix}\frac12&\frac12\\\frac14&\frac34\end{pmatrix}\gt0\). \(\pi^TP=\pi^T\) s'écrit \(\frac{\pi_2}2=\pi_1\) ; avec \(\pi_1+\pi_2=1\) : \(\pi=\left(\frac13,\frac23\right)\). \(\operatorname{tr}P=\frac12\) et \(\det P=-\frac12\) : les valeurs propres sont \(1\) et \(-\frac12\), et \(P^m-\mathbf 1\pi^T\) est en \(O(2^{-m})\). Pour \(Q\), \(Q^{2m}=I_2\) et \(Q^{2m+1}=Q\) : pas de limite. \(Q\) n'est pas primitive (ses puissances ont toujours des zéros) et possède la valeur propre \(-1\), de module 1 : la conclusion de la question 6 tombe en défaut.
+
+\bigskip\begin{center}--- Fin du corrigé ---\\[2pt]{\small Adam Mekkaoui · Maths Prépa}\end{center}
+\end{document}

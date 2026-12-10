@@ -1,0 +1,80 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.3cm,headheight=14pt]{geometry}
+\usepackage{fancyhdr,lastpage,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{bleu}{RGB}{30,60,140}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsc{Adam Mekkaoui}}
+\rhead{\small DS type Mines-Ponts / Centrale \textperiodcentered MPSI \textperiodcentered MP2I}
+\cfoot{\small Page \thepage\ sur \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\providecommand{\lt}{<}\providecommand{\gt}{>}
+\newcounter{qq}
+\newcommand{\Q}{\par\medskip\refstepcounter{qq}\noindent\textbf{\textcolor{bleu}{Q\theqq.}}\ }
+\newcommand{\partie}[1]{\par\bigskip{\large\bfseries\textcolor{bleu}{#1}}\par\smallskip}
+\begin{document}
+\begin{center}
+{\large\textsc{Concours blanc de mathématiques}}\\[2pt]
+{\small Épreuve de type Mines-Ponts / Centrale \;·\; MPSI · MP2I \;·\; 1re année}\\[10pt]
+{\LARGE\bfseries Polynômes de Tchebychev et interpolation}\\[6pt]
+{\large Corrigé}\\[6pt]
+{\normalsize Sujet rédigé par \textbf{Adam Mekkaoui}}\\[4pt]
+{\small Durée : 4 heures}
+\end{center}
+\hrule\medskip
+Dans tout le problème, \(n\) désigne un entier naturel. Pour une fonction \(g\) continue sur \([-1,1]\), on note \(\|g\|=\sup_{x\in[-1,1]}|g(x)|\). Un polynôme est dit unitaire si son coefficient dominant vaut 1. Les parties II et III utilisent les résultats de la partie I.
+\partie{Partie I. Les polynômes de Tchebychev}
+\Q Montrer qu'il existe une unique suite de polynômes \((T_n)_{n\in\mathbb N}\) de \(\mathbb R[X]\) telle que \(T_n(\cos\theta)=\cos(n\theta)\) pour tout \(\theta\in\mathbb R\), et qu'elle vérifie \(T_0=1\), \(T_1=X\) et \(T_{n+2}=2XT_{n+1}-T_n\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Unicité : deux polynômes qui coïncident sur \([-1,1]=\cos(\mathbb R)\), ensemble infini, sont égaux. Existence : on définit \(T_n\) par la récurrence de l'énoncé et l'on montre la propriété par récurrence double. Elle est vraie pour \(n=0,1\). Si elle l'est aux rangs \(n\) et \(n+1\) : \(\cos((n+2)\theta)+\cos(n\theta)=2\cos\theta\cos((n+1)\theta)\) (formule \(\cos a+\cos b=2\cos\frac{a+b}2\cos\frac{a-b}2\)), donc \(T_{n+2}(\cos\theta)=2\cos\theta\,T_{n+1}(\cos\theta)-T_n(\cos\theta)=\cos((n+2)\theta)\).
+\Q Pour \(n\ge1\), déterminer le degré et le coefficient dominant de \(T_n\). Montrer que \(T_n(-X)=(-1)^nT_n(X)\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Par récurrence double : \(\deg T_n=n\) et le coefficient dominant vaut \(2^{n-1}\) pour \(n\ge1\) (vrai pour \(n=1\) ; pour \(n=2\), \(T_2=2X^2-1\) ; et \(2XT_{n+1}\) a pour terme dominant \(2\cdot2^nX^{n+2}\) alors que \(\deg T_n\lt n+2\)). La parité : \(T_n(-\cos\theta)=T_n(\cos(\pi-\theta))=\cos(n\pi-n\theta)=(-1)^n\cos(n\theta)\), donc \(T_n(-X)\) et \((-1)^nT_n\) coïncident sur \([-1,1]\) et sont égaux.
+\Q Pour \(n\ge1\), déterminer les racines de \(T_n\) et en déduire la factorisation \(T_n=2^{n-1}\prod_{k=0}^{n-1}(X-x_k)\) avec \(x_k=\cos\dfrac{(2k+1)\pi}{2n}\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Pour \(\theta\in[0,\pi]\), \(T_n(\cos\theta)=0\iff\cos(n\theta)=0\iff\theta=\frac{(2k+1)\pi}{2n}\) avec \(0\le k\le n-1\). Les \(x_k\) sont \(n\) réels distincts de \(]-1,1[\) (\(\cos\) est injective sur \([0,\pi]\)), racines de \(T_n\) qui est de degré \(n\) : ce sont toutes ses racines, simples, et \(T_n=2^{n-1}\prod(X-x_k)\) vu le coefficient dominant.
+\Q Montrer que \(\|T_n\|=1\) et que, pour \(n\ge1\), \(T_n(y_j)=(-1)^j\) aux \(n+1\) points \(y_j=\cos\dfrac{j\pi}n\), \(0\le j\le n\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Tout \(x\in[-1,1]\) s'écrit \(\cos\theta\), et \(|T_n(x)|=|\cos(n\theta)|\le1\), avec égalité en \(x=1\). Enfin \(T_n(y_j)=\cos(j\pi)=(-1)^j\), et les \(y_j\) sont distincts, rangés dans l'ordre décroissant \(1=y_0\gt y_1\gt\dots\gt y_n=-1\).
+\Q Montrer que \(T_n\circ T_m=T_{nm}\) et que \(T_n\) est solution sur \(]-1,1[\) de l'équation \((1-x^2)y''-xy'+n^2y=0\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(T_n(T_m(\cos\theta))=T_n(\cos(m\theta))=\cos(nm\theta)=T_{nm}(\cos\theta)\) ; égalité sur \([-1,1]\) donc égalité de polynômes. Pour l'équation, posons \(f(\theta)=T_n(\cos\theta)=\cos(n\theta)\) pour \(\theta\in]0,\pi[\). Alors \(f'(\theta)=-\sin\theta\,T_n'(\cos\theta)\) et \(f''(\theta)=\sin^2\theta\,T_n''(\cos\theta)-\cos\theta\,T_n'(\cos\theta)\). Comme \(f''=-n^2f\), avec \(x=\cos\theta\) : \((1-x^2)T_n''(x)-xT_n'(x)+n^2T_n(x)=0\) pour tout \(x\in]-1,1[\).
+\Q Montrer que pour \(m\neq n\), \(\displaystyle\int_{-1}^1\frac{T_n(x)T_m(x)}{\sqrt{1-x^2}}dx=0\), et calculer cette intégrale lorsque \(m=n\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} L'intégrale converge (intégrande continue sur \(]-1,1[\), dominée par \(\frac C{\sqrt{1-x^2}}\)). Le changement de variable \(x=\cos\theta\), \(\theta\in]0,\pi[\), donne \(\int_0^\pi\cos(n\theta)\cos(m\theta)d\theta=\frac12\int_0^\pi\left(\cos((n+m)\theta)+\cos((n-m)\theta)\right)d\theta\). Si \(m\neq n\), les deux termes donnent 0. Si \(m=n\ge1\), on trouve \(\frac\pi2\) ; si \(m=n=0\), on trouve \(\pi\).
+\partie{Partie II. Une propriété de minimalité}
+\Q Soit \(n\ge1\) et \(P\) unitaire de degré \(n\). On suppose \(\|P\|\lt2^{1-n}\). On pose \(Q=2^{1-n}T_n-P\). Montrer que \((-1)^jQ(y_j)\gt0\) pour \(0\le j\le n\), puis que \(Q\) possède au moins \(n\) racines. Conclure à une contradiction.
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(2^{1-n}T_n\) et \(P\) sont unitaires de degré \(n\), donc \(\deg Q\le n-1\). Par la question 4, \((-1)^jQ(y_j)=2^{1-n}-(-1)^jP(y_j)\ge2^{1-n}-|P(y_j)|\gt0\). Ainsi \(Q\) change strictement de signe entre \(y_{j+1}\) et \(y_j\) pour \(0\le j\le n-1\) ; par le théorème des valeurs intermédiaires, \(Q\) s'annule sur chacun des \(n\) intervalles ouverts disjoints \(]y_{j+1},y_j[\). Un polynôme de degré au plus \(n-1\) ayant \(n\) racines est nul, donc \(P=2^{1-n}T_n\) et \(\|P\|=2^{1-n}\), contradiction.
+\Q En déduire que \(\min\left\{\|P\|\ ;\ P\text{ unitaire de degré }n\right\}=2^{1-n}\) pour \(n\ge1\), et préciser un polynôme qui réalise ce minimum.
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} La question 7 montre \(\|P\|\ge2^{1-n}\) pour tout \(P\) unitaire de degré \(n\), et \(P=2^{1-n}T_n\) est unitaire (question 2) de norme \(2^{1-n}\) (question 4). Le minimum existe donc et vaut \(2^{1-n}\).
+\Q Soit \(a\lt b\). Montrer que le minimum de \(\sup_{[a,b]}|P|\) pour \(P\) unitaire de degré \(n\ge1\) vaut \(2\left(\dfrac{b-a}4\right)^n\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Notons \(\varphi(t)=\frac{a+b}2+\frac{b-a}2t\), bijection affine de \([-1,1]\) sur \([a,b]\). Si \(P\) est unitaire de degré \(n\), \(\tilde P(t)=\left(\frac2{b-a}\right)^nP(\varphi(t))\) est unitaire de degré \(n\), et \(\sup_{[a,b]}|P|=\left(\frac{b-a}2\right)^n\|\tilde P\|\ge\left(\frac{b-a}2\right)^n2^{1-n}=2\left(\frac{b-a}4\right)^n\), avec égalité pour \(\tilde P=2^{1-n}T_n\). La correspondance \(P\leftrightarrow\tilde P\) étant bijective entre polynômes unitaires de degré \(n\), le minimum vaut bien \(2\left(\frac{b-a}4\right)^n\).
+\partie{Partie III. Interpolation de Lagrange}
+Soit \(a_0,\dots,a_n\) des réels deux à deux distincts de \([-1,1]\) et \(\omega=\prod_{i=0}^n(X-a_i)\).
+\Q Montrer que pour toute fonction \(f:[-1,1]\to\mathbb R\), il existe un unique \(P\in\mathbb R_n[X]\) tel que \(P(a_i)=f(a_i)\) pour tout \(i\). On l'exprimera à l'aide des polynômes \(L_i=\prod_{j\neq i}\dfrac{X-a_j}{a_i-a_j}\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} L'application \(\Phi:\mathbb R_n[X]\to\mathbb R^{n+1}\), \(P\mapsto(P(a_0),\dots,P(a_n))\) est linéaire, injective (un polynôme de degré au plus \(n\) ayant \(n+1\) racines est nul) entre espaces de même dimension \(n+1\) : c'est un isomorphisme. Comme \(L_i(a_k)=\delta_{ik}\), l'unique antécédent est \(P=\sum_{i=0}^nf(a_i)L_i\).
+\Q Montrer que \(\sum_{i=0}^na_i^kL_i=X^k\) pour \(0\le k\le n\). En déduire que \(\sum_{i=0}^n\dfrac{a_i^k}{\omega'(a_i)}\) vaut \(0\) pour \(0\le k\le n-1\) et \(1\) pour \(k=n\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(X^k\in\mathbb R_n[X]\) interpole la fonction \(x\mapsto x^k\) : par unicité (question 10), \(X^k=\sum_ia_i^kL_i\). Or \(\omega'(a_i)=\prod_{j\neq i}(a_i-a_j)\), donc \(L_i=\frac{\prod_{j\neq i}(X-a_j)}{\omega'(a_i)}\) a pour coefficient de \(X^n\) le nombre \(\frac1{\omega'(a_i)}\). On compare les coefficients de \(X^n\) : \(\sum_i\frac{a_i^k}{\omega'(a_i)}\) vaut \(1\) si \(k=n\), \(0\) si \(k\lt n\).
+\Q On suppose \(f\) de classe \(C^{n+1}\) sur \([-1,1]\) et l'on note \(P\) son polynôme interpolateur, \(M=\|f^{(n+1)}\|\). Soit \(x\in[-1,1]\) distinct des \(a_i\). En appliquant le théorème de Rolle à \(\varphi(t)=f(t)-P(t)-K\omega(t)\), où \(K\) est choisi tel que \(\varphi(x)=0\), montrer qu'il existe \(\xi\in]-1,1[\) tel que \(f(x)-P(x)=\dfrac{f^{(n+1)}(\xi)}{(n+1)!}\omega(x)\). En déduire \(\|f-P\|\le\dfrac M{(n+1)!}\|\omega\|\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(\omega(x)\neq0\), donc \(K=\frac{f(x)-P(x)}{\omega(x)}\) convient. \(\varphi\) est \(C^{n+1}\) et s'annule aux \(n+2\) points distincts \(a_0,\dots,a_n,x\). Par le théorème de Rolle appliqué entre deux zéros consécutifs, \(\varphi'\) s'annule en au moins \(n+1\) points distincts, puis \(\varphi''\) en \(n\) points, …, \(\varphi^{(n+1)}\) en au moins un point \(\xi\), strictement compris entre le plus petit et le plus grand de ces points, donc dans \(]-1,1[\). Or \(P^{(n+1)}=0\) et \(\omega^{(n+1)}=(n+1)!\) (\(\omega\) unitaire de degré \(n+1\)), donc \(0=f^{(n+1)}(\xi)-K(n+1)!\). D'où la formule, puis \(|f(x)-P(x)|\le\frac M{(n+1)!}|\omega(x)|\), inégalité encore vraie (car \(0\le0\)) aux points \(a_i\).
+\Q Montrer que \(\|\omega\|\ge2^{-n}\) quels que soient les points \(a_i\), avec égalité lorsque les \(a_i\) sont les racines de \(T_{n+1}\). Que retenir pour le choix des points d'interpolation ?
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(\omega\) est unitaire de degré \(n+1\) : par la question 8, \(\|\omega\|\ge2^{1-(n+1)}=2^{-n}\). Si les \(a_i\) sont les racines de \(T_{n+1}\), \(\omega=2^{-n}T_{n+1}\) (question 3) et \(\|\omega\|=2^{-n}\). Les points de Tchebychev minimisent donc la borne d'erreur, qui devient \(\|f-P\|\le\frac M{2^n(n+1)!}\). Ces points se resserrent près des bords de l'intervalle, ce qui évite les oscillations observées avec des points équidistants (phénomène de Runge).
+\Q Application : \(f=\exp\). Déterminer un nombre de points de Tchebychev suffisant pour garantir \(\|f-P\|\le10^{-6}\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Ici \(M=e\lt3\). Avec \(n+1\) points de Tchebychev, l'erreur est au plus \(\frac e{2^n(n+1)!}\). Pour \(n=6\) : \(2^6\cdot7!=322\,560\) et \(\frac{e}{322\,560}\approx8{,}4\cdot10^{-6}\), insuffisant pour la borne. Pour \(n=7\) : \(2^7\cdot8!=5\,160\,960\) et \(\frac e{5\,160\,960}\lt\frac3{5\cdot10^6}=6\cdot10^{-7}\le10^{-6}\). Huit points de Tchebychev (\(n=7\)) suffisent.
+
+\bigskip\begin{center}--- Fin du corrigé ---\\[2pt]{\small Adam Mekkaoui · Maths Prépa}\end{center}
+\end{document}

@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.3cm,headheight=14pt]{geometry}
+\usepackage{fancyhdr,lastpage,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{bleu}{RGB}{30,60,140}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsc{Adam Mekkaoui}}
+\rhead{\small DS type X-ENS \textperiodcentered MP \textperiodcentered MPI}
+\cfoot{\small Page \thepage\ sur \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\providecommand{\lt}{<}\providecommand{\gt}{>}
+\newcounter{qq}
+\newcommand{\Q}{\par\medskip\refstepcounter{qq}\noindent\textbf{\textcolor{bleu}{Q\theqq.}}\ }
+\newcommand{\partie}[1]{\par\bigskip{\large\bfseries\textcolor{bleu}{#1}}\par\smallskip}
+\begin{document}
+\begin{center}
+{\large\textsc{Concours blanc de mathématiques}}\\[2pt]
+{\small Épreuve de type X-ENS \;·\; MP · MPI \;·\; 2e année · niveau X-ENS}\\[10pt]
+{\LARGE\bfseries Théorème de Perron et convergence des chaînes de Markov}\\[6pt]
+{\large Sujet}\\[6pt]
+{\normalsize Sujet rédigé par \textbf{Adam Mekkaoui}}\\[4pt]
+{\small Durée : 4 heures}
+\end{center}
+\hrule\medskip
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small
+L'usage de toute calculatrice est interdit. La qualité de la rédaction, la clarté et la précision des raisonnements entreront pour une part importante dans l'appréciation des copies. Si un candidat repère ce qui lui semble être une erreur d'énoncé, il le signale sur sa copie et poursuit sa composition en expliquant les raisons des initiatives qu'il a été amené à prendre. Les questions peuvent être traitées dans l'ordre souhaité, à condition d'indiquer clairement leur numéro ; un résultat donné par l'énoncé peut être admis pour la suite.}}
+\medskip
+Dans tout le problème, \(n\ge2\). Pour \(x\in\mathbb R^n\), on écrit \(x\ge0\) (resp. \(x\gt0\)) si toutes ses coordonnées sont positives (resp. strictement positives), et \(x\ge y\) si \(x-y\ge0\) ; mêmes notations pour les matrices. On note \(\mathbf 1=(1,\dots,1)^T\), \(\|x\|_\infty=\max_i|x_i|\), \(\|x\|_1=\sum_i|x_i|\) et, pour \(f\in\mathbb R^n\), \(\operatorname{osc}(f)=\max_if_i-\min_if_i\). Une matrice \(P\in\mathcal M_n(\mathbb R)\) est dite stochastique si \(P\ge0\) et si la somme des coefficients de chaque ligne vaut 1. Pour \(v\in\mathbb C^n\), on note \(|v|\) le vecteur \((|v_1|,\dots,|v_n|)^T\).
+\partie{Partie I. Matrices stochastiques}
+\Q Montrer que \(P\ge0\) est stochastique si et seulement si \(P\mathbf 1=\mathbf 1\). Montrer que le produit de deux matrices stochastiques est stochastique, et que l'ensemble des matrices stochastiques est un convexe compact de \(\mathcal M_n(\mathbb R)\).
+\Q Soit \(P\) stochastique. Montrer que toute valeur propre complexe \(\lambda\) de \(P\) vérifie \(|\lambda|\le1\), et que \(1\) est valeur propre. Montrer aussi que pour tout \(f\in\mathbb R^n\), \(\min f\le\min Pf\) et \(\max Pf\le\max f\).
+\partie{Partie II. Contraction et convergence}
+Dans cette partie, \(P\) est stochastique et \(P\gt0\). On pose \(\delta=\min_{i,j}p_{ij}\gt0\).
+\Q Montrer que \(n\delta\le1\). Pour \(i,j\) fixés, on pose \(m_k=\min(p_{ik},p_{jk})\) et \(\theta=1-\sum_km_k\). Montrer que pour tout \(f\in\mathbb R^n\), \((Pf)_i-(Pf)_j\le\theta\operatorname{osc}(f)\), puis que \(\operatorname{osc}(Pf)\le(1-n\delta)\operatorname{osc}(f)\).
+\Q Soit \(f\in\mathbb R^n\). Montrer que les suites \((\max P^mf)_m\) et \((\min P^mf)_m\) sont adjacentes, et en déduire qu'il existe un réel \(c(f)\) tel que \(\|P^mf-c(f)\mathbf 1\|_\infty\le(1-n\delta)^m\operatorname{osc}(f)\) pour tout \(m\).
+\Q En déduire qu'il existe un vecteur \(\pi\in\mathbb R^n\), avec \(\pi\gt0\) et \(\sum_k\pi_k=1\), tel que \(P^m\to\mathbf 1\pi^T\) quand \(m\to+\infty\), et que \(\pi^TP=\pi^T\). Montrer que \(|(P^m)_{ik}-\pi_k|\le(1-n\delta)^m\).
+\Q Montrer que le sous-espace propre de \(P\) associé à 1 est \(\mathbb C\mathbf 1\), que toute autre valeur propre complexe \(\lambda\) vérifie \(|\lambda|\lt1\), et que tout vecteur ligne \(\mu^T\) tel que \(\mu^TP=\mu^T\) est colinéaire à \(\pi^T\).
+\partie{Partie III. Le théorème de Perron}
+Dans cette partie, \(A\in\mathcal M_n(\mathbb R)\) vérifie \(A\gt0\). On note \(\Delta=\{y\in\mathbb R^n\ ;\ y\ge0,\ \|y\|_1=1\}\) et, pour \(x\gt0\), \(r(x)=\min_i\dfrac{(Ax)_i}{x_i}\).
+\Q Montrer que \(Ay\gt0\) pour tout \(y\in\Delta\), que \(K=\left\{\frac{Ay}{\|Ay\|_1}\ ;\ y\in\Delta\right\}\) est une partie compacte de \(\Delta\) formée de vecteurs \(\gt0\), et que \(r\) atteint sur \(K\) un maximum \(r^*\) en un point \(z\).
+\Q Soit \(x\ge0\), \(x\neq0\), et \(t\ge0\) tels que \(Ax\ge tx\). Montrer que \(t\le r^*\).
+\Q Montrer que \(Az=r^*z\), que \(z\gt0\) et que \(r^*\gt0\).
+\Q Montrer que toute valeur propre complexe \(\lambda\) de \(A\) vérifie \(|\lambda|\le r^*\). Ainsi \(r^*\) est le rayon spectral \(\rho(A)\).
+\Q On pose \(\rho=r^*\), \(D=\operatorname{diag}(z_1,\dots,z_n)\) et \(P=\frac1\rho D^{-1}AD\). Montrer que \(P\) est stochastique et \(P\gt0\). En déduire : le sous-espace propre de \(A\) pour \(\rho\) est la droite \(\mathbb Rz\) ; toute autre valeur propre vérifie \(|\lambda|\lt\rho\) ; il existe \(\ell\gt0\) tel que \(\ell^TA=\rho\ell^T\), \(\ell^Tz=1\), et \(\left(\frac A\rho\right)^m\to z\ell^T\).
+\Q Montrer que \(\rho\) est racine simple de \(\chi_A\).
+\partie{Partie IV. Matrices primitives}
+\Q Soit \(P\) stochastique telle que \(P^s\gt0\) pour un certain \(s\ge1\) (on dit que \(P\) est primitive). Montrer que \(P^m\) converge vers une matrice \(\mathbf 1\pi^T\) avec \(\pi\gt0\), \(\sum\pi_k=1\) et \(\pi^TP=\pi^T\).
+\Q Soit \(P=\begin{pmatrix}0&1\\\frac12&\frac12\end{pmatrix}\) et \(Q=\begin{pmatrix}0&1\\1&0\end{pmatrix}\). Montrer que \(P\) est primitive, calculer \(\pi\) et les valeurs propres de \(P\). Montrer que \((Q^m)\) ne converge pas, et expliquer ce qui fait défaut.
+
+\bigskip\begin{center}--- Fin du sujet ---\\[2pt]{\small Adam Mekkaoui · Maths Prépa}\end{center}
+\end{document}

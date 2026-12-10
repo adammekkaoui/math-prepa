@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.3cm,headheight=14pt]{geometry}
+\usepackage{fancyhdr,lastpage,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{bleu}{RGB}{30,60,140}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsc{Adam Mekkaoui}}
+\rhead{\small DS type Centrale-Supélec \textperiodcentered MP \textperiodcentered MPI \textperiodcentered PSI}
+\cfoot{\small Page \thepage\ sur \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\providecommand{\lt}{<}\providecommand{\gt}{>}
+\newcounter{qq}
+\newcommand{\Q}{\par\medskip\refstepcounter{qq}\noindent\textbf{\textcolor{bleu}{Q\theqq.}}\ }
+\newcommand{\partie}[1]{\par\bigskip{\large\bfseries\textcolor{bleu}{#1}}\par\smallskip}
+\begin{document}
+\begin{center}
+{\large\textsc{Concours blanc de mathématiques}}\\[2pt]
+{\small Épreuve de type Centrale-Supélec \;·\; MP · MPI · PSI \;·\; 2e année}\\[10pt]
+{\LARGE\bfseries Endomorphismes cycliques et matrices compagnons}\\[6pt]
+{\large Sujet}\\[6pt]
+{\normalsize Sujet rédigé par \textbf{Adam Mekkaoui}}\\[4pt]
+{\small Durée : 4 heures}
+\end{center}
+\hrule\medskip
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small
+L'usage de toute calculatrice est interdit. La qualité de la rédaction, la clarté et la précision des raisonnements entreront pour une part importante dans l'appréciation des copies. Si un candidat repère ce qui lui semble être une erreur d'énoncé, il le signale sur sa copie et poursuit sa composition en expliquant les raisons des initiatives qu'il a été amené à prendre. Les questions peuvent être traitées dans l'ordre souhaité, à condition d'indiquer clairement leur numéro ; un résultat donné par l'énoncé peut être admis pour la suite.}}
+\medskip
+Dans tout le problème, \(\mathbb K=\mathbb R\) ou \(\mathbb C\), \(E\) est un \(\mathbb K\)-espace vectoriel de dimension \(n\ge1\) et \(u\in\mathcal L(E)\). On note \(\pi_u\) le polynôme minimal de \(u\), \(\chi_u\) son polynôme caractéristique, et \(\mathbb K[u]=\{P(u)\ ;\ P\in\mathbb K[X]\}\). Pour \(x\in E\), on note \(E_x=\operatorname{Vect}\{u^k(x)\ ;\ k\in\mathbb N\}\). On dit que \(u\) est cyclique s'il existe \(x\in E\) tel que \(E_x=E\) ; un tel \(x\) est appelé vecteur cyclique.
+
+Pour \(P=X^d+a_{d-1}X^{d-1}+\dots+a_0\) unitaire de degré \(d\ge1\), on appelle matrice compagnon de \(P\) la matrice \(C(P)\in\mathcal M_d(\mathbb K)\) dont les coefficients sous-diagonaux valent 1, la dernière colonne est \((-a_0,\dots,-a_{d-1})^T\), et dont tous les autres coefficients sont nuls.
+\partie{Partie I. Polynôme minimal local et matrices compagnons}
+\Q Soit \(x\in E\). Montrer que \(I_x=\{P\in\mathbb K[X]\ ;\ P(u)(x)=0\}\) est un idéal de \(\mathbb K[X]\) non réduit à \(\{0\}\). On note \(\pi_{u,x}\) son générateur unitaire (pour \(x\neq0\)). Montrer que \(\pi_{u,x}\) divise \(\pi_u\), que \(E_x\) est stable par \(u\), et que si \(d=\deg\pi_{u,x}\), la famille \((x,u(x),\dots,u^{d-1}(x))\) est une base de \(E_x\).
+\Q Avec les notations de la question 1, montrer que la matrice de l'endomorphisme induit par \(u\) sur \(E_x\) dans la base \((x,\dots,u^{d-1}(x))\) est \(C(\pi_{u,x})\). Pour \(P\) unitaire de degré \(d\), montrer que le polynôme caractéristique de \(C(P)\) est \(P\) (on pourra effectuer l'opération \(L_1\leftarrow L_1+XL_2+\dots+X^{d-1}L_d\) sur \(XI_d-C(P)\)) et que son polynôme minimal est aussi \(P\).
+\partie{Partie II. Caractérisation des endomorphismes cycliques}
+\Q Montrer que si \(u\) est cyclique, alors \(\pi_u=\chi_u\).
+\Q Soit \(F_1,\dots,F_m\) des sous-espaces vectoriels stricts de \(E\) (\(m\ge1\)). Montrer que \(E\neq F_1\cup\dots\cup F_m\). On pourra raisonner par l'absurde avec \(m\) minimal, choisir \(a\in F_1\) n'appartenant à aucun \(F_i\) (\(i\ge2\)), \(b\notin F_1\), et considérer les vecteurs \(b+\lambda a\), \(\lambda\in\mathbb K\).
+\Q Montrer qu'il existe \(x\in E\) tel que \(\pi_{u,x}=\pi_u\).
+\Q En déduire que \(u\) est cyclique si et seulement si \(\pi_u=\chi_u\).
+\partie{Partie III. Commutant et exemples}
+\Q On suppose \(u\) cyclique. Montrer que les endomorphismes qui commutent avec \(u\) sont exactement les éléments de \(\mathbb K[u]\), et que cet ensemble est de dimension \(n\).
+\Q On suppose \(u\) diagonalisable. Montrer que \(u\) est cyclique si et seulement si ses \(n\) valeurs propres sont distinctes, et exhiber dans ce cas un vecteur cyclique.
+\Q On suppose \(u\) nilpotent. Montrer que \(u\) est cyclique si et seulement si \(u^{n-1}\neq0\).
+\Q Soit \(A=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}\). Montrer que \(A\) est cyclique, et déterminer toutes les matrices de \(\mathcal M_3(\mathbb K)\) qui commutent avec \(A\).
+\partie{Partie IV. Similitude et vecteurs cycliques}
+\Q Montrer que deux endomorphismes cycliques de \(E\) ayant le même polynôme caractéristique sont semblables. En déduire que toute matrice \(A\in\mathcal M_n(\mathbb K)\) dont le polynôme minimal égale le polynôme caractéristique est semblable à sa transposée.
+\Q On suppose \(u\) cyclique. Montrer que \(x\in E\) n'est pas cyclique si et seulement s'il existe un facteur irréductible \(P\) de \(\pi_u\) tel que \(x\in\ker\left(\frac{\pi_u}P\right)(u)\). En déduire que l'ensemble des vecteurs non cycliques est une réunion finie de sous-espaces stricts, et qu'il est d'intérieur vide (pour une norme quelconque sur \(E\)).
+
+\bigskip\begin{center}--- Fin du sujet ---\\[2pt]{\small Adam Mekkaoui · Maths Prépa}\end{center}
+\end{document}

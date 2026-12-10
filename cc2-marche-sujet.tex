@@ -1,0 +1,59 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.3cm,headheight=14pt]{geometry}
+\usepackage{fancyhdr,lastpage,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{bleu}{RGB}{30,60,140}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsc{Adam Mekkaoui}}
+\rhead{\small DS type CCINP \textperiodcentered MP \textperiodcentered PSI \textperiodcentered PC}
+\cfoot{\small Page \thepage\ sur \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\providecommand{\lt}{<}\providecommand{\gt}{>}
+\newcounter{qq}
+\newcommand{\Q}{\par\medskip\refstepcounter{qq}\noindent\textbf{\textcolor{bleu}{Q\theqq.}}\ }
+\newcommand{\partie}[1]{\par\bigskip{\large\bfseries\textcolor{bleu}{#1}}\par\smallskip}
+\begin{document}
+\begin{center}
+{\large\textsc{Concours blanc de mathématiques}}\\[2pt]
+{\small Épreuve de type CCINP \;·\; MP · PSI · PC \;·\; 2e année}\\[10pt]
+{\LARGE\bfseries Matrices, intégrale à paramètre et marche aléatoire}\\[6pt]
+{\large Sujet}\\[6pt]
+{\normalsize Sujet rédigé par \textbf{Adam Mekkaoui}}\\[4pt]
+{\small Durée : 4 heures}
+\end{center}
+\hrule\medskip
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small
+L'usage de toute calculatrice est interdit. La qualité de la rédaction, la clarté et la précision des raisonnements entreront pour une part importante dans l'appréciation des copies. Si un candidat repère ce qui lui semble être une erreur d'énoncé, il le signale sur sa copie et poursuit sa composition en expliquant les raisons des initiatives qu'il a été amené à prendre. Les questions peuvent être traitées dans l'ordre souhaité, à condition d'indiquer clairement leur numéro ; un résultat donné par l'énoncé peut être admis pour la suite.}}
+\medskip
+Le sujet comporte deux exercices et un problème, indépendants. Le problème utilise les séries entières et les probabilités sur un univers dénombrable.
+\partie{Exercice 1. La matrice aI + bJ}
+Soit \(n\ge2\) et \(J\in\mathcal M_n(\mathbb R)\) la matrice dont tous les coefficients valent 1.
+\Q Calculer \(J^2\). Déterminer le rang de \(J\), ses valeurs propres avec leurs multiplicités, et montrer que \(J\) est diagonalisable.
+\Q Soit \(a,b\) réels et \(M=aI_n+bJ\). Donner les valeurs propres et le déterminant de \(M\). Lorsque \(M\) est inversible, montrer que \(M^{-1}\) est de la forme \(\alpha I_n+\beta J\) et calculer \(\alpha,\beta\).
+\partie{Exercice 2. Une intégrale à paramètre}
+On admet que \(\int_0^{+\infty}e^{-t^2}dt=\frac{\sqrt\pi}2\). Pour \(x\in\mathbb R\), on pose \(F(x)=\displaystyle\int_0^{+\infty}e^{-t^2}\cos(xt)\,dt\).
+\Q Montrer que \(F\) est définie et de classe \(C^1\) sur \(\mathbb R\), et exprimer \(F'(x)\) sous forme d'intégrale.
+\Q Par une intégration par parties, montrer que \(F'(x)=-\dfrac x2F(x)\). En déduire \(F(x)\) pour tout réel \(x\).
+\Q Retrouver ce résultat en développant \(\cos(xt)\) en série entière et en justifiant une intégration terme à terme. On pourra poser \(I_k=\int_0^{+\infty}t^{2k}e^{-t^2}dt\) et montrer que \(I_k=\dfrac{2k-1}2I_{k-1}\).
+\partie{Problème. Partie I : une série entière}
+\Q Rappeler le développement en série entière de \((1+u)^\alpha\) pour \(|u|\lt1\). En déduire que pour \(|x|\lt\frac14\), \(\displaystyle\sum_{n=0}^{+\infty}\binom{2n}nx^n=\frac1{\sqrt{1-4x}}\).
+\Q Déterminer le rayon de convergence de \(\sum\binom{2n}nx^n\). On admet que \(\binom{2n}n\sim\dfrac{4^n}{\sqrt{\pi n}}\) : étudier la convergence en \(x=\frac14\) et en \(x=-\frac14\).
+\partie{Partie II : retour à l’origine}
+Soit \((X_k)_{k\ge1}\) une suite de variables aléatoires mutuellement indépendantes, avec \(P(X_k=1)=P(X_k=-1)=\frac12\). On pose \(S_0=0\) et \(S_n=X_1+\dots+X_n\) : \(S_n\) est la position après \(n\) pas d'un marcheur parti de 0. On note \(p_n=P(S_{2n}=0)\) (donc \(p_0=1\)) et \(T=\min\{n\ge1\ ;\ S_n=0\}\), avec \(T=+\infty\) si cet ensemble est vide. Enfin \(f_n=P(T=2n)\) pour \(n\ge1\).
+\Q Montrer que \(P(S_{2n+1}=0)=0\) et que \(p_n=\dfrac1{4^n}\dbinom{2n}n\).
+\Q On note \(N\) le nombre (éventuellement infini) d'instants \(n\ge1\) tels que \(S_n=0\). On admet que \(E(N)=\sum_{n\ge1}P(S_n=0)\) dans \([0,+\infty]\). Montrer que \(E(N)=+\infty\).
+\Q Montrer que pour tout \(n\ge1\), \(p_n=\displaystyle\sum_{k=1}^nf_kp_{n-k}\). On justifiera soigneusement l'utilisation de l'indépendance.
+\Q Pour \(x\in]-1,1[\), on pose \(G(x)=\sum_{n\ge0}p_nx^n\) et \(H(x)=\sum_{n\ge1}f_nx^n\). Justifier l'existence de ces sommes, montrer que \(G(x)=1+G(x)H(x)\) et en déduire que \(H(x)=1-\sqrt{1-x}\).
+\Q En développant \(\sqrt{1-x}\) en série entière, montrer que \(f_n=\dfrac{p_n}{2n-1}\) pour tout \(n\ge1\). Vérifier directement la valeur de \(f_1\).
+\Q Montrer que \(P(T\lt+\infty)=1\) : le marcheur revient presque sûrement à l'origine.
+\Q Montrer que \(T\) n'est pas d'espérance finie.
+\Q Montrer que \(f_k=p_{k-1}-p_k\) pour \(k\ge1\), puis que \(P(T\gt2n)=p_n\). Interpréter.
+
+\bigskip\begin{center}--- Fin du sujet ---\\[2pt]{\small Adam Mekkaoui · Maths Prépa}\end{center}
+\end{document}

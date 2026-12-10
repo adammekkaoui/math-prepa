@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.3cm,headheight=14pt]{geometry}
+\usepackage{fancyhdr,lastpage,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{bleu}{RGB}{30,60,140}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsc{Adam Mekkaoui}}
+\rhead{\small DS type CCINP \textperiodcentered MPSI \textperiodcentered PCSI \textperiodcentered MP2I}
+\cfoot{\small Page \thepage\ sur \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\providecommand{\lt}{<}\providecommand{\gt}{>}
+\newcounter{qq}
+\newcommand{\Q}{\par\medskip\refstepcounter{qq}\noindent\textbf{\textcolor{bleu}{Q\theqq.}}\ }
+\newcommand{\partie}[1]{\par\bigskip{\large\bfseries\textcolor{bleu}{#1}}\par\smallskip}
+\begin{document}
+\begin{center}
+{\large\textsc{Concours blanc de mathématiques}}\\[2pt]
+{\small Épreuve de type CCINP \;·\; MPSI · PCSI · MP2I \;·\; 1re année}\\[10pt]
+{\LARGE\bfseries Suites, polynômes de Hilbert et intégrales de Wallis}\\[6pt]
+{\large Sujet}\\[6pt]
+{\normalsize Sujet rédigé par \textbf{Adam Mekkaoui}}\\[4pt]
+{\small Durée : 4 heures}
+\end{center}
+\hrule\medskip
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small
+L'usage de toute calculatrice est interdit. La qualité de la rédaction, la clarté et la précision des raisonnements entreront pour une part importante dans l'appréciation des copies. Si un candidat repère ce qui lui semble être une erreur d'énoncé, il le signale sur sa copie et poursuit sa composition en expliquant les raisons des initiatives qu'il a été amené à prendre. Les questions peuvent être traitées dans l'ordre souhaité, à condition d'indiquer clairement leur numéro ; un résultat donné par l'énoncé peut être admis pour la suite.}}
+\medskip
+Le sujet comporte deux exercices et un problème, indépendants entre eux. On note \(\mathbb N\) l'ensemble des entiers naturels et, pour \(n\in\mathbb N\), \(\mathbb R_n[X]\) l'espace des polynômes réels de degré au plus \(n\).
+\partie{Exercice 1. Une suite récurrente}
+Soit \(u_0\in\left]0,\frac\pi2\right]\) et, pour tout \(n\in\mathbb N\), \(u_{n+1}=\sin(u_n)\).
+\Q Montrer que la suite \((u_n)\) est bien définie, à valeurs dans \(\left]0,\frac\pi2\right]\), décroissante, et qu'elle converge vers \(0\).
+\Q Montrer que \(\dfrac1{\sin^2x}-\dfrac1{x^2}\) tend vers \(\dfrac13\) quand \(x\to0\), \(x\neq0\). En déduire la limite de \(\dfrac1{u_{n+1}^2}-\dfrac1{u_n^2}\).
+\Q À l'aide du théorème de Cesàro, en déduire un équivalent simple de \(u_n\) quand \(n\to+\infty\).
+\Q Déterminer la nature des séries \(\sum u_n\) et \(\sum u_n^3\).
+\partie{Exercice 2. Différences finies et polynômes de Hilbert}
+Soit \(n\ge1\). Pour \(P\in\mathbb R_n[X]\), on pose \(\Delta(P)=P(X+1)-P(X)\). On pose \(H_0=1\) et, pour \(k\ge1\), \(H_k=\dfrac{X(X-1)\cdots(X-k+1)}{k!}\).
+\Q Montrer que \(\Delta\) est un endomorphisme de \(\mathbb R_n[X]\), que \(\ker\Delta\) est l'ensemble des polynômes constants et que \(\operatorname{Im}\Delta=\mathbb R_{n-1}[X]\).
+\Q Montrer que \(\Delta\) est nilpotent et déterminer son indice de nilpotence.
+\Q Montrer que \((H_0,\dots,H_n)\) est une base de \(\mathbb R_n[X]\) et que \(\Delta(H_k)=H_{k-1}\) pour \(1\le k\le n\). En déduire que pour tout \(P\in\mathbb R_n[X]\), \(P=\sum_{k=0}^n\left(\Delta^kP\right)(0)\,H_k\).
+\Q Montrer que \(\sum_{j=0}^{N-1}H_k(j)=H_{k+1}(N)\) pour tous \(k,N\in\mathbb N\) avec \(N\ge1\). En décomposant \(X^2\) dans la base des \(H_k\), retrouver la valeur de \(\sum_{j=0}^{N-1}j^2\).
+\Q Montrer qu'un polynôme \(P\in\mathbb R_n[X]\) vérifie \(P(\mathbb Z)\subset\mathbb Z\) si et seulement si ses coordonnées dans la base \((H_0,\dots,H_n)\) sont des entiers.
+\partie{Problème. Partie I : intégrales de Wallis}
+Pour \(n\in\mathbb N\), on pose \(W_n=\displaystyle\int_0^{\pi/2}\sin^n t\,dt\).
+\Q Calculer \(W_0\) et \(W_1\). Montrer que \(W_n\gt0\) et que la suite \((W_n)\) est décroissante. Montrer aussi que \(W_n=\int_0^{\pi/2}\cos^nt\,dt\).
+\Q À l'aide d'une intégration par parties, montrer que \((n+2)W_{n+2}=(n+1)W_n\) pour tout \(n\in\mathbb N\).
+\Q Montrer que la suite \(\left((n+1)W_{n+1}W_n\right)_n\) est constante et donner sa valeur. En déduire que \(W_n\sim\sqrt{\dfrac\pi{2n}}\).
+\Q Montrer que pour tout \(p\in\mathbb N\), \(W_{2p}=\dfrac{(2p)!}{2^{2p}(p!)^2}\cdot\dfrac\pi2\).
+\partie{Partie II : formule de Stirling}
+Pour \(n\ge1\), on pose \(u_n=\dfrac{n!\,e^n}{n^{n+1/2}}\).
+\Q Montrer que \(\ln\dfrac{u_{n+1}}{u_n}=1-\left(n+\frac12\right)\ln\left(1+\frac1n\right)=-\dfrac1{12n^2}+O\!\left(\dfrac1{n^3}\right)\). En déduire que \((u_n)\) converge vers un réel \(\ell\gt0\).
+\Q En exprimant \(W_{2p}\) à l'aide de factorielles (question 13) et en utilisant \(n!\sim\ell\,n^{n+1/2}e^{-n}\), montrer que \(\ell=\sqrt{2\pi}\).
+\Q En déduire un équivalent de \(\dbinom{2n}n\).
+\partie{Partie III : intégrale de Gauss}
+On admet que l'intégrale \(I=\int_0^{+\infty}e^{-t^2}dt\) converge. Soit \(n\ge1\).
+\Q Montrer que pour tout \(t\in[0,\sqrt n]\), \(\left(1-\frac{t^2}n\right)^n\le e^{-t^2}\), et que pour tout \(t\ge0\), \(e^{-t^2}\le\left(1+\frac{t^2}n\right)^{-n}\).
+\Q À l'aide des changements de variable \(t=\sqrt n\sin\theta\) et \(t=\sqrt n\tan\theta\), montrer que \(\int_0^{\sqrt n}\left(1-\frac{t^2}n\right)^ndt=\sqrt n\,W_{2n+1}\) et \(\int_0^{+\infty}\left(1+\frac{t^2}n\right)^{-n}dt=\sqrt n\,W_{2n-2}\).
+\Q En déduire que \(I=\dfrac{\sqrt\pi}2\).
+
+\bigskip\begin{center}--- Fin du sujet ---\\[2pt]{\small Adam Mekkaoui · Maths Prépa}\end{center}
+\end{document}

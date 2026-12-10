@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.3cm,headheight=14pt]{geometry}
+\usepackage{fancyhdr,lastpage,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{bleu}{RGB}{30,60,140}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsc{Adam Mekkaoui}}
+\rhead{\small DS type Mines-Ponts / Centrale \textperiodcentered MPSI \textperiodcentered MP2I}
+\cfoot{\small Page \thepage\ sur \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\providecommand{\lt}{<}\providecommand{\gt}{>}
+\newcounter{qq}
+\newcommand{\Q}{\par\medskip\refstepcounter{qq}\noindent\textbf{\textcolor{bleu}{Q\theqq.}}\ }
+\newcommand{\partie}[1]{\par\bigskip{\large\bfseries\textcolor{bleu}{#1}}\par\smallskip}
+\begin{document}
+\begin{center}
+{\large\textsc{Concours blanc de mathématiques}}\\[2pt]
+{\small Épreuve de type Mines-Ponts / Centrale \;·\; MPSI · MP2I \;·\; 1re année}\\[10pt]
+{\LARGE\bfseries Polynômes de Tchebychev et interpolation}\\[6pt]
+{\large Sujet}\\[6pt]
+{\normalsize Sujet rédigé par \textbf{Adam Mekkaoui}}\\[4pt]
+{\small Durée : 4 heures}
+\end{center}
+\hrule\medskip
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small
+L'usage de toute calculatrice est interdit. La qualité de la rédaction, la clarté et la précision des raisonnements entreront pour une part importante dans l'appréciation des copies. Si un candidat repère ce qui lui semble être une erreur d'énoncé, il le signale sur sa copie et poursuit sa composition en expliquant les raisons des initiatives qu'il a été amené à prendre. Les questions peuvent être traitées dans l'ordre souhaité, à condition d'indiquer clairement leur numéro ; un résultat donné par l'énoncé peut être admis pour la suite.}}
+\medskip
+Dans tout le problème, \(n\) désigne un entier naturel. Pour une fonction \(g\) continue sur \([-1,1]\), on note \(\|g\|=\sup_{x\in[-1,1]}|g(x)|\). Un polynôme est dit unitaire si son coefficient dominant vaut 1. Les parties II et III utilisent les résultats de la partie I.
+\partie{Partie I. Les polynômes de Tchebychev}
+\Q Montrer qu'il existe une unique suite de polynômes \((T_n)_{n\in\mathbb N}\) de \(\mathbb R[X]\) telle que \(T_n(\cos\theta)=\cos(n\theta)\) pour tout \(\theta\in\mathbb R\), et qu'elle vérifie \(T_0=1\), \(T_1=X\) et \(T_{n+2}=2XT_{n+1}-T_n\).
+\Q Pour \(n\ge1\), déterminer le degré et le coefficient dominant de \(T_n\). Montrer que \(T_n(-X)=(-1)^nT_n(X)\).
+\Q Pour \(n\ge1\), déterminer les racines de \(T_n\) et en déduire la factorisation \(T_n=2^{n-1}\prod_{k=0}^{n-1}(X-x_k)\) avec \(x_k=\cos\dfrac{(2k+1)\pi}{2n}\).
+\Q Montrer que \(\|T_n\|=1\) et que, pour \(n\ge1\), \(T_n(y_j)=(-1)^j\) aux \(n+1\) points \(y_j=\cos\dfrac{j\pi}n\), \(0\le j\le n\).
+\Q Montrer que \(T_n\circ T_m=T_{nm}\) et que \(T_n\) est solution sur \(]-1,1[\) de l'équation \((1-x^2)y''-xy'+n^2y=0\).
+\Q Montrer que pour \(m\neq n\), \(\displaystyle\int_{-1}^1\frac{T_n(x)T_m(x)}{\sqrt{1-x^2}}dx=0\), et calculer cette intégrale lorsque \(m=n\).
+\partie{Partie II. Une propriété de minimalité}
+\Q Soit \(n\ge1\) et \(P\) unitaire de degré \(n\). On suppose \(\|P\|\lt2^{1-n}\). On pose \(Q=2^{1-n}T_n-P\). Montrer que \((-1)^jQ(y_j)\gt0\) pour \(0\le j\le n\), puis que \(Q\) possède au moins \(n\) racines. Conclure à une contradiction.
+\Q En déduire que \(\min\left\{\|P\|\ ;\ P\text{ unitaire de degré }n\right\}=2^{1-n}\) pour \(n\ge1\), et préciser un polynôme qui réalise ce minimum.
+\Q Soit \(a\lt b\). Montrer que le minimum de \(\sup_{[a,b]}|P|\) pour \(P\) unitaire de degré \(n\ge1\) vaut \(2\left(\dfrac{b-a}4\right)^n\).
+\partie{Partie III. Interpolation de Lagrange}
+Soit \(a_0,\dots,a_n\) des réels deux à deux distincts de \([-1,1]\) et \(\omega=\prod_{i=0}^n(X-a_i)\).
+\Q Montrer que pour toute fonction \(f:[-1,1]\to\mathbb R\), il existe un unique \(P\in\mathbb R_n[X]\) tel que \(P(a_i)=f(a_i)\) pour tout \(i\). On l'exprimera à l'aide des polynômes \(L_i=\prod_{j\neq i}\dfrac{X-a_j}{a_i-a_j}\).
+\Q Montrer que \(\sum_{i=0}^na_i^kL_i=X^k\) pour \(0\le k\le n\). En déduire que \(\sum_{i=0}^n\dfrac{a_i^k}{\omega'(a_i)}\) vaut \(0\) pour \(0\le k\le n-1\) et \(1\) pour \(k=n\).
+\Q On suppose \(f\) de classe \(C^{n+1}\) sur \([-1,1]\) et l'on note \(P\) son polynôme interpolateur, \(M=\|f^{(n+1)}\|\). Soit \(x\in[-1,1]\) distinct des \(a_i\). En appliquant le théorème de Rolle à \(\varphi(t)=f(t)-P(t)-K\omega(t)\), où \(K\) est choisi tel que \(\varphi(x)=0\), montrer qu'il existe \(\xi\in]-1,1[\) tel que \(f(x)-P(x)=\dfrac{f^{(n+1)}(\xi)}{(n+1)!}\omega(x)\). En déduire \(\|f-P\|\le\dfrac M{(n+1)!}\|\omega\|\).
+\Q Montrer que \(\|\omega\|\ge2^{-n}\) quels que soient les points \(a_i\), avec égalité lorsque les \(a_i\) sont les racines de \(T_{n+1}\). Que retenir pour le choix des points d'interpolation ?
+\Q Application : \(f=\exp\). Déterminer un nombre de points de Tchebychev suffisant pour garantir \(\|f-P\|\le10^{-6}\).
+
+\bigskip\begin{center}--- Fin du sujet ---\\[2pt]{\small Adam Mekkaoui · Maths Prépa}\end{center}
+\end{document}

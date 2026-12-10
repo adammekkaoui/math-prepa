@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.3cm,headheight=14pt]{geometry}
+\usepackage{fancyhdr,lastpage,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{bleu}{RGB}{30,60,140}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsc{Adam Mekkaoui}}
+\rhead{\small DS type Centrale-Supélec \textperiodcentered MP \textperiodcentered MPI \textperiodcentered PSI}
+\cfoot{\small Page \thepage\ sur \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\providecommand{\lt}{<}\providecommand{\gt}{>}
+\newcounter{qq}
+\newcommand{\Q}{\par\medskip\refstepcounter{qq}\noindent\textbf{\textcolor{bleu}{Q\theqq.}}\ }
+\newcommand{\partie}[1]{\par\bigskip{\large\bfseries\textcolor{bleu}{#1}}\par\smallskip}
+\begin{document}
+\begin{center}
+{\large\textsc{Concours blanc de mathématiques}}\\[2pt]
+{\small Épreuve de type Centrale-Supélec \;·\; MP · MPI · PSI \;·\; 2e année}\\[10pt]
+{\LARGE\bfseries Endomorphismes cycliques et matrices compagnons}\\[6pt]
+{\large Corrigé}\\[6pt]
+{\normalsize Sujet rédigé par \textbf{Adam Mekkaoui}}\\[4pt]
+{\small Durée : 4 heures}
+\end{center}
+\hrule\medskip
+Dans tout le problème, \(\mathbb K=\mathbb R\) ou \(\mathbb C\), \(E\) est un \(\mathbb K\)-espace vectoriel de dimension \(n\ge1\) et \(u\in\mathcal L(E)\). On note \(\pi_u\) le polynôme minimal de \(u\), \(\chi_u\) son polynôme caractéristique, et \(\mathbb K[u]=\{P(u)\ ;\ P\in\mathbb K[X]\}\). Pour \(x\in E\), on note \(E_x=\operatorname{Vect}\{u^k(x)\ ;\ k\in\mathbb N\}\). On dit que \(u\) est cyclique s'il existe \(x\in E\) tel que \(E_x=E\) ; un tel \(x\) est appelé vecteur cyclique.
+
+Pour \(P=X^d+a_{d-1}X^{d-1}+\dots+a_0\) unitaire de degré \(d\ge1\), on appelle matrice compagnon de \(P\) la matrice \(C(P)\in\mathcal M_d(\mathbb K)\) dont les coefficients sous-diagonaux valent 1, la dernière colonne est \((-a_0,\dots,-a_{d-1})^T\), et dont tous les autres coefficients sont nuls.
+\partie{Partie I. Polynôme minimal local et matrices compagnons}
+\Q Soit \(x\in E\). Montrer que \(I_x=\{P\in\mathbb K[X]\ ;\ P(u)(x)=0\}\) est un idéal de \(\mathbb K[X]\) non réduit à \(\{0\}\). On note \(\pi_{u,x}\) son générateur unitaire (pour \(x\neq0\)). Montrer que \(\pi_{u,x}\) divise \(\pi_u\), que \(E_x\) est stable par \(u\), et que si \(d=\deg\pi_{u,x}\), la famille \((x,u(x),\dots,u^{d-1}(x))\) est une base de \(E_x\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(I_x\) est un sous-groupe additif, et si \(P\in I_x\) et \(Q\in\mathbb K[X]\), \((QP)(u)(x)=Q(u)(P(u)(x))=0\) : c'est un idéal. Il contient \(\pi_u\neq0\), donc \(\pi_{u,x}\) divise \(\pi_u\). \(E_x\) est stable car \(u(u^k(x))=u^{k+1}(x)\). Liberté : une relation \(\sum_{k\lt d}c_ku^k(x)=0\) non triviale donnerait un polynôme non nul de degré \(\lt d\) dans \(I_x\), impossible. Génératrice : pour \(m\in\mathbb N\), la division euclidienne \(X^m=Q\pi_{u,x}+R\), \(\deg R\lt d\), donne \(u^m(x)=R(u)(x)\in\operatorname{Vect}(x,\dots,u^{d-1}(x))\).
+\Q Avec les notations de la question 1, montrer que la matrice de l'endomorphisme induit par \(u\) sur \(E_x\) dans la base \((x,\dots,u^{d-1}(x))\) est \(C(\pi_{u,x})\). Pour \(P\) unitaire de degré \(d\), montrer que le polynôme caractéristique de \(C(P)\) est \(P\) (on pourra effectuer l'opération \(L_1\leftarrow L_1+XL_2+\dots+X^{d-1}L_d\) sur \(XI_d-C(P)\)) et que son polynôme minimal est aussi \(P\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Notons \(\pi_{u,x}=X^d+\sum_{k\lt d}a_kX^k\). On a \(u(u^k(x))=u^{k+1}(x)\) pour \(k\lt d-1\), et \(u(u^{d-1}(x))=u^d(x)=-\sum_{k\lt d}a_ku^k(x)\) : c'est exactement \(C(\pi_{u,x})\). Pour \(XI_d-C(P)\) : diagonale \(X\), sous-diagonale \(-1\), dernière colonne \((a_0,\dots,a_{d-2},X+a_{d-1})^T\). Après l'opération indiquée, la première ligne devient \((0,\dots,0,P(X))\) : dans la colonne \(k\lt d\), les contributions \(X^{k-1}\cdot X\) et \(X^k\cdot(-1)\) s'annulent, et la dernière vaut \(a_0+a_1X+\dots+a_{d-2}X^{d-2}+X^{d-1}(X+a_{d-1})=P\). En développant selon la première ligne, \(\det(XI_d-C(P))=(-1)^{1+d}P\cdot(-1)^{d-1}=P\), le mineur étant triangulaire de diagonale \(-1\). Enfin, si \(\varepsilon_1,\dots,\varepsilon_d\) est la base canonique, \(C(P)^k\varepsilon_1=\varepsilon_{k+1}\) pour \(k\lt d\), donc aucun polynôme non nul de degré \(\lt d\) n'annule \(C(P)\) ; le polynôme minimal, qui divise \(P\) (Cayley-Hamilton), est de degré \(d\) : c'est \(P\).
+\partie{Partie II. Caractérisation des endomorphismes cycliques}
+\Q Montrer que si \(u\) est cyclique, alors \(\pi_u=\chi_u\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Si \(x\) est cyclique, \(\dim E_x=n=\deg\pi_{u,x}\) (question 1). Or \(\pi_{u,x}\) divise \(\pi_u\), qui divise \(\chi_u\) de degré \(n\) (Cayley-Hamilton). Ces polynômes unitaires sont donc égaux : \(\pi_u=\chi_u\).
+\Q Soit \(F_1,\dots,F_m\) des sous-espaces vectoriels stricts de \(E\) (\(m\ge1\)). Montrer que \(E\neq F_1\cup\dots\cup F_m\). On pourra raisonner par l'absurde avec \(m\) minimal, choisir \(a\in F_1\) n'appartenant à aucun \(F_i\) (\(i\ge2\)), \(b\notin F_1\), et considérer les vecteurs \(b+\lambda a\), \(\lambda\in\mathbb K\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Supposons \(E=F_1\cup\dots\cup F_m\) avec \(m\) minimal. \(m=1\) est exclu car \(F_1\neq E\). Par minimalité, \(F_1\not\subset F_2\cup\dots\cup F_m\) : il existe \(a\in F_1\) hors des \(F_i\), \(i\ge2\). Soit \(b\notin F_1\). Pour \(\lambda\in\mathbb K\), \(b+\lambda a\notin F_1\) (sinon \(b\in F_1\)), donc \(b+\lambda a\in F_{i(\lambda)}\) avec \(i(\lambda)\ge2\). \(\mathbb K\) étant infini et les indices en nombre fini, il existe \(\lambda\neq\mu\) avec \(i(\lambda)=i(\mu)=i\). Alors \((\lambda-\mu)a\in F_i\), donc \(a\in F_i\) : contradiction.
+\Q Montrer qu'il existe \(x\in E\) tel que \(\pi_{u,x}=\pi_u\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Pour \(x\neq0\), \(\pi_{u,x}\) est un diviseur unitaire de \(\pi_u\) (question 1), et \(x\in\ker\pi_{u,x}(u)\). Les diviseurs unitaires de \(\pi_u\) sont en nombre fini. Si aucun \(x\) ne vérifiait \(\pi_{u,x}=\pi_u\), on aurait \(E=\bigcup_Q\ker Q(u)\), réunion finie sur les diviseurs unitaires stricts \(Q\) de \(\pi_u\). Chaque \(\ker Q(u)\) est un sous-espace strict, car \(Q(u)\neq0\) (\(Q\) non nul de degré \(\lt\deg\pi_u\)). C'est impossible d'après la question 4.
+\Q En déduire que \(u\) est cyclique si et seulement si \(\pi_u=\chi_u\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Le sens direct est la question 3. Si \(\pi_u=\chi_u\), la question 5 fournit \(x\) avec \(\deg\pi_{u,x}=\deg\pi_u=n\) ; par la question 1, \(\dim E_x=n\), donc \(E_x=E\) et \(x\) est cyclique.
+\partie{Partie III. Commutant et exemples}
+\Q On suppose \(u\) cyclique. Montrer que les endomorphismes qui commutent avec \(u\) sont exactement les éléments de \(\mathbb K[u]\), et que cet ensemble est de dimension \(n\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Les éléments de \(\mathbb K[u]\) commutent avec \(u\). Réciproquement, soit \(v\) commutant avec \(u\) et \(x\) un vecteur cyclique. On écrit \(v(x)=\sum_{k\lt n}c_ku^k(x)=P(u)(x)\). Pour tout \(k\), \(v(u^k(x))=u^k(v(x))=u^kP(u)(x)=P(u)(u^k(x))\). Les endomorphismes \(v\) et \(P(u)\) coïncident sur la base \((u^k(x))_{k\lt n}\), donc \(v=P(u)\). Enfin \(\dim\mathbb K[u]=\deg\pi_u=n\) (la famille \((\mathrm{id},u,\dots,u^{n-1})\) en est une base).
+\Q On suppose \(u\) diagonalisable. Montrer que \(u\) est cyclique si et seulement si ses \(n\) valeurs propres sont distinctes, et exhiber dans ce cas un vecteur cyclique.
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Si \(\lambda_1,\dots,\lambda_p\) sont les valeurs propres distinctes, \(\pi_u=\prod_{i=1}^p(X-\lambda_i)\) est de degré \(p\). Par la question 6, \(u\) est cyclique si et seulement si \(p=n\). Dans ce cas, soit \((e_i)\) une base propre et \(x=\sum_ie_i\). La matrice de \((x,u(x),\dots,u^{n-1}(x))\) dans la base \((e_i)\) est la matrice de Vandermonde \(\left(\lambda_i^{k}\right)_{i,k}\), inversible car les \(\lambda_i\) sont distincts : \(x\) est cyclique.
+\Q On suppose \(u\) nilpotent. Montrer que \(u\) est cyclique si et seulement si \(u^{n-1}\neq0\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Si \(u\) est nilpotent d'indice \(k\), \(\pi_u=X^k\) et \(\chi_u=X^n\) (seule valeur propre complexe : 0). Par la question 6, \(u\) est cyclique si et seulement si \(k=n\), c'est-à-dire si et seulement si \(u^{n-1}\neq0\) (on a toujours \(k\le n\)).
+\Q Soit \(A=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}\). Montrer que \(A\) est cyclique, et déterminer toutes les matrices de \(\mathcal M_3(\mathbb K)\) qui commutent avec \(A\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(A\varepsilon_1=\varepsilon_2\), \(A\varepsilon_2=\varepsilon_3\) : \(\varepsilon_1\) est un vecteur cyclique (et \(A=C(X^3-1)\)). Par la question 7, le commutant est \(\{aI_3+bA+cA^2\}\). Comme \(A^2=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}\), ce sont les matrices circulantes \(\begin{pmatrix}a&c&b\\b&a&c\\c&b&a\end{pmatrix}\), \(a,b,c\in\mathbb K\).
+\partie{Partie IV. Similitude et vecteurs cycliques}
+\Q Montrer que deux endomorphismes cycliques de \(E\) ayant le même polynôme caractéristique sont semblables. En déduire que toute matrice \(A\in\mathcal M_n(\mathbb K)\) dont le polynôme minimal égale le polynôme caractéristique est semblable à sa transposée.
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Si \(u\) est cyclique de vecteur \(x\), \(\pi_{u,x}=\chi_u\) (question 3 et degré), et par la question 2 la matrice de \(u\) dans la base \((u^k(x))_{k\lt n}\) est \(C(\chi_u)\). Deux endomorphismes cycliques de même polynôme caractéristique \(P\) ont donc tous deux \(C(P)\) pour matrice dans une base convenable : ils sont semblables. Si \(\pi_A=\chi_A\) : \(\chi_{A^T}=\chi_A\) et \(Q(A^T)=Q(A)^T\) pour tout polynôme, donc \(\pi_{A^T}=\pi_A=\chi_A=\chi_{A^T}\). \(A\) et \(A^T\) sont cycliques (question 6) de même polynôme caractéristique, donc semblables.
+\Q On suppose \(u\) cyclique. Montrer que \(x\in E\) n'est pas cyclique si et seulement s'il existe un facteur irréductible \(P\) de \(\pi_u\) tel que \(x\in\ker\left(\frac{\pi_u}P\right)(u)\). En déduire que l'ensemble des vecteurs non cycliques est une réunion finie de sous-espaces stricts, et qu'il est d'intérieur vide (pour une norme quelconque sur \(E\)).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(x\) est cyclique si et seulement si \(\pi_{u,x}=\pi_u\) (questions 1 et 3, \(\pi_u=\chi_u\) de degré \(n\)). Si \(\pi_{u,x}\) est un diviseur strict de \(\pi_u\), le quotient \(\pi_u/\pi_{u,x}\) a un facteur irréductible \(P\), et \(\pi_{u,x}\) divise \(\pi_u/P\), donc \((\pi_u/P)(u)(x)=0\). Réciproquement, si \((\pi_u/P)(u)(x)=0\), \(\pi_{u,x}\) divise \(\pi_u/P\neq\pi_u\). Il n'y a qu'un nombre fini de facteurs irréductibles unitaires, et chaque \(\ker(\pi_u/P)(u)\) est strict (polynôme non nul de degré \(\lt\deg\pi_u\)). Un sous-espace strict \(F\) est d'intérieur vide : si une boule \(B(y,r)\subset F\), alors pour tout \(h\), \(y+th\in F\) pour \(t\) petit, donc \(h\in F\) et \(F=E\). Le complémentaire de chaque \(F_i\) est donc un ouvert dense ; une intersection finie d'ouverts denses est dense (si \(W\) est un ouvert non vide, \(W\cap U\) est un ouvert non vide, qui rencontre \(V\)). Le complémentaire de la réunion est dense, donc la réunion est d'intérieur vide. Ainsi « presque tout » vecteur est cyclique.
+
+\bigskip\begin{center}--- Fin du corrigé ---\\[2pt]{\small Adam Mekkaoui · Maths Prépa}\end{center}
+\end{document}

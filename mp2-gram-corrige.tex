@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.3cm,headheight=14pt]{geometry}
+\usepackage{fancyhdr,lastpage,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{bleu}{RGB}{30,60,140}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsc{Adam Mekkaoui}}
+\rhead{\small DS type Mines-Ponts \textperiodcentered MP \textperiodcentered MPI}
+\cfoot{\small Page \thepage\ sur \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\providecommand{\lt}{<}\providecommand{\gt}{>}
+\newcounter{qq}
+\newcommand{\Q}{\par\medskip\refstepcounter{qq}\noindent\textbf{\textcolor{bleu}{Q\theqq.}}\ }
+\newcommand{\partie}[1]{\par\bigskip{\large\bfseries\textcolor{bleu}{#1}}\par\smallskip}
+\begin{document}
+\begin{center}
+{\large\textsc{Concours blanc de mathématiques}}\\[2pt]
+{\small Épreuve de type Mines-Ponts \;·\; MP · MPI \;·\; 2e année}\\[10pt]
+{\LARGE\bfseries Déterminants de Gram, inégalité de Hadamard et matrice de Hilbert}\\[6pt]
+{\large Corrigé}\\[6pt]
+{\normalsize Sujet rédigé par \textbf{Adam Mekkaoui}}\\[4pt]
+{\small Durée : 3 heures}
+\end{center}
+\hrule\medskip
+Dans tout le problème, \(E\) est un espace préhilbertien réel, de produit scalaire \(\langle\cdot,\cdot\rangle\) et de norme associée \(\|\cdot\|\). Pour \(x_1,\dots,x_p\in E\), on note \(G(x_1,\dots,x_p)\) la matrice de \(\mathcal M_p(\mathbb R)\) de coefficients \(\langle x_i,x_j\rangle\) (matrice de Gram) et \(\gamma(x_1,\dots,x_p)\) son déterminant. Pour un sous-espace \(F\) de dimension finie, \(p_F\) désigne la projection orthogonale sur \(F\) et \(d(x,F)=\|x-p_F(x)\|\).
+\partie{Partie I. Déterminants de Gram}
+\Q Soit \(Y=(y_1,\dots,y_p)^T\in\mathbb R^p\). Montrer que \(Y^TG(x_1,\dots,x_p)Y=\left\|\sum_iy_ix_i\right\|^2\). En déduire que \(G\) est symétrique positive, et définie positive si et seulement si la famille \((x_1,\dots,x_p)\) est libre.
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(Y^TGY=\sum_{i,j}y_iy_j\langle x_i,x_j\rangle=\left\langle\sum_iy_ix_i,\sum_jy_jx_j\right\rangle\) par bilinéarité. \(G\) est symétrique car le produit scalaire l'est, et \(Y^TGY\ge0\). Elle est définie positive si et seulement si \(Y^TGY=0\Rightarrow Y=0\), c'est-à-dire si et seulement si \(\sum y_ix_i=0\Rightarrow Y=0\) : c'est la liberté de la famille.
+\Q Montrer que \(\gamma(x_1,\dots,x_p)\ge0\), avec égalité si et seulement si la famille est liée.
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(G\) est symétrique réelle positive : ses valeurs propres sont des réels positifs (théorème spectral, et \(GY=\lambda Y\Rightarrow\lambda\|Y\|^2=Y^TGY\ge0\)), et \(\gamma\) est leur produit, donc \(\gamma\ge0\). Si la famille est libre, \(G\) est définie positive, ses valeurs propres sont strictement positives, \(\gamma\gt0\). Si elle est liée, il existe \(Y\neq0\) avec \(Y^TGY=0\), donc \(\|\sum y_ix_i\|=0\) et \(GY=\left(\langle x_i,\sum_jy_jx_j\rangle\right)_i=0\) : \(G\) n'est pas inversible, \(\gamma=0\).
+\Q Soit \(U\in\mathcal M_p(\mathbb R)\) triangulaire supérieure à diagonale unité, et \(y_j=\sum_{i=1}^pU_{ij}x_i\). Montrer que \(G(y_1,\dots,y_p)=U^TG(x_1,\dots,x_p)U\) et que \(\gamma(y_1,\dots,y_p)=\gamma(x_1,\dots,x_p)\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(\langle y_k,y_l\rangle=\sum_{i,j}U_{ik}U_{jl}\langle x_i,x_j\rangle=\left(U^TGU\right)_{kl}\). Puis \(\det U=1\) (triangulaire, diagonale unité), donc \(\gamma(y)=\det(U)^2\gamma(x)=\gamma(x)\).
+\Q On pose \(F_0=\{0\}\), \(F_k=\operatorname{Vect}(x_1,\dots,x_k)\) et \(e_k=x_k-p_{F_{k-1}}(x_k)\). Montrer que \(\gamma(x_1,\dots,x_p)=\displaystyle\prod_{k=1}^pd(x_k,F_{k-1})^2\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(p_{F_{k-1}}(x_k)\) est combinaison linéaire de \(x_1,\dots,x_{k-1}\), donc \(e_k=x_k+\sum_{i\lt k}u_{ik}x_i\) : on est dans la situation de la question 3 et \(\gamma(e_1,\dots,e_p)=\gamma(x_1,\dots,x_p)\). Pour \(i\lt k\), \(e_i\in F_i\subset F_{k-1}\) et \(e_k\in F_{k-1}^\perp\), donc la famille \((e_k)\) est orthogonale, \(G(e)\) est diagonale de coefficients \(\|e_k\|^2=d(x_k,F_{k-1})^2\), d'où le résultat (y compris lorsque la famille est liée : un \(e_k\) est alors nul).
+\Q Soit \((x_1,\dots,x_p)\) libre, \(F=\operatorname{Vect}(x_1,\dots,x_p)\) et \(x\in E\). Montrer que \(d(x,F)^2=\dfrac{\gamma(x_1,\dots,x_p,x)}{\gamma(x_1,\dots,x_p)}\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} On applique la question 4 à la famille \((x_1,\dots,x_p,x)\) : \(\gamma(x_1,\dots,x_p,x)=\prod_{k=1}^pd(x_k,F_{k-1})^2\cdot d(x,F)^2=\gamma(x_1,\dots,x_p)\,d(x,F)^2\), et \(\gamma(x_1,\dots,x_p)\gt0\) (question 2).
+\partie{Partie II. Inégalité de Hadamard}
+\Q Montrer que \(\gamma(x_1,\dots,x_p)\le\prod_{k=1}^p\|x_k\|^2\). Lorsque les \(x_k\) sont tous non nuls, montrer qu'il y a égalité si et seulement si la famille est orthogonale.
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Par Pythagore, \(\|x_k\|^2=\|p_{F_{k-1}}(x_k)\|^2+d(x_k,F_{k-1})^2\ge d(x_k,F_{k-1})^2\), d'où l'inégalité par la question 4. Si la famille est orthogonale, \(G\) est diagonale et l'égalité est claire. Réciproquement, supposons l'égalité avec \(x_k\neq0\). Le membre de droite est \(\gt0\), donc \(\gamma\gt0\), la famille est libre et tous les \(d(x_k,F_{k-1})\) sont \(\gt0\). Le produit de facteurs \(0\lt d(x_k,F_{k-1})^2\le\|x_k\|^2\) ne peut égaler \(\prod\|x_k\|^2\) que si chaque inégalité est une égalité : \(p_{F_{k-1}}(x_k)=0\), soit \(x_k\perp F_{k-1}\) pour tout \(k\). La famille est orthogonale.
+\Q Soit \(A\in\mathcal M_n(\mathbb R)\) de colonnes \(C_1,\dots,C_n\) et \(\|\cdot\|\) la norme euclidienne de \(\mathbb R^n\). Montrer que \(|\det A|\le\prod_{j=1}^n\|C_j\|\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Pour le produit scalaire canonique, \(G(C_1,\dots,C_n)=A^TA\), donc \(\gamma(C_1,\dots,C_n)=\det(A^TA)=(\det A)^2\). La question 6 donne \((\det A)^2\le\prod\|C_j\|^2\), et l'on prend la racine carrée.
+\Q On suppose \(|a_{ij}|\le1\) pour tous \(i,j\). Montrer que \(|\det A|\le n^{n/2}\), avec égalité si et seulement si tous les coefficients valent \(\pm1\) et \(A^TA=nI_n\). Donner un exemple pour \(n=2\) et pour \(n=4\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(\|C_j\|^2=\sum_ia_{ij}^2\le n\), d'où \(|\det A|\le n^{n/2}\) par la question 7. Si \(A^TA=nI_n\), alors \((\det A)^2=n^n\). Réciproquement, si \(|\det A|=n^{n/2}\), la chaîne \(n^{n/2}=|\det A|\le\prod\|C_j\|\le n^{n/2}\) impose \(\|C_j\|^2=n\) pour tout \(j\), donc \(|a_{ij}|=1\) ; et l'égalité dans la question 6 (colonnes non nulles) impose des colonnes orthogonales : \(A^TA=nI_n\). Exemples : \(\begin{pmatrix}1&1\\1&-1\end{pmatrix}\) et \(\begin{pmatrix}1&1&1&1\\1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1\end{pmatrix}\).
+\Q On suppose \(n\ge3\) et qu'il existe \(A\) à coefficients dans \(\{-1,1\}\) telle que \(A^TA=nI_n\). Montrer que \(4\) divise \(n\). On pourra se ramener au cas où la première ligne de \(A\) ne contient que des 1, puis compter les colonnes selon les signes de leurs coefficients sur les lignes 2 et 3.
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(A^TA=nI_n\) donne \(A^{-1}=\frac1nA^T\), donc \(AA^T=nI_n\) : les lignes sont aussi orthogonales. Multiplier une colonne par \(-1\) préserve ces deux propriétés (\(A\leftarrow AD\) avec \(D\) diagonale de \(\pm1\) : \((AD)(AD)^T=AA^T\)). On se ramène ainsi à une première ligne \(L_1=(1,\dots,1)\). Notons \(a,b,c,d\) le nombre de colonnes où \((L_2,L_3)\) vaut respectivement \((1,1),(1,-1),(-1,1),(-1,-1)\). Alors \(a+b+c+d=n\), \(\langle L_1,L_2\rangle=a+b-c-d=0\), \(\langle L_1,L_3\rangle=a-b+c-d=0\), \(\langle L_2,L_3\rangle=a-b-c+d=0\). En additionnant les quatre relations : \(4a=n\).
+\partie{Partie III. Distance de \(X^n\) aux polynômes de degré inférieur}
+Dans cette partie, \(E=\mathbb R[X]\) muni de \(\langle P,Q\rangle=\int_0^1P(t)Q(t)\,dt\). Pour \(n\ge1\), on note \(H_n\in\mathcal M_n(\mathbb R)\) la matrice de coefficients \(\frac1{i+j-1}\) (\(1\le i,j\le n\)) et \(\delta_n=\inf_{P\in\mathbb R_{n-1}[X]}\int_0^1\left(t^n-P(t)\right)^2dt\).
+\Q Vérifier que \(\langle\cdot,\cdot\rangle\) est un produit scalaire, que \(H_n=G(1,X,\dots,X^{n-1})\) et que \(H_n\) est symétrique définie positive.
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Bilinéarité et symétrie sont claires ; \(\langle P,P\rangle=\int_0^1P^2\ge0\), et si c'est nul, \(P^2\), continue et positive, est nulle sur \([0,1]\), donc \(P\) a une infinité de racines et \(P=0\). Ensuite \(\langle X^{i-1},X^{j-1}\rangle=\int_0^1t^{i+j-2}dt=\frac1{i+j-1}\). La famille \((1,\dots,X^{n-1})\) étant libre, la question 1 conclut.
+\Q Soit \(a_1,\dots,a_n,b_1,\dots,b_n\) des réels tels que \(a_i+b_j\neq0\) pour tous \(i,j\), et \(D_n=\det\left(\frac1{a_i+b_j}\right)_{1\le i,j\le n}\). En retranchant la dernière colonne aux autres, puis la dernière ligne aux autres, montrer que \[D_n=\frac{\prod_{j\lt n}(a_n-a_j)(b_n-b_j)}{\prod_{i=1}^n(a_i+b_n)\prod_{j\lt n}(a_n+b_j)}D_{n-1},\] et en déduire la formule de Cauchy : \(D_n=\dfrac{\prod_{i\lt j}(a_j-a_i)(b_j-b_i)}{\prod_{i,j}(a_i+b_j)}\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Pour \(j\lt n\) : \(\frac1{a_i+b_j}-\frac1{a_i+b_n}=\frac{b_n-b_j}{(a_i+b_j)(a_i+b_n)}\). On factorise \(b_n-b_j\) dans la colonne \(j\lt n\) et \(\frac1{a_i+b_n}\) dans chaque ligne \(i\) : \(D_n=\frac{\prod_{j\lt n}(b_n-b_j)}{\prod_i(a_i+b_n)}\det M\), où \(M_{ij}=\frac1{a_i+b_j}\) pour \(j\lt n\) et \(M_{in}=1\). Dans \(M\), on retranche la ligne \(n\) aux lignes \(i\lt n\) : pour \(j\lt n\), \(\frac1{a_i+b_j}-\frac1{a_n+b_j}=\frac{a_n-a_i}{(a_i+b_j)(a_n+b_j)}\), et la dernière colonne devient \((0,\dots,0,1)^T\). En développant selon cette colonne, puis en factorisant \(a_n-a_i\) dans les lignes \(i\lt n\) et \(\frac1{a_n+b_j}\) dans les colonnes \(j\lt n\) : \(\det M=\frac{\prod_{i\lt n}(a_n-a_i)}{\prod_{j\lt n}(a_n+b_j)}D_{n-1}\). La formule de Cauchy s'en déduit par récurrence sur \(n\) (\(D_1=\frac1{a_1+b_1}\)) : à chaque étape on ajoute exactement les facteurs contenant l'indice \(n\).
+\Q En déduire que \(\delta_n=\dfrac{\det H_{n+1}}{\det H_n}=\dfrac{(n!)^4}{\left((2n)!\right)^2(2n+1)}\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(\delta_n=d(X^n,\mathbb R_{n-1}[X])^2\), et par la question 5 avec la question 10, \(\delta_n=\frac{\gamma(1,\dots,X^n)}{\gamma(1,\dots,X^{n-1})}=\frac{\det H_{n+1}}{\det H_n}\). On applique la relation de récurrence de la question 11 avec \(a_i=i\), \(b_j=j-1\) au rang \(n+1\) : le numérateur vaut \(\prod_{j=1}^n(n+1-j)^2=(n!)^2\) ; au dénominateur, \(\prod_{i=1}^{n+1}(i+n)=\frac{(2n+1)!}{n!}\) et \(\prod_{j=1}^n(n+j)=\frac{(2n)!}{n!}\). Donc \(\delta_n=\frac{(n!)^4}{(2n+1)!\,(2n)!}=\frac{(n!)^4}{((2n)!)^2(2n+1)}\).
+\Q Vérifier la formule pour \(n=1\) par un calcul direct. Donner un équivalent de \(\delta_n\) (on pourra utiliser \(\binom{2n}n\sim\frac{4^n}{\sqrt{\pi n}}\)).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Pour \(n=1\), \(\int_0^1(t-c)^2dt=\frac13-c+c^2\) est minimal pour \(c=\frac12\) et vaut \(\frac1{12}\), et la formule donne \(\frac1{2^2\cdot3}=\frac1{12}\). En général \(\delta_n=\frac1{(2n+1)\binom{2n}n^2}\sim\frac{\pi n}{(2n+1)16^n}\sim\frac\pi{2\cdot16^n}\). La distance de \(X^n\) aux polynômes de degré inférieur tend donc vers 0 très vite, comme \(4^{-n}\).
+
+\bigskip\begin{center}--- Fin du corrigé ---\\[2pt]{\small Adam Mekkaoui · Maths Prépa}\end{center}
+\end{document}

@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.3cm,headheight=14pt]{geometry}
+\usepackage{fancyhdr,lastpage,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{bleu}{RGB}{30,60,140}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsc{Adam Mekkaoui}}
+\rhead{\small DS type Mines-Ponts \textperiodcentered MP \textperiodcentered MPI}
+\cfoot{\small Page \thepage\ sur \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\providecommand{\lt}{<}\providecommand{\gt}{>}
+\newcounter{qq}
+\newcommand{\Q}{\par\medskip\refstepcounter{qq}\noindent\textbf{\textcolor{bleu}{Q\theqq.}}\ }
+\newcommand{\partie}[1]{\par\bigskip{\large\bfseries\textcolor{bleu}{#1}}\par\smallskip}
+\begin{document}
+\begin{center}
+{\large\textsc{Concours blanc de mathématiques}}\\[2pt]
+{\small Épreuve de type Mines-Ponts \;·\; MP · MPI \;·\; 2e année}\\[10pt]
+{\LARGE\bfseries Déterminants de Gram, inégalité de Hadamard et matrice de Hilbert}\\[6pt]
+{\large Sujet}\\[6pt]
+{\normalsize Sujet rédigé par \textbf{Adam Mekkaoui}}\\[4pt]
+{\small Durée : 3 heures}
+\end{center}
+\hrule\medskip
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small
+L'usage de toute calculatrice est interdit. La qualité de la rédaction, la clarté et la précision des raisonnements entreront pour une part importante dans l'appréciation des copies. Si un candidat repère ce qui lui semble être une erreur d'énoncé, il le signale sur sa copie et poursuit sa composition en expliquant les raisons des initiatives qu'il a été amené à prendre. Les questions peuvent être traitées dans l'ordre souhaité, à condition d'indiquer clairement leur numéro ; un résultat donné par l'énoncé peut être admis pour la suite.}}
+\medskip
+Dans tout le problème, \(E\) est un espace préhilbertien réel, de produit scalaire \(\langle\cdot,\cdot\rangle\) et de norme associée \(\|\cdot\|\). Pour \(x_1,\dots,x_p\in E\), on note \(G(x_1,\dots,x_p)\) la matrice de \(\mathcal M_p(\mathbb R)\) de coefficients \(\langle x_i,x_j\rangle\) (matrice de Gram) et \(\gamma(x_1,\dots,x_p)\) son déterminant. Pour un sous-espace \(F\) de dimension finie, \(p_F\) désigne la projection orthogonale sur \(F\) et \(d(x,F)=\|x-p_F(x)\|\).
+\partie{Partie I. Déterminants de Gram}
+\Q Soit \(Y=(y_1,\dots,y_p)^T\in\mathbb R^p\). Montrer que \(Y^TG(x_1,\dots,x_p)Y=\left\|\sum_iy_ix_i\right\|^2\). En déduire que \(G\) est symétrique positive, et définie positive si et seulement si la famille \((x_1,\dots,x_p)\) est libre.
+\Q Montrer que \(\gamma(x_1,\dots,x_p)\ge0\), avec égalité si et seulement si la famille est liée.
+\Q Soit \(U\in\mathcal M_p(\mathbb R)\) triangulaire supérieure à diagonale unité, et \(y_j=\sum_{i=1}^pU_{ij}x_i\). Montrer que \(G(y_1,\dots,y_p)=U^TG(x_1,\dots,x_p)U\) et que \(\gamma(y_1,\dots,y_p)=\gamma(x_1,\dots,x_p)\).
+\Q On pose \(F_0=\{0\}\), \(F_k=\operatorname{Vect}(x_1,\dots,x_k)\) et \(e_k=x_k-p_{F_{k-1}}(x_k)\). Montrer que \(\gamma(x_1,\dots,x_p)=\displaystyle\prod_{k=1}^pd(x_k,F_{k-1})^2\).
+\Q Soit \((x_1,\dots,x_p)\) libre, \(F=\operatorname{Vect}(x_1,\dots,x_p)\) et \(x\in E\). Montrer que \(d(x,F)^2=\dfrac{\gamma(x_1,\dots,x_p,x)}{\gamma(x_1,\dots,x_p)}\).
+\partie{Partie II. Inégalité de Hadamard}
+\Q Montrer que \(\gamma(x_1,\dots,x_p)\le\prod_{k=1}^p\|x_k\|^2\). Lorsque les \(x_k\) sont tous non nuls, montrer qu'il y a égalité si et seulement si la famille est orthogonale.
+\Q Soit \(A\in\mathcal M_n(\mathbb R)\) de colonnes \(C_1,\dots,C_n\) et \(\|\cdot\|\) la norme euclidienne de \(\mathbb R^n\). Montrer que \(|\det A|\le\prod_{j=1}^n\|C_j\|\).
+\Q On suppose \(|a_{ij}|\le1\) pour tous \(i,j\). Montrer que \(|\det A|\le n^{n/2}\), avec égalité si et seulement si tous les coefficients valent \(\pm1\) et \(A^TA=nI_n\). Donner un exemple pour \(n=2\) et pour \(n=4\).
+\Q On suppose \(n\ge3\) et qu'il existe \(A\) à coefficients dans \(\{-1,1\}\) telle que \(A^TA=nI_n\). Montrer que \(4\) divise \(n\). On pourra se ramener au cas où la première ligne de \(A\) ne contient que des 1, puis compter les colonnes selon les signes de leurs coefficients sur les lignes 2 et 3.
+\partie{Partie III. Distance de \(X^n\) aux polynômes de degré inférieur}
+Dans cette partie, \(E=\mathbb R[X]\) muni de \(\langle P,Q\rangle=\int_0^1P(t)Q(t)\,dt\). Pour \(n\ge1\), on note \(H_n\in\mathcal M_n(\mathbb R)\) la matrice de coefficients \(\frac1{i+j-1}\) (\(1\le i,j\le n\)) et \(\delta_n=\inf_{P\in\mathbb R_{n-1}[X]}\int_0^1\left(t^n-P(t)\right)^2dt\).
+\Q Vérifier que \(\langle\cdot,\cdot\rangle\) est un produit scalaire, que \(H_n=G(1,X,\dots,X^{n-1})\) et que \(H_n\) est symétrique définie positive.
+\Q Soit \(a_1,\dots,a_n,b_1,\dots,b_n\) des réels tels que \(a_i+b_j\neq0\) pour tous \(i,j\), et \(D_n=\det\left(\frac1{a_i+b_j}\right)_{1\le i,j\le n}\). En retranchant la dernière colonne aux autres, puis la dernière ligne aux autres, montrer que \[D_n=\frac{\prod_{j\lt n}(a_n-a_j)(b_n-b_j)}{\prod_{i=1}^n(a_i+b_n)\prod_{j\lt n}(a_n+b_j)}D_{n-1},\] et en déduire la formule de Cauchy : \(D_n=\dfrac{\prod_{i\lt j}(a_j-a_i)(b_j-b_i)}{\prod_{i,j}(a_i+b_j)}\).
+\Q En déduire que \(\delta_n=\dfrac{\det H_{n+1}}{\det H_n}=\dfrac{(n!)^4}{\left((2n)!\right)^2(2n+1)}\).
+\Q Vérifier la formule pour \(n=1\) par un calcul direct. Donner un équivalent de \(\delta_n\) (on pourra utiliser \(\binom{2n}n\sim\frac{4^n}{\sqrt{\pi n}}\)).
+
+\bigskip\begin{center}--- Fin du sujet ---\\[2pt]{\small Adam Mekkaoui · Maths Prépa}\end{center}
+\end{document}

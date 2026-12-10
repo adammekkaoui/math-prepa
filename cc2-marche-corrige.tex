@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.3cm,headheight=14pt]{geometry}
+\usepackage{fancyhdr,lastpage,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{bleu}{RGB}{30,60,140}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsc{Adam Mekkaoui}}
+\rhead{\small DS type CCINP \textperiodcentered MP \textperiodcentered PSI \textperiodcentered PC}
+\cfoot{\small Page \thepage\ sur \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\providecommand{\lt}{<}\providecommand{\gt}{>}
+\newcounter{qq}
+\newcommand{\Q}{\par\medskip\refstepcounter{qq}\noindent\textbf{\textcolor{bleu}{Q\theqq.}}\ }
+\newcommand{\partie}[1]{\par\bigskip{\large\bfseries\textcolor{bleu}{#1}}\par\smallskip}
+\begin{document}
+\begin{center}
+{\large\textsc{Concours blanc de mathématiques}}\\[2pt]
+{\small Épreuve de type CCINP \;·\; MP · PSI · PC \;·\; 2e année}\\[10pt]
+{\LARGE\bfseries Matrices, intégrale à paramètre et marche aléatoire}\\[6pt]
+{\large Corrigé}\\[6pt]
+{\normalsize Sujet rédigé par \textbf{Adam Mekkaoui}}\\[4pt]
+{\small Durée : 4 heures}
+\end{center}
+\hrule\medskip
+Le sujet comporte deux exercices et un problème, indépendants. Le problème utilise les séries entières et les probabilités sur un univers dénombrable.
+\partie{Exercice 1. La matrice aI + bJ}
+Soit \(n\ge2\) et \(J\in\mathcal M_n(\mathbb R)\) la matrice dont tous les coefficients valent 1.
+\Q Calculer \(J^2\). Déterminer le rang de \(J\), ses valeurs propres avec leurs multiplicités, et montrer que \(J\) est diagonalisable.
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(J^2=nJ\) (chaque coefficient de \(J^2\) vaut \(\sum_{k=1}^n1\cdot1=n\)). Toutes les colonnes sont égales et non nulles : \(\operatorname{rg}J=1\), donc \(\dim\ker J=n-1\) et 0 est valeur propre de multiplicité géométrique \(n-1\). Le polynôme \(X^2-nX=X(X-n)\) annule \(J\) et est scindé à racines simples : \(J\) est diagonalisable, de valeurs propres dans \(\{0,n\}\). Comme \(\operatorname{tr}J=n\), la valeur propre \(n\) est de multiplicité 1 et 0 de multiplicité \(n-1\). Un vecteur propre pour \(n\) : \((1,\dots,1)^T\).
+\Q Soit \(a,b\) réels et \(M=aI_n+bJ\). Donner les valeurs propres et le déterminant de \(M\). Lorsque \(M\) est inversible, montrer que \(M^{-1}\) est de la forme \(\alpha I_n+\beta J\) et calculer \(\alpha,\beta\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Dans une base de diagonalisation de \(J\), \(M\) est diagonale avec \(a\) (multiplicité \(n-1\)) et \(a+nb\) (multiplicité 1). Donc \(\det M=a^{n-1}(a+nb)\), et \(M\) est inversible si et seulement si \(a\neq0\) et \(a+nb\neq0\). On cherche \((aI+bJ)(\alpha I+\beta J)=a\alpha I+(a\beta+b\alpha+nb\beta)J=I\). Comme \(I\) et \(J\) sont libres, il faut et il suffit que \(\alpha=\frac1a\) et \(\beta(a+nb)=-\frac ba\), soit \(\beta=-\frac b{a(a+nb)}\).
+\partie{Exercice 2. Une intégrale à paramètre}
+On admet que \(\int_0^{+\infty}e^{-t^2}dt=\frac{\sqrt\pi}2\). Pour \(x\in\mathbb R\), on pose \(F(x)=\displaystyle\int_0^{+\infty}e^{-t^2}\cos(xt)\,dt\).
+\Q Montrer que \(F\) est définie et de classe \(C^1\) sur \(\mathbb R\), et exprimer \(F'(x)\) sous forme d'intégrale.
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Posons \(h(x,t)=e^{-t^2}\cos(xt)\). Pour tout \(x\), \(t\mapsto h(x,t)\) est continue et \(|h(x,t)|\le e^{-t^2}\), intégrable sur \([0,+\infty[\) : \(F\) est définie. \(h\) admet une dérivée partielle \(\frac{\partial h}{\partial x}(x,t)=-te^{-t^2}\sin(xt)\), continue en \(x\) et en \(t\), et dominée : \(\left|\frac{\partial h}{\partial x}(x,t)\right|\le te^{-t^2}\), fonction intégrable sur \([0,+\infty[\) indépendante de \(x\). Par le théorème de dérivation des intégrales à paramètre, \(F\) est \(C^1\) et \(F'(x)=-\int_0^{+\infty}te^{-t^2}\sin(xt)\,dt\).
+\Q Par une intégration par parties, montrer que \(F'(x)=-\dfrac x2F(x)\). En déduire \(F(x)\) pour tout réel \(x\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} On intègre par parties avec \(u(t)=\sin(xt)\), \(v(t)=\frac12e^{-t^2}\) (\(v'(t)=-te^{-t^2}\)) : le crochet \(\left[\frac12e^{-t^2}\sin(xt)\right]_0^{+\infty}\) est nul (limite finie), donc l'IPP est licite et \(F'(x)=-\int_0^{+\infty}\frac12e^{-t^2}x\cos(xt)\,dt=-\frac x2F(x)\). \(F\) est solution de l'équation linéaire \(y'=-\frac x2y\), donc \(F(x)=F(0)e^{-x^2/4}=\frac{\sqrt\pi}2e^{-x^2/4}\).
+\Q Retrouver ce résultat en développant \(\cos(xt)\) en série entière et en justifiant une intégration terme à terme. On pourra poser \(I_k=\int_0^{+\infty}t^{2k}e^{-t^2}dt\) et montrer que \(I_k=\dfrac{2k-1}2I_{k-1}\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Par IPP (\(t^{2k-1}\) et \(te^{-t^2}\)), \(I_k=\frac{2k-1}2I_{k-1}\), d'où \(I_k=\frac{1\cdot3\cdots(2k-1)}{2^k}\frac{\sqrt\pi}2=\frac{(2k)!}{4^kk!}\frac{\sqrt\pi}2\). Posons \(f_k(t)=(-1)^k\frac{x^{2k}t^{2k}}{(2k)!}e^{-t^2}\), intégrables, de somme \(e^{-t^2}\cos(xt)\). Alors \(\sum_k\int_0^{+\infty}|f_k|=\sum_k\frac{x^{2k}}{(2k)!}I_k=\frac{\sqrt\pi}2\sum_k\frac{(x^2/4)^k}{k!}\lt+\infty\). Le théorème d'intégration terme à terme s'applique : \(F(x)=\sum_k(-1)^k\frac{x^{2k}}{(2k)!}I_k=\frac{\sqrt\pi}2\sum_k\frac{(-x^2/4)^k}{k!}=\frac{\sqrt\pi}2e^{-x^2/4}\).
+\partie{Problème. Partie I : une série entière}
+\Q Rappeler le développement en série entière de \((1+u)^\alpha\) pour \(|u|\lt1\). En déduire que pour \(|x|\lt\frac14\), \(\displaystyle\sum_{n=0}^{+\infty}\binom{2n}nx^n=\frac1{\sqrt{1-4x}}\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Pour \(|u|\lt1\), \((1+u)^\alpha=\sum_{n\ge0}\binom\alpha nu^n\) avec \(\binom\alpha n=\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}\). Pour \(\alpha=-\frac12\) : \(\binom{-1/2}n=\frac{(-1)^n\,1\cdot3\cdots(2n-1)}{2^nn!}=\frac{(-1)^n(2n)!}{2^nn!\,2^nn!}=\frac{(-1)^n}{4^n}\binom{2n}n\), en utilisant \(1\cdot3\cdots(2n-1)=\frac{(2n)!}{2^nn!}\). Avec \(u=-4x\), \(|u|\lt1\) : \((1-4x)^{-1/2}=\sum_n\frac{(-1)^n}{4^n}\binom{2n}n(-4)^nx^n=\sum_n\binom{2n}nx^n\).
+\Q Déterminer le rayon de convergence de \(\sum\binom{2n}nx^n\). On admet que \(\binom{2n}n\sim\dfrac{4^n}{\sqrt{\pi n}}\) : étudier la convergence en \(x=\frac14\) et en \(x=-\frac14\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Avec \(a_n=\binom{2n}n\gt0\) : \(\frac{a_{n+1}}{a_n}=\frac{(2n+1)(2n+2)}{(n+1)^2}\to4\). Par la règle de d'Alembert, \(R=\frac14\). En \(\frac14\) : \(\frac{a_n}{4^n}\sim\frac1{\sqrt{\pi n}}\), terme positif d'une série divergente (Riemann) : divergence. En \(-\frac14\) : la série \(\sum(-1)^n\frac{a_n}{4^n}\) est alternée, \(\frac{a_n}{4^n}\to0\) et décroît car \(\frac{a_{n+1}/4^{n+1}}{a_n/4^n}=\frac{2n+1}{2n+2}\lt1\) : elle converge par le critère spécial des séries alternées.
+\partie{Partie II : retour à l’origine}
+Soit \((X_k)_{k\ge1}\) une suite de variables aléatoires mutuellement indépendantes, avec \(P(X_k=1)=P(X_k=-1)=\frac12\). On pose \(S_0=0\) et \(S_n=X_1+\dots+X_n\) : \(S_n\) est la position après \(n\) pas d'un marcheur parti de 0. On note \(p_n=P(S_{2n}=0)\) (donc \(p_0=1\)) et \(T=\min\{n\ge1\ ;\ S_n=0\}\), avec \(T=+\infty\) si cet ensemble est vide. Enfin \(f_n=P(T=2n)\) pour \(n\ge1\).
+\Q Montrer que \(P(S_{2n+1}=0)=0\) et que \(p_n=\dfrac1{4^n}\dbinom{2n}n\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(S_m\) a la parité de \(m\) (somme de \(m\) termes impairs), donc \(S_{2n+1}\neq0\). Ensuite \(S_{2n}=0\) si et seulement si exactement \(n\) des \(X_k\), \(k\le2n\), valent 1. Le vecteur \((X_1,\dots,X_{2n})\) suit la loi uniforme sur \(\{-1,1\}^{2n}\) (indépendance), donc \(p_n=\frac{\binom{2n}n}{2^{2n}}\).
+\Q On note \(N\) le nombre (éventuellement infini) d'instants \(n\ge1\) tels que \(S_n=0\). On admet que \(E(N)=\sum_{n\ge1}P(S_n=0)\) dans \([0,+\infty]\). Montrer que \(E(N)=+\infty\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Par la question 8, \(E(N)=\sum_{n\ge1}p_n=\sum_{n\ge1}\frac{\binom{2n}n}{4^n}\), série divergente d'après la question 7 (comportement en \(x=\frac14\)). Donc \(E(N)=+\infty\) : en moyenne, le marcheur repasse une infinité de fois par l'origine.
+\Q Montrer que pour tout \(n\ge1\), \(p_n=\displaystyle\sum_{k=1}^nf_kp_{n-k}\). On justifiera soigneusement l'utilisation de l'indépendance.
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Si \(S_{2n}=0\), alors \(T\le2n\) et \(T\) est pair (question 8). Donc \(\{S_{2n}=0\}\) est la réunion disjointe des \(\{T=2k\}\cap\{S_{2n}=0\}\), \(1\le k\le n\). Sur \(\{T=2k\}\), \(S_{2k}=0\), donc \(S_{2n}=X_{2k+1}+\dots+X_{2n}\). L'événement \(\{T=2k\}\) ne dépend que de \(X_1,\dots,X_{2k}\), et \(\{X_{2k+1}+\dots+X_{2n}=0\}\) ne dépend que de \(X_{2k+1},\dots,X_{2n}\) : par le lemme des coalitions, ils sont indépendants. De plus \(X_{2k+1}+\dots+X_{2n}\) a même loi que \(S_{2n-2k}\). Ainsi \(P(\{T=2k\}\cap\{S_{2n}=0\})=f_kp_{n-k}\), et l'on somme.
+\Q Pour \(x\in]-1,1[\), on pose \(G(x)=\sum_{n\ge0}p_nx^n\) et \(H(x)=\sum_{n\ge1}f_nx^n\). Justifier l'existence de ces sommes, montrer que \(G(x)=1+G(x)H(x)\) et en déduire que \(H(x)=1-\sqrt{1-x}\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(0\le p_n,f_n\le1\), donc les rayons sont au moins 1. Par produit de Cauchy (séries absolument convergentes pour \(|x|\lt1\)), \(G(x)H(x)=\sum_{n\ge1}\left(\sum_{k=1}^nf_kp_{n-k}\right)x^n=\sum_{n\ge1}p_nx^n=G(x)-1\) (question 10). Par les questions 6 et 8, \(G(x)=\sum_n\binom{2n}n\left(\frac x4\right)^n=\frac1{\sqrt{1-x}}\neq0\), d'où \(H(x)=1-\frac1{G(x)}=1-\sqrt{1-x}\).
+\Q En développant \(\sqrt{1-x}\) en série entière, montrer que \(f_n=\dfrac{p_n}{2n-1}\) pour tout \(n\ge1\). Vérifier directement la valeur de \(f_1\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(\binom{1/2}n=\frac{\frac12\left(-\frac12\right)\cdots\left(-\frac{2n-3}2\right)}{n!}=\frac{(-1)^{n-1}\,1\cdot3\cdots(2n-3)}{2^nn!}\) et \(1\cdot3\cdots(2n-3)=\frac{(2n)!}{2^nn!(2n-1)}\). Donc le coefficient de \(x^n\) dans \(\sqrt{1-x}\) est \((-1)^n\binom{1/2}n=-\frac{\binom{2n}n}{4^n(2n-1)}\) pour \(n\ge1\), et \(1-\sqrt{1-x}=\sum_{n\ge1}\frac{p_n}{2n-1}x^n\). Par unicité du développement en série entière sur \(]-1,1[\), \(f_n=\frac{p_n}{2n-1}\). Vérification : \(T=2\) si et seulement si \((X_1,X_2)=(1,-1)\) ou \((-1,1)\), donc \(f_1=\frac12=\frac{p_1}1\).
+\Q Montrer que \(P(T\lt+\infty)=1\) : le marcheur revient presque sûrement à l'origine.
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(P(T\lt+\infty)=\sum_{n\ge1}f_n\) (réunion disjointe dénombrable, \(T\) n'étant jamais impair). Comme \(0\le f_n\) et \(\sum f_n\le1\), la série \(\sum f_nx^n\) converge normalement sur \([-1,1]\), donc \(H\) se prolonge en une fonction continue sur \([-1,1]\). Ainsi \(\sum_{n\ge1}f_n=\lim_{x\to1^-}H(x)=\lim_{x\to1^-}\left(1-\sqrt{1-x}\right)=1\).
+\Q Montrer que \(T\) n'est pas d'espérance finie.
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(T\) est presque sûrement fini, à valeurs paires, et \(E(T)=\sum_{n\ge1}2nf_n\) dans \([0,+\infty]\). Or \(2nf_n=\frac{2n}{2n-1}p_n\sim p_n\sim\frac1{\sqrt{\pi n}}\), terme général positif d'une série divergente : \(E(T)=+\infty\). Le retour est certain, mais il se fait attendre longtemps en moyenne.
+\Q Montrer que \(f_k=p_{k-1}-p_k\) pour \(k\ge1\), puis que \(P(T\gt2n)=p_n\). Interpréter.
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(\frac{p_k}{p_{k-1}}=\frac{(2k)(2k-1)}{4k^2}=\frac{2k-1}{2k}\), donc \(p_{k-1}-p_k=p_{k-1}\cdot\frac1{2k}\) et \(f_k=\frac{p_k}{2k-1}=p_{k-1}\frac{2k-1}{2k}\cdot\frac1{2k-1}=\frac{p_{k-1}}{2k}\) : égalité. Alors, par la question 13, \(P(T\gt2n)=1-\sum_{k=1}^nf_k=1-(p_0-p_n)=p_n\) (télescopage). La probabilité de ne pas être revenu en 0 pendant les \(2n\) premiers pas est égale à celle d'être en 0 à l'instant \(2n\), de l'ordre de \(\frac1{\sqrt{\pi n}}\).
+
+\bigskip\begin{center}--- Fin du corrigé ---\\[2pt]{\small Adam Mekkaoui · Maths Prépa}\end{center}
+\end{document}

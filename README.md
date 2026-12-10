@@ -49,7 +49,9 @@ Le fichier `.nojekyll` est caché sur macOS et Linux : vérifie qu'il est bien e
 
 ## Modifier le site
 
-Le contenu est dans les fichiers `.js` (un objet JavaScript par chapitre, DS, colle…). Les formules s'écrivent en LaTeX entre `\(` et `\)` ; à l'intérieur, écrire `\lt` et `\gt` au lieu de `<` et `>`.
+Le JavaScript de ce dossier est volontairement brouillé (illisible à l'œil) pour décourager la copie : les modifications se font dans les sources (dossier `site-maths`), puis on refabrique ce dossier. Ce brouillage est un frein, pas une protection : tout ce qu'un site affiche peut être récupéré par un visiteur motivé. Pour que le dossier complet ne soit pas téléchargeable d'un clic, le dépôt peut être privé (GitHub Pages sur dépôt privé demande un compte GitHub Pro).
+
+Dans les sources, le contenu est dans les fichiers `.js` (un objet JavaScript par chapitre, DS, colle…). Les formules s'écrivent en LaTeX entre `\(` et `\)` ; à l'intérieur, écrire `\lt` et `\gt` au lieu de `<` et `>`.
 
 Outils pour les visiteurs : la recherche (touche `/` ou Ctrl+K) fouille aussi le texte des cours, exercices, colles et DS ; le bouton « Imprimer ou PDF » d'un chapitre ou d'un DS donne une version papier propre ; la page Progression permet de sauvegarder sa progression dans un code ou un fichier et de la restaurer sur un autre appareil.
 

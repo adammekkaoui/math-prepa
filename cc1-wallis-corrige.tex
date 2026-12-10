@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.3cm,headheight=14pt]{geometry}
+\usepackage{fancyhdr,lastpage,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{bleu}{RGB}{30,60,140}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsc{Adam Mekkaoui}}
+\rhead{\small DS type CCINP \textperiodcentered MPSI \textperiodcentered PCSI \textperiodcentered MP2I}
+\cfoot{\small Page \thepage\ sur \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\providecommand{\lt}{<}\providecommand{\gt}{>}
+\newcounter{qq}
+\newcommand{\Q}{\par\medskip\refstepcounter{qq}\noindent\textbf{\textcolor{bleu}{Q\theqq.}}\ }
+\newcommand{\partie}[1]{\par\bigskip{\large\bfseries\textcolor{bleu}{#1}}\par\smallskip}
+\begin{document}
+\begin{center}
+{\large\textsc{Concours blanc de mathématiques}}\\[2pt]
+{\small Épreuve de type CCINP \;·\; MPSI · PCSI · MP2I \;·\; 1re année}\\[10pt]
+{\LARGE\bfseries Suites, polynômes de Hilbert et intégrales de Wallis}\\[6pt]
+{\large Corrigé}\\[6pt]
+{\normalsize Sujet rédigé par \textbf{Adam Mekkaoui}}\\[4pt]
+{\small Durée : 4 heures}
+\end{center}
+\hrule\medskip
+Le sujet comporte deux exercices et un problème, indépendants entre eux. On note \(\mathbb N\) l'ensemble des entiers naturels et, pour \(n\in\mathbb N\), \(\mathbb R_n[X]\) l'espace des polynômes réels de degré au plus \(n\).
+\partie{Exercice 1. Une suite récurrente}
+Soit \(u_0\in\left]0,\frac\pi2\right]\) et, pour tout \(n\in\mathbb N\), \(u_{n+1}=\sin(u_n)\).
+\Q Montrer que la suite \((u_n)\) est bien définie, à valeurs dans \(\left]0,\frac\pi2\right]\), décroissante, et qu'elle converge vers \(0\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} On rappelle que \(\sin x\lt x\) pour tout \(x\gt0\) (la fonction \(x\mapsto x-\sin x\) a pour dérivée \(1-\cos x\ge0\), ne s'annulant qu'en des points isolés, donc elle est strictement croissante et nulle en 0). Par récurrence, si \(u_n\in\left]0,\frac\pi2\right]\), alors \(u_{n+1}=\sin u_n\in\left]0,1\right]\subset\left]0,\frac\pi2\right]\). La suite est donc bien définie, et \(u_{n+1}=\sin u_n\lt u_n\) : elle est strictement décroissante. Minorée par 0, elle converge vers un réel \(\ell\in\left[0,\frac\pi2\right]\). Par continuité de \(\sin\), \(\sin\ell=\ell\), donc \(\ell=0\) (seul point fixe de \(\sin\) sur \(\left[0,\frac\pi2\right]\) d'après l'inégalité rappelée).
+\Q Montrer que \(\dfrac1{\sin^2x}-\dfrac1{x^2}\) tend vers \(\dfrac13\) quand \(x\to0\), \(x\neq0\). En déduire la limite de \(\dfrac1{u_{n+1}^2}-\dfrac1{u_n^2}\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Au voisinage de 0, \(\sin x=x\left(1-\frac{x^2}6+o(x^2)\right)\), donc \(\sin^2x=x^2\left(1-\frac{x^2}3+o(x^2)\right)\) et \(\frac1{\sin^2x}=\frac1{x^2}\left(1+\frac{x^2}3+o(x^2)\right)=\frac1{x^2}+\frac13+o(1)\). D'où la limite \(\frac13\). Comme \(u_n\to0\) avec \(u_n\neq0\), par composition des limites \(\frac1{u_{n+1}^2}-\frac1{u_n^2}=\frac1{\sin^2u_n}-\frac1{u_n^2}\to\frac13\).
+\Q À l'aide du théorème de Cesàro, en déduire un équivalent simple de \(u_n\) quand \(n\to+\infty\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Posons \(v_n=\frac1{u_{n+1}^2}-\frac1{u_n^2}\to\frac13\). Par le théorème de Cesàro, \(\frac1n\sum_{k=0}^{n-1}v_k\to\frac13\), c'est-à-dire \(\frac1n\left(\frac1{u_n^2}-\frac1{u_0^2}\right)\to\frac13\), donc \(\frac1{u_n^2}\sim\frac n3\). La fonction racine carrée conservant les équivalents de quantités positives, \(u_n\sim\sqrt{\frac3n}\).
+\Q Déterminer la nature des séries \(\sum u_n\) et \(\sum u_n^3\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Les termes sont positifs. \(u_n\sim\sqrt3\,n^{-1/2}\) et \(\sum n^{-1/2}\) diverge (Riemann, \(\frac12\le1\)) : \(\sum u_n\) diverge. \(u_n^3\sim3\sqrt3\,n^{-3/2}\) et \(\sum n^{-3/2}\) converge : \(\sum u_n^3\) converge, par comparaison de séries à termes positifs.
+\partie{Exercice 2. Différences finies et polynômes de Hilbert}
+Soit \(n\ge1\). Pour \(P\in\mathbb R_n[X]\), on pose \(\Delta(P)=P(X+1)-P(X)\). On pose \(H_0=1\) et, pour \(k\ge1\), \(H_k=\dfrac{X(X-1)\cdots(X-k+1)}{k!}\).
+\Q Montrer que \(\Delta\) est un endomorphisme de \(\mathbb R_n[X]\), que \(\ker\Delta\) est l'ensemble des polynômes constants et que \(\operatorname{Im}\Delta=\mathbb R_{n-1}[X]\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} La linéarité est immédiate. Si \(\deg P=d\ge1\) de coefficient dominant \(a\), le coefficient de \(X^{d}\) dans \(P(X+1)\) est encore \(a\), donc \(\deg\Delta(P)\le d-1\) ; ainsi \(\Delta\) envoie \(\mathbb R_n[X]\) dans \(\mathbb R_{n-1}[X]\subset\mathbb R_n[X]\). Si \(\Delta P=0\), alors \(P(k)=P(0)\) pour tout \(k\in\mathbb N\) (récurrence), donc \(P-P(0)\) a une infinité de racines et \(P\) est constant ; réciproquement les constantes sont dans le noyau. Par le théorème du rang, \(\operatorname{rg}\Delta=(n+1)-1=n=\dim\mathbb R_{n-1}[X]\) et \(\operatorname{Im}\Delta\subset\mathbb R_{n-1}[X]\), d'où l'égalité.
+\Q Montrer que \(\Delta\) est nilpotent et déterminer son indice de nilpotence.
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} D'après la question 5, \(\Delta\) fait baisser le degré d'au moins une unité (et envoie les constantes sur 0), donc \(\Delta^{n+1}=0\). Plus précisément, si \(\deg P=d\ge1\) de coefficient dominant \(a\), le coefficient de \(X^{d-1}\) dans \(P(X+1)-P(X)\) vaut \(da\neq0\) : \(\deg\Delta P=d-1\) exactement. Ainsi \(\Delta^n(X^n)=n!\neq0\). L'indice de nilpotence est \(n+1\).
+\Q Montrer que \((H_0,\dots,H_n)\) est une base de \(\mathbb R_n[X]\) et que \(\Delta(H_k)=H_{k-1}\) pour \(1\le k\le n\). En déduire que pour tout \(P\in\mathbb R_n[X]\), \(P=\sum_{k=0}^n\left(\Delta^kP\right)(0)\,H_k\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(\deg H_k=k\) : la famille est échelonnée en degré, donc libre, et a \(n+1=\dim\mathbb R_n[X]\) éléments : c'est une base. Pour \(k\ge1\), \(H_k(X+1)-H_k(X)=\frac{(X+1)X\cdots(X-k+2)-X\cdots(X-k+2)(X-k+1)}{k!}=\frac{X\cdots(X-k+2)}{k!}\big((X+1)-(X-k+1)\big)=H_{k-1}\). Écrivons \(P=\sum_j c_jH_j\). Comme \(H_j(0)=0\) pour \(j\ge1\) et \(\Delta^kH_j=H_{j-k}\) si \(j\ge k\), \(0\) sinon, on obtient \((\Delta^kP)(0)=\sum_{j\ge k}c_jH_{j-k}(0)=c_k\).
+\Q Montrer que \(\sum_{j=0}^{N-1}H_k(j)=H_{k+1}(N)\) pour tous \(k,N\in\mathbb N\) avec \(N\ge1\). En décomposant \(X^2\) dans la base des \(H_k\), retrouver la valeur de \(\sum_{j=0}^{N-1}j^2\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Par la question 7, \(H_{k+1}(j+1)-H_{k+1}(j)=H_k(j)\), et la somme télescopique donne \(H_{k+1}(N)-H_{k+1}(0)=H_{k+1}(N)\). Ensuite \(X^2=2H_2+H_1\) (car \(2H_2=X^2-X\)). Donc \(\sum_{j=0}^{N-1}j^2=2H_3(N)+H_2(N)=\frac{N(N-1)(N-2)}3+\frac{N(N-1)}2=\frac{N(N-1)(2N-1)}6\).
+\Q Montrer qu'un polynôme \(P\in\mathbb R_n[X]\) vérifie \(P(\mathbb Z)\subset\mathbb Z\) si et seulement si ses coordonnées dans la base \((H_0,\dots,H_n)\) sont des entiers.
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Si les coordonnées sont entières, il suffit de voir que \(H_k(m)\in\mathbb Z\) pour \(m\in\mathbb Z\) : pour \(m\ge k\), \(H_k(m)=\binom mk\) ; pour \(0\le m\lt k\), \(H_k(m)=0\) ; pour \(m\lt0\), \(H_k(m)=(-1)^k\frac{(-m)(-m+1)\cdots(-m+k-1)}{k!}=(-1)^k\binom{k-m-1}k\). Réciproquement, si \(P(\mathbb Z)\subset\mathbb Z\), alors \(\Delta P\) prend aussi des valeurs entières sur \(\mathbb Z\), donc tous les \(\Delta^kP\) aussi, et les coordonnées \((\Delta^kP)(0)\) (question 7) sont entières.
+\partie{Problème. Partie I : intégrales de Wallis}
+Pour \(n\in\mathbb N\), on pose \(W_n=\displaystyle\int_0^{\pi/2}\sin^n t\,dt\).
+\Q Calculer \(W_0\) et \(W_1\). Montrer que \(W_n\gt0\) et que la suite \((W_n)\) est décroissante. Montrer aussi que \(W_n=\int_0^{\pi/2}\cos^nt\,dt\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(W_0=\frac\pi2\), \(W_1=[-\cos t]_0^{\pi/2}=1\). L'intégrande est continue, positive et non nulle sur \(\left[0,\frac\pi2\right]\), donc \(W_n\gt0\). Sur cet intervalle \(0\le\sin t\le1\), donc \(\sin^{n+1}t\le\sin^nt\) et \(W_{n+1}\le W_n\). Le changement de variable \(t=\frac\pi2-s\) donne l'expression avec \(\cos\).
+\Q À l'aide d'une intégration par parties, montrer que \((n+2)W_{n+2}=(n+1)W_n\) pour tout \(n\in\mathbb N\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(W_{n+2}=\int_0^{\pi/2}\sin^{n+1}t\,\sin t\,dt=\left[-\cos t\sin^{n+1}t\right]_0^{\pi/2}+(n+1)\int_0^{\pi/2}\cos^2t\,\sin^nt\,dt\). Le crochet est nul et \(\cos^2=1-\sin^2\), donc \(W_{n+2}=(n+1)(W_n-W_{n+2})\), soit \((n+2)W_{n+2}=(n+1)W_n\).
+\Q Montrer que la suite \(\left((n+1)W_{n+1}W_n\right)_n\) est constante et donner sa valeur. En déduire que \(W_n\sim\sqrt{\dfrac\pi{2n}}\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Avec la question 11, \((n+2)W_{n+2}W_{n+1}=(n+1)W_nW_{n+1}\) : la suite est constante, égale à \(W_1W_0=\frac\pi2\). Par décroissance et positivité, \(\frac{n+1}{n+2}=\frac{W_{n+2}}{W_n}\le\frac{W_{n+1}}{W_n}\le1\), donc \(W_{n+1}\sim W_n\). Alors \(\frac\pi2=(n+1)W_{n+1}W_n\sim nW_n^2\), d'où \(W_n^2\sim\frac\pi{2n}\) et, par positivité, \(W_n\sim\sqrt{\frac\pi{2n}}\).
+\Q Montrer que pour tout \(p\in\mathbb N\), \(W_{2p}=\dfrac{(2p)!}{2^{2p}(p!)^2}\cdot\dfrac\pi2\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Récurrence sur \(p\). Pour \(p=0\) c'est \(W_0=\frac\pi2\). Si c'est vrai au rang \(p\), la question 11 donne \(W_{2p+2}=\frac{2p+1}{2p+2}W_{2p}=\frac{(2p+1)(2p+2)}{(2p+2)^2}W_{2p}=\frac{(2p+2)!}{2^{2}(p+1)^2(2p)!}W_{2p}=\frac{(2p+2)!}{2^{2p+2}((p+1)!)^2}\cdot\frac\pi2\).
+\partie{Partie II : formule de Stirling}
+Pour \(n\ge1\), on pose \(u_n=\dfrac{n!\,e^n}{n^{n+1/2}}\).
+\Q Montrer que \(\ln\dfrac{u_{n+1}}{u_n}=1-\left(n+\frac12\right)\ln\left(1+\frac1n\right)=-\dfrac1{12n^2}+O\!\left(\dfrac1{n^3}\right)\). En déduire que \((u_n)\) converge vers un réel \(\ell\gt0\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(\frac{u_{n+1}}{u_n}=\frac{(n+1)\,e\,n^{n+1/2}}{(n+1)^{n+3/2}}=e\left(\frac n{n+1}\right)^{n+1/2}\), d'où la première égalité. Puis \(\left(n+\frac12\right)\left(\frac1n-\frac1{2n^2}+\frac1{3n^3}+O(n^{-4})\right)=1-\frac1{2n}+\frac1{3n^2}+\frac1{2n}-\frac1{4n^2}+O(n^{-3})=1+\frac1{12n^2}+O(n^{-3})\). Donc \(\ln\frac{u_{n+1}}{u_n}=O(n^{-2})\) est le terme général d'une série absolument convergente. Par télescopage, \(\ln u_n=\ln u_1+\sum_{k=1}^{n-1}\ln\frac{u_{k+1}}{u_k}\) converge vers un réel \(L\), et \(u_n\to\ell=e^L\gt0\).
+\Q En exprimant \(W_{2p}\) à l'aide de factorielles (question 13) et en utilisant \(n!\sim\ell\,n^{n+1/2}e^{-n}\), montrer que \(\ell=\sqrt{2\pi}\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \((2p)!\sim\ell\,(2p)^{2p+1/2}e^{-2p}\) et \((p!)^2\sim\ell^2p^{2p+1}e^{-2p}\), donc \(\frac{(2p)!}{(p!)^2}\sim\frac{2^{2p+1/2}}{\ell\sqrt p}\) et \(W_{2p}\sim\frac\pi2\cdot\frac{\sqrt2}{\ell\sqrt p}\). Par la question 12, \(W_{2p}\sim\sqrt{\frac\pi{4p}}=\frac{\sqrt\pi}{2\sqrt p}\). En identifiant : \(\frac{\pi\sqrt2}{2\ell}=\frac{\sqrt\pi}2\), soit \(\ell=\sqrt{2\pi}\). D'où \(n!\sim\sqrt{2\pi n}\left(\frac ne\right)^n\).
+\Q En déduire un équivalent de \(\dbinom{2n}n\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} \(\binom{2n}n=\frac{(2n)!}{(n!)^2}\sim\frac{\sqrt{4\pi n}\,(2n)^{2n}e^{-2n}}{2\pi n\,n^{2n}e^{-2n}}=\frac{4^n}{\sqrt{\pi n}}\).
+\partie{Partie III : intégrale de Gauss}
+On admet que l'intégrale \(I=\int_0^{+\infty}e^{-t^2}dt\) converge. Soit \(n\ge1\).
+\Q Montrer que pour tout \(t\in[0,\sqrt n]\), \(\left(1-\frac{t^2}n\right)^n\le e^{-t^2}\), et que pour tout \(t\ge0\), \(e^{-t^2}\le\left(1+\frac{t^2}n\right)^{-n}\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} On utilise \(\ln(1+u)\le u\) pour \(u\gt-1\) (concavité). Pour \(t\lt\sqrt n\), \(n\ln\left(1-\frac{t^2}n\right)\le-t^2\), et l'on prend l'exponentielle ; pour \(t=\sqrt n\) le membre de gauche est nul. Pour \(t\ge0\), \(n\ln\left(1+\frac{t^2}n\right)\le t^2\), donc \(\left(1+\frac{t^2}n\right)^n\le e^{t^2}\), et l'on passe à l'inverse.
+\Q À l'aide des changements de variable \(t=\sqrt n\sin\theta\) et \(t=\sqrt n\tan\theta\), montrer que \(\int_0^{\sqrt n}\left(1-\frac{t^2}n\right)^ndt=\sqrt n\,W_{2n+1}\) et \(\int_0^{+\infty}\left(1+\frac{t^2}n\right)^{-n}dt=\sqrt n\,W_{2n-2}\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Avec \(t=\sqrt n\sin\theta\), \(\theta\in\left[0,\frac\pi2\right]\) (bijection \(C^1\)) : \(\int_0^{\pi/2}\cos^{2n}\theta\,\sqrt n\cos\theta\,d\theta=\sqrt nW_{2n+1}\) (question 10 pour l'écriture avec cosinus). Avec \(t=\sqrt n\tan\theta\), \(\theta\in\left[0,\frac\pi2\right[\), \(dt=\frac{\sqrt n}{\cos^2\theta}d\theta\) et \(\left(1+\tan^2\theta\right)^{-n}=\cos^{2n}\theta\) : on obtient \(\sqrt n\int_0^{\pi/2}\cos^{2n-2}\theta\,d\theta=\sqrt nW_{2n-2}\) (changement de variable \(C^1\) strictement monotone sur un intervalle ouvert, licite pour une intégrale convergente).
+\Q En déduire que \(I=\dfrac{\sqrt\pi}2\).
+
+\smallskip\noindent{\color{bleu!70!black}\textit{Corrigé.}} Par la question 17 et la positivité, \(\sqrt nW_{2n+1}\le\int_0^{\sqrt n}e^{-t^2}dt\le I\le\int_0^{+\infty}\left(1+\frac{t^2}n\right)^{-n}dt=\sqrt nW_{2n-2}\). Par la question 12, \(\sqrt nW_{2n+1}\sim\sqrt n\sqrt{\frac\pi{2(2n+1)}}\to\frac{\sqrt\pi}2\) et de même \(\sqrt nW_{2n-2}\to\frac{\sqrt\pi}2\). Par encadrement, \(I=\frac{\sqrt\pi}2\).
+
+\bigskip\begin{center}--- Fin du corrigé ---\\[2pt]{\small Adam Mekkaoui · Maths Prépa}\end{center}
+\end{document}
