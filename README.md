@@ -41,6 +41,13 @@ Le dossier contient de quoi apparaître dans Google : une page texte par chapitr
 2. Va sur [Google Search Console](https://search.google.com/search-console), ajoute la propriété « Préfixe de l'URL » avec l'adresse du site, valide avec la méthode « Balise HTML » (colle la balise dans `index.html`, juste après `<head>`), puis dans « Sitemaps » envoie `sitemap.xml`.
 3. Google met en général quelques jours à quelques semaines pour indexer les pages. Partager le lien (Instagram, Discord de prépa…) accélère les choses.
 
+## Nouveautés du 19 décembre 2026
+
+- **Sujets officiels et corrigés** (`index.html#sujets`, rubrique Concours) : 18 vrais sujets en PDF (Mines-Ponts PSI 2020, 2022, 2025 ; Centrale-Supélec PSI 2018, 2019, 2022, 2023 ; X-ENS PSI 2014 et 2017 à 2025 ; X-ENS PC 2022 et 2024), 14 corrigés commentés et 6 rapports de jury officiels, avec filtres par concours et filière et suivi « fait ».
+- **Fiches résumé de cours** (`#fiches`, rubrique Réviser) : 17 fiches sur tout le programme de 2e année, en un recueil de 105 pages ou chapitre par chapitre. Elles se débloquent en résolvant une intégrale (réponse exacte ou décimale ; une mauvaise réponse affiche « T'es laaarge »).
+- **Le chiffrement RSA** (`#rsa`, rubrique Comprendre) : l'idée, les outils d'arithmétique, l'algorithme, la preuve, deux exemples à la main, un laboratoire (génération de clés, Euclide étendu, exponentiation rapide, chiffrement et déchiffrement de mots), un défi « casse le message », la sécurité, le code Python et 5 exercices corrigés.
+- Nouveaux fichiers : `annales-psi.js`, `rsa.js`, dossiers `pdf/annales-psi/` et `pdf/fiches/`.
+
 ## Nouveautés du 10 décembre 2026
 
 - **Cartes à partager** : boutons « Partager sur Instagram » (intégrale résolue, défi du jour, profil, duel, badges, progression, flamme) qui fabriquent une image au format post ou story, avec le lien du site.
@@ -63,6 +70,8 @@ Le dossier contient de quoi apparaître dans Google : une page texte par chapitr
 | `formulaire.js`, `flash.js`, `methodes.js`, `contrex.js`, `histoire.js`, `annales.js`, `ecoles.js`, `semaine.js` | Formulaire, flashcards, méthodes, contre-exemples, histoire, annales, écoles, problème de la semaine |
 | `plus.js` | Code des rubriques Réviser, Comprendre, Semaine, Concours et Badges |
 | `boost.js` | Flamme, plan avant DS, correcteur, cartes à partager |
+| `annales-psi.js`, `rsa.js` | Sujets officiels et fiches résumé, rubrique RSA |
+| `pdf/` | Sujets de DS en PDF et LaTeX, sujets officiels, corrigés, rapports de jury (`pdf/annales-psi/`), fiches résumé (`pdf/fiches/`) |
 | `cours/` | Une page texte par chapitre, pour Google |
 | `sitemap.xml`, `robots.txt`, `og.png` | Référencement et image de partage |
 | `favicon.svg`, `404.html`, `.nojekyll` | Icône, page d'erreur, réglage GitHub Pages |
