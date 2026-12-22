@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://TON-PSEUDO.github.io/maths-prepa/sitemap.xml
+Sitemap: https://adammekkaoui.github.io/math-prepa/sitemap.xml

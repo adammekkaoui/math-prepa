@@ -29,6 +29,8 @@ Le site est entièrement statique (HTML, CSS et JavaScript, sans serveur ni base
 
 **Rien à supprimer à la main** : les anciens fichiers `ds*.js`, `colles*.js`, `oraux.js` et `annales.js` contenaient les corrigés en clair. Ils sont remplacés ici par des fichiers vides du même nom, qui écrasent les anciens. La progression des visiteurs est conservée.
 
+**Aucun dossier** : tous les fichiers du site sont à la racine, exprès, car l'envoi par le navigateur peut perdre les dossiers.
+
 GitHub accepte 100 fichiers par envoi dans le navigateur. L'archive `maths-prepa-github-envois.zip` range le site en dossiers `envoi-1`, `envoi-2`, etc. de moins de 100 fichiers : ouvre chaque dossier, glisse tout son contenu dans « Add file > Upload files » à la racine du dépôt, puis « Commit changes ». Avec GitHub Desktop ou `git`, le dossier complet part en une fois.
 
 Astuce : si le dépôt s'appelle exactement `TON-PSEUDO.github.io`, le site est servi directement à `https://TON-PSEUDO.github.io/`.
@@ -37,9 +39,9 @@ Le fichier `.nojekyll` est caché sur macOS et Linux : vérifie qu'il est bien e
 
 ## Référencement Google (à faire une fois)
 
-Le dossier contient de quoi apparaître dans Google : une page texte par chapitre dans `cours/` (par exemple `cours/series-entieres.html`), des titres et descriptions travaillés, une image de partage `og.png`, `sitemap.xml` et `robots.txt`.
+Le dossier contient de quoi apparaître dans Google : une page texte par chapitre à la racine (par exemple `series-entieres.html`, liste dans `chapitres.html`), des titres et descriptions travaillés, une image de partage `og.png`, `sitemap.xml` et `robots.txt`.
 
-1. Une fois le site en ligne, ouvre `sitemap.xml` et `robots.txt` sur GitHub (icône crayon) et remplace `https://TON-PSEUDO.github.io/maths-prepa/` par la vraie adresse du site, puis « Commit changes ». (Ou donne l'adresse à Claude : il la met partout, y compris dans les balises « canonical » et l'image de partage.)
+1. L'adresse `https://adammekkaoui.github.io/math-prepa/` est déjà réglée partout (`sitemap.xml`, `robots.txt`, balises « canonical », image de partage).
 2. Va sur [Google Search Console](https://search.google.com/search-console), ajoute la propriété « Préfixe de l'URL » avec l'adresse du site, valide avec la méthode « Balise HTML » (colle la balise dans `index.html`, juste après `<head>`), puis dans « Sitemaps » envoie `sitemap.xml`.
 3. Google met en général quelques jours à quelques semaines pour indexer les pages. Partager le lien (Instagram, Discord de prépa…) accélère les choses.
 
@@ -64,7 +66,7 @@ Le dossier contient de quoi apparaître dans Google : une page texte par chapitr
 - **Sujets officiels et corrigés** (`index.html#sujets`, rubrique Concours) : 18 vrais sujets en PDF (Mines-Ponts PSI 2020, 2022, 2025 ; Centrale-Supélec PSI 2018, 2019, 2022, 2023 ; X-ENS PSI 2014 et 2017 à 2025 ; X-ENS PC 2022 et 2024), 14 corrigés commentés et 6 rapports de jury officiels, avec filtres par concours et filière et suivi « fait ».
 - **Fiches résumé de cours** (`#fiches`, rubrique Réviser) : 17 fiches sur tout le programme de 2e année, en un recueil de 105 pages ou chapitre par chapitre. Elles se débloquent en résolvant une intégrale (réponse exacte ou décimale ; une mauvaise réponse affiche « T'es laaarge »).
 - **Le chiffrement RSA** (`#rsa`, rubrique Comprendre) : l'idée, les outils d'arithmétique, l'algorithme, la preuve, deux exemples à la main, un laboratoire (génération de clés, Euclide étendu, exponentiation rapide, chiffrement et déchiffrement de mots), un défi « casse le message », la sécurité, le code Python et 5 exercices corrigés.
-- Nouveaux fichiers : `annales-psi.js`, `rsa.js`, dossiers `pdf/annales-psi/` et `pdf/fiches/`.
+- Nouveaux fichiers : `annales-psi.js`, `rsa.js`, et les PDF associés.
 
 ## Nouveautés du 10 décembre 2026
 
@@ -89,8 +91,8 @@ Le dossier contient de quoi apparaître dans Google : une page texte par chapitr
 | `plus.js` | Code des rubriques Réviser, Comprendre, Semaine, Concours et Badges |
 | `boost.js` | Flamme, plan avant DS, correcteur, cartes à partager |
 | `annales-psi.js`, `rsa.js` | Sujets officiels et fiches résumé, rubrique RSA |
-| `pdf/` | DS, colles, oraux, annales, olympiades, quant et Riemann en PDF (énoncés et corrigés), formulaire, sujets officiels, corrigés, rapports de jury (`pdf/annales-psi/`), fiches résumé (`pdf/fiches/`) |
-| `cours/` | Une page texte par chapitre, pour Google |
+| `*.pdf` | DS, colles, oraux, annales, olympiades, quant et Riemann en PDF (énoncés et corrigés), formulaire, sujets officiels, corrigés, rapports de jury, fiches résumé |
+| `chapitres.html`, `suites.html`, `series.html`, etc. | Une page texte par chapitre, pour Google |
 | `sitemap.xml`, `robots.txt`, `og.png` | Référencement et image de partage |
 | `favicon.svg`, `404.html`, `.nojekyll` | Icône, page d'erreur, réglage GitHub Pages |
 
