@@ -27,7 +27,9 @@ Le site est entièrement statique (HTML, CSS et JavaScript, sans serveur ni base
 3. Glisse **tous** les fichiers du dossier (les anciens sont remplacés, les nouveaux ajoutés), puis « Commit changes ».
 4. Attends une ou deux minutes et recharge le site (Ctrl+Maj+R, ou Cmd+Maj+R sur Mac, pour éviter l'ancienne version en cache).
 
-Il n'y a rien à supprimer : aucun ancien fichier n'est devenu inutile. La progression des visiteurs est conservée.
+**Rien à supprimer à la main** : les anciens fichiers `ds*.js`, `colles*.js`, `oraux.js` et `annales.js` contenaient les corrigés en clair. Ils sont remplacés ici par des fichiers vides du même nom, qui écrasent les anciens. La progression des visiteurs est conservée.
+
+GitHub accepte 100 fichiers par envoi dans le navigateur. L'archive `maths-prepa-github-envois.zip` range le site en dossiers `envoi-1`, `envoi-2`, etc. de moins de 100 fichiers : ouvre chaque dossier, glisse tout son contenu dans « Add file > Upload files » à la racine du dépôt, puis « Commit changes ». Avec GitHub Desktop ou `git`, le dossier complet part en une fois.
 
 Astuce : si le dépôt s'appelle exactement `TON-PSEUDO.github.io`, le site est servi directement à `https://TON-PSEUDO.github.io/`.
 
@@ -40,6 +42,22 @@ Le dossier contient de quoi apparaître dans Google : une page texte par chapitr
 1. Une fois le site en ligne, ouvre `sitemap.xml` et `robots.txt` sur GitHub (icône crayon) et remplace `https://TON-PSEUDO.github.io/maths-prepa/` par la vraie adresse du site, puis « Commit changes ». (Ou donne l'adresse à Claude : il la met partout, y compris dans les balises « canonical » et l'image de partage.)
 2. Va sur [Google Search Console](https://search.google.com/search-console), ajoute la propriété « Préfixe de l'URL » avec l'adresse du site, valide avec la méthode « Balise HTML » (colle la balise dans `index.html`, juste après `<head>`), puis dans « Sitemaps » envoie `sitemap.xml`.
 3. Google met en général quelques jours à quelques semaines pour indexer les pages. Partager le lien (Instagram, Discord de prépa…) accélère les choses.
+
+## La monnaie : les intégrales (22 décembre 2026)
+
+- **1 ∫ = l'unité du site.** Résoudre une intégrale rapporte de 2 à 40 ∫ ; à partir du palier 2 on paie une mise pour voir l'énoncé. Page `index.html#banque` : solde, barème, tarifs, intégrale du jour, relevé de compte.
+- **Une intégrale ouvre chaque rubrique** (DS, colles, oraux, annales, sujets officiels, fiches, olympiades, quant, Riemann) et rapporte 3 ∫.
+- **245 PDF en LaTeX**, au style copie double et signés Adam Mekkaoui, remplacent les textes affichés. Un sujet de DS, d'annales, d'oral ou de concours coûte 1 ∫, corrigé compris ; les colles, olympiades, quant et Riemann se débloquent PDF par PDF, de 1 à 5 ∫. Un lot « toute la rubrique » coûte 40 % de moins.
+- **Les PDF s'ouvrent dans le navigateur**, dans un nouvel onglet. Sur les téléphones qui ne savent pas afficher un PDF, un lecteur intégré prend le relais (pdf.js, chargé depuis cdnjs).
+- **Code cadeau** : une case de la banque crédite des ∫, une fois par code et par navigateur. Le code source ne contient que des empreintes, pas les codes en clair.
+- **Carte de fidélité** : 5 ∫ offertes toutes les 10 intégrales encaissées.
+- Tous les montants sont en haut de `monnaie.js`. Le solde vit dans le navigateur du visiteur. Le site n'a pas de serveur : quelqu'un qui connaît l'adresse exacte d'un PDF peut l'ouvrir sans payer.
+
+## Nouveautés du 22 décembre 2026
+
+- **Nouvelle interface « copie double »** sur tout le site : feuille à carreaux Seyès, titres à l'encre bleue, théorèmes encadrés et corrections au stylo rouge.
+- **Animations** : le titre s'écrit au crayon, les cadres se tracent, la page se tourne quand on change de rubrique, un exercice fait est coché en rouge. Le bouton « Aa » permet de les couper, et elles s'arrêtent d'elles-mêmes si l'appareil demande moins de mouvement.
+- Le contenu, la progression des visiteurs et les adresses des pages ne changent pas.
 
 ## Nouveautés du 19 décembre 2026
 
@@ -63,15 +81,15 @@ Le dossier contient de quoi apparaître dans Google : une page texte par chapitr
 |---|---|
 | `index.html` | Site principal : cours, DS, colles, oraux, formulaire, réviser, comprendre, problème de la semaine, concours, progression, contact |
 | `olympiades.html`, `quant.html`, `riemann.html` | Rubriques Olympiades, Entretiens quant, Hypothèse de Riemann |
-| `integrales.html` | Défi des intégrales (180 intégrales et 24 exclusives) |
+| `integrales.html` | Défi des intégrales (260 intégrales et 30 exclusives) |
 | `chapitres*.js`, `cours-mp.js`, `exos-plus.js` | Chapitres de cours et exercices supplémentaires |
-| `ds.js`, `ds-1a.js`, `ds-plus.js` | DS corrigés |
-| `colles*.js`, `oraux.js` | Exercices de colle et d'oral |
-| `formulaire.js`, `flash.js`, `methodes.js`, `contrex.js`, `histoire.js`, `annales.js`, `ecoles.js`, `semaine.js` | Formulaire, flashcards, méthodes, contre-exemples, histoire, annales, écoles, problème de la semaine |
+| `catalogue.js` | Titres et nombre de pages des PDF |
+| `monnaie.js`, `banque.js`, `banque-int.js` | La monnaie : règles, page Banque, intégrales |
+| `formulaire.js`, `flash.js`, `methodes.js`, `contrex.js`, `histoire.js`, `ecoles.js`, `semaine.js` | Formulaire, flashcards, méthodes, contre-exemples, histoire, écoles, problème de la semaine |
 | `plus.js` | Code des rubriques Réviser, Comprendre, Semaine, Concours et Badges |
 | `boost.js` | Flamme, plan avant DS, correcteur, cartes à partager |
 | `annales-psi.js`, `rsa.js` | Sujets officiels et fiches résumé, rubrique RSA |
-| `pdf/` | Sujets de DS en PDF et LaTeX, sujets officiels, corrigés, rapports de jury (`pdf/annales-psi/`), fiches résumé (`pdf/fiches/`) |
+| `pdf/` | DS, colles, oraux, annales, olympiades, quant et Riemann en PDF (énoncés et corrigés), formulaire, sujets officiels, corrigés, rapports de jury (`pdf/annales-psi/`), fiches résumé (`pdf/fiches/`) |
 | `cours/` | Une page texte par chapitre, pour Google |
 | `sitemap.xml`, `robots.txt`, `og.png` | Référencement et image de partage |
 | `favicon.svg`, `404.html`, `.nojekyll` | Icône, page d'erreur, réglage GitHub Pages |
